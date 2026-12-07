@@ -34,6 +34,15 @@ lines from fawikisource, Naskban, books, Ganjoor, fawiki, fawikiquote, Tasnim,
 IRIB News, Mizan, HPLT, Virgool, Telegram channels. Its provenance field lists
 each source's recorded licence.
 
+tokenizer.json holds a vocabulary of 32,000 subword entries and their scores,
+not passages. It was learned from 0.2 GB of text: Persian Wikipedia and its
+sister projects, Ganjoor, web pages (FineWeb2, HPLT, MirasText), weblogs,
+social media posts, comments and forums, dictionaries, books read by OCR, the
+Mizan parallel corpus, English and Arabic Wikimedia projects, other Iranian
+languages, and open-licence code and documentation. Handles,
+hashtags, email addresses and URL paths were removed first. Most of the web and
+social sources state no licence; none of their text is redistributed.
+
 corpus-sample.jsonl.gz is the Sample tier of the Ghazal Corpus 1.0.0, 500
 documents, each under the licence in its own `license` field: CC BY-SA 4.0
 (Wikimedia text; its authors are in the history of each document's url), CC0 1.0

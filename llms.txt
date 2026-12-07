@@ -1,6 +1,6 @@
 # ghazal-nlp
 
-I build local Python tools for Persian: spelling rules, normalization, vowels, ezāfe, verbs, metre and rhyme. They run offline, without a key. The code is MIT; bundled data has its own licences.
+I build local Python tools for Persian: spelling rules, normalization, vowels, ezāfe, verbs, metre and rhyme. They run offline, without a key. The code is MIT; bundled data has its own licences. `pip install 'ghazal-nlp[tokenizer]'` adds a lossless 32k subword tokenizer: `from ghazal_nlp.tokenizer import Tokenizer`, then `encode`, `decode`, `count`.
 I ship no spelling tables. The hosted API adds spelling checks, spoken-form suggestions, consistency checks, verse confidence and rhyme inference.
 
 Commands: `ghazal-nlp check --file notes.md --json`, `fix --file notes.md --json`, `fix --file notes.md --write`, `normalize TEXT --json`, `rules --json`, `verify --json`.

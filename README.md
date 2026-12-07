@@ -578,6 +578,41 @@ normalize.equivalent("خانهٔ پدری", "خانه‌ی پدری")      # Tru
 normalize.profile("ckb", "document")                 # "arab": the steps a corpus row in that language got (PROFILES)
 ```
 
+### `tokenizer`: subword tokens
+
+A Unigram tokenizer with 32,000 entries. It's lossless: the 256 bytes are in
+the vocabulary, so any text encodes and decodes back exactly. Every digit is a
+token of its own. IDs 0–63 are controls (`<unk>`, `<s>`, `</s>`, `<pad>`, then
+slots for chat, audio, images and later use). It needs the Hugging Face
+tokenizers library (`pip install ghazal-nlp[tokenizer]`).
+
+```python
+from ghazal_nlp.tokenizer import Tokenizer
+tok = Tokenizer()
+ids = tok.encode("می‌خواهم به خانه‌ی دوستم بروم.")
+tok.decode(ids)                                      # the same text
+tok.count("می‌خواهم به خانه‌ی دوستم بروم.")           # 6
+```
+
+I picked the settings with small language models trained on the same text
+with different tokenizers, measuring bits per byte on held-out Persian.
+Unigram read it 1.5% better than BPE (four seeds each). 32k was the best size
+from 16k to 300k, though 24k and 40k were within noise. At 85M parameters 32k still
+beat 64k by 1.7% and 150k by 5.3%. This file is the same recipe trained on
+text whose vocabulary I can publish. On Persian it uses 0.2% fewer tokens than
+the one I measured.
+
+On held-out text:
+
+| | tokens per word | words split |
+|---|---|---|
+| formal Persian | 1.15 | 11% |
+| informal Persian | 1.23 | 15% |
+| verse | 1.20 | 16% |
+| English | 1.35 | 21% |
+| Arabic | 2.17 | 64% |
+| code | 1.74 | 35% |
+
 ## Data
 
 The code is MIT. The data in `ghazal_nlp/data` is CC BY 4.0, except the files
@@ -585,6 +620,7 @@ that quote Wikipedia, Wikisource or Ganjoor, which are CC BY-SA 4.0 (`data/LICEN
 lists them); each TSV's header says where it comes from. `ezafe-junction-counts.tsv.gz`
 and `ezafe-junction-trees.json` are `junction`'s counts and trees. `data/normalize` holds
 the normalizer's tables as the corpus has them, counted on the corpus.
+`tokenizer.json` is the tokenizer; `data/LICENSE` says what it was learned from.
 The Arabic model also derives statistics and parameters from Ganjoor and the
 sources listed in its provenance; it is CC BY-SA 4.0.
 The vowel tables and models are also CC BY-SA 4.0; HomoRich's recommended

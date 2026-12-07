@@ -152,6 +152,9 @@ neural = [
     { name = "torch" },
     { name = "transformers" },
 ]
+tokenizer = [
+    { name = "tokenizers" },
+]
 
 [package.dev-dependencies]
 dev = [
@@ -160,10 +163,11 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "tokenizers", marker = "extra == 'tokenizer'", specifier = ">=0.21" },
     { name = "torch", marker = "extra == 'neural'", specifier = ">=2" },
     { name = "transformers", marker = "extra == 'neural'", specifier = ">=4.40" },
 ]
-provides-extras = ["neural"]
+provides-extras = ["neural", "tokenizer"]
 
 [package.metadata.requires-dev]
 dev = [{ name = "pytest", specifier = ">=8" }]
