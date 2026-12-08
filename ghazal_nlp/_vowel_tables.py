@@ -1,9 +1,15 @@
 """Compact in-memory tables, built incrementally from the shipped sources."""
 
+import hashlib
 import json
 import marshal
+import os
+import pickle
 import struct
+import sys
+import zlib
 from array import array
+from pathlib import Path
 from collections.abc import Mapping
 from functools import lru_cache
 
@@ -30,10 +36,8 @@ class PackedMap(Mapping):
         if not isinstance(key, str):
             hash(key)
             raise KeyError(key)
-        slot = hash(key) & (len(self._index) - 1)
-        if not self._index[slot]:
-            return slot
         raw = key.encode("utf-8")
+        slot = zlib.crc32(raw) & (len(self._index) - 1)
         while number := self._index[slot]:
             i = number - 1
             if self._keys[self._offsets[i]:self._offsets[i + 1]] == raw:
@@ -88,6 +92,32 @@ class PackedMap(Mapping):
             if len(value) != self._width:
                 raise ValueError("inconsistent record width")
             self._values[i * self._width:(i + 1) * self._width] = value
+
+
+def cached(name, files, build):
+    """``build()``, kept in the folder GHAZAL_NLP_CACHE names, if any, until ``files`` or this code change."""
+    folder = os.environ.get("GHAZAL_NLP_CACHE")
+    if not folder:
+        return build()
+    digest = hashlib.sha256()
+    for file in [*files, __file__]:
+        digest.update(Path(file).read_bytes())
+    path = Path(folder) / f"{name}-{digest.hexdigest()[:16]}-py{sys.version_info[0]}{sys.version_info[1]}.pickle"
+    try:
+        with path.open("rb") as f:
+            return pickle.load(f)
+    except FileNotFoundError:
+        pass
+    value = build()
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        part = path.with_name(f"{path.name}.{os.getpid()}")
+        with part.open("wb") as f:
+            pickle.dump(value, f, pickle.HIGHEST_PROTOCOL)
+        os.replace(part, path)
+    except OSError:
+        pass
+    return value
 
 
 def _doubles(raw):

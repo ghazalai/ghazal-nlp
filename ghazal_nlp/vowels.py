@@ -281,28 +281,33 @@ class Lexicon(MutableMapping):
 
     @classmethod
     def load(cls, path: Path = DATA / "vowels-lexicon.tsv") -> Lexicon:
-        from ._vowel_tables import PackedMap
-        rows = PackedMap(marshal.loads)
-        previous, pending, totals = None, [], ()
+        from ._vowel_tables import PackedMap, cached
 
-        def store(key):
-            old = rows.get(key)
-            records = old[0] + pending if old else pending
-            rows.add(key, marshal.dumps((records, *totals)))
+        def build():
+            rows = PackedMap(marshal.loads)
+            previous, pending, totals = None, [], ()
 
-        with path.open(encoding="utf-8") as f:
-            for line in f:
-                if line.strip() and not line.startswith("#"):
-                    key, form, count, variants, *rest = line.rstrip("\n").split("\t")
-                    if previous is not None and key != previous:
-                        store(previous)
-                        pending.clear()
-                    previous = key
-                    provenance = json.loads(rest[3]) if len(rest) > 3 else {}
-                    pending.append((form, int(count), int(variants), provenance))
-                    totals = tuple(map(int, rest[:3]))
-        if previous is not None:
-            store(previous)
+            def store(key):
+                old = rows.get(key)
+                records = old[0] + pending if old else pending
+                rows.add(key, marshal.dumps((records, *totals)))
+
+            with path.open(encoding="utf-8") as f:
+                for line in f:
+                    if line.strip() and not line.startswith("#"):
+                        key, form, count, variants, *rest = line.rstrip("\n").split("\t")
+                        if previous is not None and key != previous:
+                            store(previous)
+                            pending.clear()
+                        previous = key
+                        provenance = json.loads(rest[3]) if len(rest) > 3 else {}
+                        pending.append((form, int(count), int(variants), provenance))
+                        totals = tuple(map(int, rest[:3]))
+            if previous is not None:
+                store(previous)
+            return rows
+
+        rows = cached("vowels-lexicon", [path, __file__], build)
         lex = cls()
         lex._entries = rows
 

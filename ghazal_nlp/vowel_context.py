@@ -107,9 +107,14 @@ def compatible(form: str, marked: str, written=False) -> bool:
 
 @lru_cache(maxsize=1)
 def model() -> dict:
-    from ._vowel_tables import load_context
-    with gzip.open(v.DATA / "vowels-context.json.gz", "rt", encoding="utf-8") as f:
-        return load_context(f)
+    from ._vowel_tables import cached, load_context
+    path = v.DATA / "vowels-context.json.gz"
+
+    def build():
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            return load_context(f)
+
+    return cached("vowels-context", [path, __file__], build)
 
 
 @lru_cache(maxsize=16)

@@ -65,3 +65,23 @@ def test_lookup_fast_path_keeps_encoding_normalization():
     for word in ['گل', 'گُل', 'كِتاب', 'کتاب', 'می\u200cرود', 'می\u200dرود', 'أمر', 'أمر', 'آرد', 'خانۀ', '\u200cگل']:
         key = v.skeleton(v.split_terminal(v.canonicalize(v.fold(word)))[0])
         assert lex.lookup(word) == entries.get(key)
+
+
+def test_cached_tables_build_once_and_read_back(tmp_path, monkeypatch):
+    from ghazal_nlp._vowel_tables import cached
+    source = tmp_path / 'source.txt'
+    source.write_text('گل', encoding='utf-8')
+    built = []
+
+    def build():
+        built.append(1)
+        table = PackedMap()
+        table.add('گل', b'1')
+        return table
+
+    monkeypatch.setenv('GHAZAL_NLP_CACHE', str(tmp_path / 'cache'))
+    first, second = cached('t', [source], build), cached('t', [source], build)
+    assert len(built) == 1 and second == first and second['گل'] == b'1'
+    source.write_text('دل', encoding='utf-8')
+    cached('t', [source], build)
+    assert len(built) == 2
