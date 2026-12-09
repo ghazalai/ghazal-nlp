@@ -553,6 +553,43 @@ weighted to how often each kind of line occurs:
 ghazal-nlp arabic "چنانکه گفته‌اند الحمد لله رب العالمین و ..."
 ```
 
+### `language`: Arabic and Turkish lines in Persian verse
+
+Persian poets wrote Arabic and Turkish too, whole poems and single hemistichs
+inside Persian ones, and the scanner reads every line as Persian. `language`
+says which of the three a line is in. It's a note beside the scan and stops
+nothing: the line is scanned either way. Turkish means Turkish in Persian
+script, Azerbaijani or Ottoman. Standard library only.
+
+```python
+from ghazal_nlp import language
+
+language.line("الا یا ایها الساقی ادر کأسا و ناولها")  # 'ar'
+language.poem(lines)  # 'fa', 'ar' or 'tr' for each line of one poem
+```
+
+`poem` reads a poem's lines together: where at least half of four lines or
+more are Arabic, or Turkish, a line the letters leave open goes with them.
+`ghazal-nlp scan` prints the note under a line that isn't Persian; its JSON
+and the `scan_verse` tool carry it for every line.
+
+It's a naive Bayes model over groups of up to five letters. Tested by me, once,
+on poems it hadn't seen: Ganjoor's Arabic, Turkish and mixed (ملمع) collections
+and six kinds of Persian text, verse and prose. A collection isn't one language
+(a Persian divan holds Arabic hemistichs, an Arabic section holds Persian
+poems), so I read every line it called otherwise than its collection and scored
+against the reading:
+
+| of 100 lines | read alone | read in its poem |
+|---|---:|---:|
+| Arabic lines missed (1,663 lines) | 1.8 | 0.8 |
+| Turkish lines missed (562) | 2.8 | 1.1 |
+| lines of mixed poems called wrong (149) | 1.3 | 1.3 |
+| Persian lines called Arabic or Turkish (4,524) | 0.6 | 0.6 |
+
+Persian is worst in Baba Taher's dialect, 1.5 in 100 (its دیرم and دیره look
+like Turkish دیر); the other five kinds stay between 0 and 0.8.
+
 ### `normalize`: the Ghazal Corpus normalizer
 
 The normalizer behind the `normalized` column of the Ghazal Corpus, version
@@ -621,6 +658,7 @@ lists them); each TSV's header says where it comes from. `ezafe-junction-counts.
 and `ezafe-junction-trees.json` are `junction`'s counts and trees. `data/normalize` holds
 the normalizer's tables as the corpus has them, counted on the corpus.
 `tokenizer.json` is the tokenizer; `data/LICENSE` says what it was learned from.
+`language-ngrams.tsv.gz` is `language`'s table of letter groups; `data/LICENSE` says the same for it.
 The Arabic model also derives statistics and parameters from Ganjoor and the
 sources listed in its provenance; it is CC BY-SA 4.0.
 The vowel tables and models are also CC BY-SA 4.0; HomoRich's recommended

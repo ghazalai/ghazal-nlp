@@ -1,4 +1,4 @@
-from . import aruz, checking, normalize, orthography, verb, vowels
+from . import aruz, checking, language, normalize, orthography, verb, vowels
 
 
 LOCAL = "Runs locally, without a network or key. Uses the package's rules; no spelling tables or hosted checks. "
@@ -56,17 +56,19 @@ def scanned(text, compact=False):
     scanner = aruz.scanner()
     poem = aruz.scan_poem(text, scanner)
     scans = [scanner.scan(line) for line in lines]
+    notes = language.poem(lines)
     best = next(iter(poem.metres), None)
     pattern = next((p for s in scans for m, p in zip(s.metres, s.patterns) if m == best), None)
     if compact:
         return {"metre": best, "pattern": pattern, "lines": [
             f"{i} " + (f"fits, licences: {dict(s.candidates)[best]}" if best in s.metres
-                        else s.abstention or "no reading in this metre") for i, s in enumerate(scans, 1)]}
+                        else s.abstention or "no reading in this metre") + (f", reads as {language.NAMES[note]}" if note != "fa" else "")
+            for i, (s, note) in enumerate(zip(scans, notes), 1)]}
     return {"written": len(aruz.hemistichs(text)), "best": list(poem.metres), "metres": [
         {"label": m, "pattern": next((p for s in scans for label, p in zip(s.metres, s.patterns) if label == m), None),
          "support": sum(m in s.metres for s in scans),
          "licences": sum(dict(s.candidates).get(m, 0) for s in scans)} for m in poem.metres],
-        "lines": [{"text": s.line, "metres": list(s.metres), "abstention": s.abstention} for s in scans]}
+        "lines": [{"text": s.line, "metres": list(s.metres), "abstention": s.abstention, "language": note} for s, note in zip(scans, notes)]}
 
 
 def conjugated(text):
@@ -101,7 +103,7 @@ TOOLS = {
     "explain_rule": (explain, {"rule": TEXT}, "Explain a rule by id: title, statement, source and example."),
     "normalize": (normalized, {"text": TEXT, "verse": BOOL}, "Normalize text for storage or comparison. Returns text and normalizer version."),
     "add_vowels": (vowelled, {"text": TEXT, "mode": choice("full", "minimal"), "compact": BOOL}, "Add confident vowel marks. Returns text and words, or text and unsure with compact."),
-    "scan_verse": (scanned, {"text": TEXT, "compact": BOOL}, "Scan metre, up to 40 hemistichs. Returns best, metres and lines; compact returns metre, pattern and lines. Rhyme inference and calibrated verse confidence need the hosted API."),
+    "scan_verse": (scanned, {"text": TEXT, "compact": BOOL}, "Scan metre, up to 40 hemistichs. Returns best, metres and lines, each line with its language (fa, ar or tr; a note, every line is scanned as Persian); compact returns metre, pattern and lines. Rhyme inference and calibrated verse confidence need the hosted API."),
     "conjugate_verb": (conjugated, {"text": TEXT}, "Read verbs in the first 40 words and build conjugation tables. Returns verbs, constructions and tables."),
 }
 

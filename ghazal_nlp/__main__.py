@@ -4,7 +4,7 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from . import arabic, arabic_eval, aruz, aruz_eval, ezafe, ganjoor, orthography, rhyme, rhyme_eval, verb, verb_eval, vowels
+from . import arabic, arabic_eval, aruz, aruz_eval, ezafe, ganjoor, language, orthography, rhyme, rhyme_eval, verb, verb_eval, vowels
 from . import checking, gate, normalize
 from . import aruz_baselines, g2p_eval, orthography_eval, shahnameh_eval
 
@@ -26,17 +26,24 @@ def snapshot(a):
 
 def scan(a):
     scanner = aruz.Scanner(lexicon=None if a.no_lexicon else aruz.WeightLexicon.load(), marks=None if a.stripped else aruz.Marks())
+    text = "\n".join(lines(a))
+    notes = language.poem(aruz.hemistichs(text))
     if a.poem:
-        result = aruz.scan_poem("\n".join(lines(a)), scanner)
-        return dump(result) if a.json else print(" | ".join(result.metres) or "abstains", f"· {result.support} of {result.lines} hemistichs")
-    scans = [scanner.scan(line) for line in aruz.hemistichs("\n".join(lines(a)))]
+        result, other = aruz.scan_poem(text, scanner), {code: notes.count(code) for code in ("ar", "tr") if code in notes}
+        if a.json:
+            return dump(asdict(result) | {"languages": other})
+        return print(" | ".join(result.metres) or "abstains", f"· {result.support} of {result.lines} hemistichs",
+                     *(f"· {n} read as {language.NAMES[code]}" for code, n in other.items()))
+    scans = [scanner.scan(line) for line in aruz.hemistichs(text)]
     if a.json:
-        return dump(scans)
-    for s in scans:
+        return dump([asdict(s) | {"language": note} for s, note in zip(scans, notes)])
+    for s, note in zip(scans, notes):
         line = s.line
         print(line, "\n  ", " | ".join(s.metres) or f"abstains: {s.abstention}")
         if s.metres:
             print("  ", " ".join(s.weights), "·", ", ".join(s.devices) or "no licences")
+        if note != "fa":
+            print("  ", f"reads as {language.NAMES[note]}, scanned as Persian")
 
 
 def aruz_scores(a):

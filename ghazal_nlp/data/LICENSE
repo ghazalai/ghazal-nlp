@@ -34,6 +34,13 @@ lines from fawikisource, Naskban, books, Ganjoor, fawiki, fawikiquote, Tasnim,
 IRIB News, Mizan, HPLT, Virgool, Telegram channels. Its provenance field lists
 each source's recorded licence.
 
+language-ngrams.tsv.gz is CC BY-SA 4.0: log odds for groups of one to five
+letters, not passages. It was learned from Ganjoor, Persian Wikipedia and
+Virgool (Persian), Arabic Wikisource and Wikipedia (Arabic), and South
+Azerbaijani Wikipedia, FineWeb2, Azerbaijani Wikisource and printed divans read
+by OCR (Turkish in Persian script). Virgool, FineWeb2 and some of the divans
+state no licence; none of their text is redistributed.
+
 tokenizer.json holds a vocabulary of 32,000 subword entries and their scores,
 not passages. It was learned from 0.2 GB of text: Persian Wikipedia and its
 sister projects, Ganjoor, web pages (FineWeb2, HPLT, MirasText), weblogs,
