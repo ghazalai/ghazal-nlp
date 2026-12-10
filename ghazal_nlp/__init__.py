@@ -2,7 +2,7 @@
 
 import importlib
 
-__version__ = "0.16.0"
+__version__ = "0.17.0"
 __all__ = ["arabic", "aruz", "ezafe", "normalize", "orthography", "verb", "vowels"]
 
 
