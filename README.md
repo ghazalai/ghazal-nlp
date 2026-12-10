@@ -149,6 +149,68 @@ ghazal-nlp aruz-eval poems.jsonl --by poet --weights poet/weights.tsv
 ghazal-nlp aruz-baselines benchmark.jsonl xlmr.jsonl
 ```
 
+### `aruz_model`: one metre, and how sure
+
+The scanner lists every metre a line admits and counts licences, so prose that
+half fits and a line with a word missing still get a metre. `aruz_model` gives
+each of the scanner's choices a probability instead: which syllable a word
+takes at each letter (a word it hasn't seen is read by words spelled like it),
+whether an ezāfe glide follows a word, how often a long stands for two shorts.
+They're learned from 102,363 Ganjoor poems with a metre label, outside the
+held-out fifth. A line gets one metre, or two when the line alone can't tell
+them apart, or a refusal with its reason: `unreadable`, `no metre` or
+`several metres`. Standard library only; the first use builds a table (kept in
+`GHAZAL_NLP_CACHE`, if set).
+
+```python
+from ghazal_nlp import aruz_model
+
+r = aruz_model.reader()
+a = r.read("که عشق آسان نمود اول ولی افتاد مشکل‌ها")
+a.metres, a.confidence, a.reason  # one or two metres and how sure; () and the reason for a refusal
+r.read(line, wrong=1)             # at most 1 answer in 100 wrong; the default allows 2
+r.poem(text).metre                # a poem's lines read together
+r.best(line, metre)               # the likeliest reading in a metre: its probability and syllables
+```
+
+Tested once on lines it hadn't seen: verse from the held-out poems, and lines
+with no metre. The gold is Ganjoor's label; where the model's metre for
+the whole poem wasn't the label I read the poem, and corrected the label or
+left its lines out. Of 100 lines of each kind:
+
+| | answered, 2 in 100 | wrong | answered, 1 in 100 | wrong |
+|---|---:|---:|---:|---:|
+| classical verse (2,992 lines) | 78.9 | 0.3 | 47.2 | 0.0 |
+| verse in rare metres (889) | 62.0 | 1.1 | 27.4 | 0.0 |
+| stanza poems (1,500) | 74.2 | 0.2 | 37.2 | 0.2 |
+| verses quoted in prose works, labels not checked (1,500) | 75.6 | 3.3 | 44.4 | 1.1 |
+| songs, labels not checked (270) | 69.7 | 3.3 | 37.0 | 1.1 |
+
+Any metre is wrong for a line that has none. Of 100 such lines, given a metre:
+
+| | 2 in 100 | 1 in 100 |
+|---|---:|---:|
+| a verse with a word dropped (1,000 lines) | 11.9 | 3.9 |
+| … with a word of the next line added (1,000) | 6.3 | 2.3 |
+| … with two neighbouring words exchanged (1,000) | 17.7 | 8.7 |
+| classical prose (1,500) | 2.2 | 0.5 |
+| rhymed prose (1,000) | 2.7 | 0.5 |
+| modern prose (1,500) | 1.1 | 0.1 |
+
+In a mix of 85 classical lines to 15 with no metre, 1.9 of 100 answers were
+wrong at the first setting and 1.1 at the second. Of the 78.9 classical lines
+answered, 13.6 get two metres. Most refusals of real verse are `no metre`
+(13.9 of 100 classical lines against 7.1 `several metres`): telling verse from
+prose is the weaker half. A changed line often still scans, a dropped و or two
+words of one weight, and I haven't read which of those do.
+
+On 4,000 other poems read whole, the model's metre wasn't Ganjoor's label for
+37. I read the 37: 32 labels are wrong, 4 poems are two poems or two metres
+under one label, and 1 is in a metre outside the list, where the model gives a
+neighbour. `scan_poem` is wrong on 58 of the same poems. The poems where the
+model and the label agree weren't read. It knows the scanner's 65 metres and
+answers a line in any other with a neighbour; a poem in two metres gets one.
+
 ### `rhyme`: qāfiya and radif
 
 Give it a poem, one hemistich per line, and its form (ghazal, qasida, qeta,
@@ -659,6 +721,7 @@ and `ezafe-junction-trees.json` are `junction`'s counts and trees. `data/normali
 the normalizer's tables as the corpus has them, counted on the corpus.
 `tokenizer.json` is the tokenizer; `data/LICENSE` says what it was learned from.
 `language-ngrams.tsv.gz` is `language`'s table of letter groups; `data/LICENSE` says the same for it.
+`aruz-model.tsv.gz` is `aruz_model`'s table of counts.
 The Arabic model also derives statistics and parameters from Ganjoor and the
 sources listed in its provenance; it is CC BY-SA 4.0.
 The vowel tables and models are also CC BY-SA 4.0; HomoRich's recommended
