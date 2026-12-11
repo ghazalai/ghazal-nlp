@@ -3,7 +3,7 @@
 import importlib
 
 __version__ = "0.17.0"
-__all__ = ["arabic", "aruz", "ezafe", "normalize", "orthography", "verb", "vowels"]
+__all__ = ["arabic", "aruz", "ezafe", "normalize", "orthography", "verb", "verb_old", "vowels"]
 
 
 def __getattr__(name):

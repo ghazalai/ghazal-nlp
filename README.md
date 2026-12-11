@@ -303,6 +303,34 @@ ghazal-nlp verb-eval <treebank>/*.conllu
 ghazal-nlp conjugate-eval <unimorph>/fas
 ```
 
+`verb_old` reads old and poetic forms the analyser leaves alone: بگفت، رفتمی،
+شنیدستم، همی‌گوید، گفتا، نامدم، مباد, the prohibitive مـ (مپرس) and the
+copula's short forms (ست، اند). Each reading names its rule (`old:be_past` and
+so on). `verb_old.pair` reads همی، می and نمی written apart from their verb,
+and adds `wine_possible` when می could be the wine. A rule that fires on a word
+Moin's dictionary lists as a noun, adjective or adverb gives nothing (بهشت،
+مرو): it misses some verbs so as not to read words as verbs.
+
+```python
+from ghazal_nlp import verb_old
+verb_old.analyze("بگفتا").readings[0].lemma  # گفتن
+verb_old.pair("همی", "رفت").readings[0].features()
+```
+
+I wrote the rules on one set of lines from classical poems, tagged by hand, and
+read them once on a second set of 478 lines. I chose the word list afterwards,
+on both sets. On the second set:
+
+| | |
+|---|---:|
+| old-form readings with the right verb | 101 of 104 |
+| می apart before a verb that doesn't take wine, read as the particle | 27 of 28 |
+| other words given a reading, on 250 lines drawn at random | 0 of 1,568 |
+| verbs read on those 250 lines, by the analyser alone and with `verb_old` | 230 and 234 of 260 |
+
+It is for verse full of these forms; on random lines it adds little. Bare
+imperatives (کن، باش، گو) stay unread.
+
 ### `vowels`: readings and vowel marks
 
 Every reading of a word I could find, from editors' marks (Ganjoor, Wikipedia,

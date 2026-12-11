@@ -65,6 +65,10 @@ https://kaikki.org/dictionary/Persian/
 Dehkhoda infinitive entries were also consulted for stem facts; no dictionary
 definitions or corpus passages are reproduced in these tables.
 
+verb-old-words.tsv lists the words that Mohammad Moin's Farhang-e Farsi labels as
+nouns, adjectives or adverbs, read from OCR of the printed volumes and from a
+Babylon glossary of it. It holds words only; no definitions are reproduced.
+
 orthography-splits.tsv and orthography-copula.tsv are licensed under CC BY-SA 4.0
 instead of the default above. Both contain word forms and
 counts from rows of the Ghazal Corpus ingestion (2026-11-09),
