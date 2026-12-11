@@ -25,5 +25,13 @@ def test_the_likeliest_reading_in_a_metre():
     assert reader().best(HAFEZ[1], "no such metre") is None
 
 
+
+def test_an_overlong_syllable_ends_the_half_of_a_dowri_metre():
+    # Shamisa's examples, «عروض و قافیه», pp. 49–50
+    assert reader().read("نامه نوشتن چه سود چون نرسد سوی دوست").metres == ("مفتعلن فاعلن مفتعلن فاعلن (منسرح مطوی مکشوف)",)
+    assert reader().read("درمان نکردند مسکین غریبان").metres == ("مستفعلن فع مستفعلن فع (متقارب مثمن اثلم)",)
+    probability, syllables = reader().best("نامه نوشتن چه سود چون نرسد سوی دوست", "مفتعلن فاعلن مفتعلن فاعلن (منسرح مطوی مکشوف)")
+    assert "overlong_as_long" in {d for s in syllables for d in s.devices}
+
 def test_the_table_is_whole():
     assert len(reader().counts) == 837_271

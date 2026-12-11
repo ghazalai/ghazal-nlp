@@ -20,7 +20,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from ._vowel_tables import PackedMap, cached
-from .aruz import (CAESURA, COST, EBDAL, EZAFE, EZAFE_LONG, FINAL, GLIDE, LONG, TASHDID, WASL, WRITTEN_EZAFE,
+from .aruz import (CAESURA, COST, EBDAL, EZAFE, EZAFE_LONG, FINAL, GLIDE, LONG, OVERLONG, TASHDID, WASL, WRITTEN_EZAFE,
                    WRITTEN_GEMINATION, Devices, Marks, ScriptError, Syllable, Trie, _glide, _moves, _pattern_slots,
                    _word_spans, device_names, hemistichs, prepare, scanner)
 
@@ -211,9 +211,9 @@ class Reader:
                             into[landed] = into.get(landed, 0.0) + a * f
                         if nxt != n:
                             if trie.caesura and not licence and skel.word[nxt] != skel.word[nxt - 1]:
-                                spilled = trie.spill(node, realized)
-                                if spilled is not None:
-                                    into[spilled] = into.get(spilled, 0.0) + a * f
+                                for edge in (trie.spill(node, realized), trie.clip(node, realized)):
+                                    if edge is not None:
+                                        into[edge] = into.get(edge, 0.0) + a * f
                         elif not licence:  # the last syllable of a hemistich counts long whatever it is
                             for child in trie.children[node].values():
                                 if trie.terminal[child] is not None and child != landed:
@@ -328,6 +328,9 @@ class Reader:
                                 spilled = trie.spill(node, realized)
                                 if spilled is not None:
                                     offer(arrive[nxt], spilled, a * f, step)
+                                clipped = trie.clip(node, realized)
+                                if clipped is not None:
+                                    offer(arrive[nxt], clipped, a * f, (trail, Syllable(letters, skel.word[i], LONG, device_names(dev | OVERLONG))))
                         elif not licence:
                             for ch, child in trie.children[node].items():
                                 if trie.terminal[child] is not None and child != landed and a * f > done[0]:

@@ -540,6 +540,11 @@ class Trie:
         """An overlong ending the دوری half, its short carried across."""
         return self.walk(node, LONG + CAESURA + SHORT) if weights == LONG + SHORT else None
 
+    def clip(self, node: int, weights: str) -> int | None:
+        """An overlong ending the دوری half as one long, its extra consonant not counted, as at a hemistich's end
+        (Shamisa, «عروض و قافیه», pp. 42 and 49–50)."""
+        return self.walk(node, LONG + CAESURA) if weights == LONG + SHORT else None
+
 
 def _syllables_of(skel: Skeleton, trail) -> tuple[Syllable, ...]:
     out = []

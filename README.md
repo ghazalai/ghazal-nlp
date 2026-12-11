@@ -211,6 +211,24 @@ neighbour. `scan_poem` is wrong on 58 of the same poems. The poems where the
 model and the label agree weren't read. It knows the scanner's 65 metres and
 answers a line in any other with a neighbour; a poem in two metres gets one.
 
+Since 0.19.0, in a metre made of two equal halves (منسرح مطوی مکشوف، مضارع
+مثمن اخرب and the like), an overlong syllable that ends the first half may fill
+its last place, its extra consonant not counted, as at a hemistich's end
+(Shamisa, «عروض و قافیه», pp. 49–50). The tables above are of 0.17.0. I tested
+the change once on 4,000 poems none of my tests had used, against 0.17.0:
+
+| | 0.17.0 | 0.19.0 |
+|---|---:|---:|
+| lines of the 111 poems in such metres, answered at 2 in 100 | 67.8 | 75.9 |
+| … wrong | 1.8 | 1.9 |
+| all 40,275 lines, answered at 2 in 100 | 78.4 | 78.6 |
+| … wrong | 0.82 | 0.82 |
+| all 40,275 lines, answered at 1 in 100 | 47.1 | 47.0 |
+| poems whose metre isn't the label | 42 | 42 |
+
+The scanner itself is unchanged: given the same reading, it let rare metres of
+two halves take single lines of common ones.
+
 ### `rhyme`: qāfiya and radif
 
 Give it a poem, one hemistich per line, and its form (ghazal, qasida, qeta,
