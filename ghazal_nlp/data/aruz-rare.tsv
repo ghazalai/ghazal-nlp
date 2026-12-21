@@ -1,0 +1,590 @@
+# Metres the scanner's list lacks, as aruz_rare reads them; u short, - long. No verses.
+# cut: the syllables before the break, where the line has two halves. standing: A whole poems known, B a line or a list, C no poem known.
+# in words: where the metre is known from. metre: the metre the string is filed under. let in by: the standing with which it came into the list. w: its weight in the rule.
+string	cut	standing	in words	metre	let in by	w
+--------	4	A	on 2 Ganjoor poems	--------	A	2
+----u-----u-	6	B	in Behbahani's list	----u-----u-	B	0.1
+----u----u----		B	an example in Najafi	----u----u----	B	0.1
+----u-u-----u-u-	8	B	an example in Tabibzadeh	----u-u-----u-u-	B	0.1
+----uu-----uu-	7	B	in Behbahani's list	----uu-----uu-	B	0.1
+---u----		C	listed, no poem known	---u----	C	0.03
+---u----u-	5	B	an example in Tabibzadeh	---u----u-	B	0.1
+---u---u---u---		B	in Khanlari's catalogue	---u---u---u---	B	0.1
+---u---u---u----		B	in Khanlari's catalogue	---u---u---u----	B	0.1
+---u---u-uu-		C	in Thiesen's reference list, no poem known	---u---u-uu-	C	0.03
+---u--u----u--u-	8	B	in Behbahani's list	---u--u----u--u-	B	0.1
+---uu---		B	an example in Tabibzadeh	u--uu---	B	0.1
+---uu--uu--uu-		B	an example in Tabibzadeh	u--uu--uu--uu-	B	0.1
+---uu-u-u--		B	an example in Tabibzadeh	u--uu-u-u--	B	0.1
+--u------u---		A	on 1 Ganjoor poems	--u------u---	A	1
+--u------u----	7	B	in Khanlari's catalogue	--u------u----	B	0.1
+--u-----u--	6	B	an example in Tabibzadeh	--u-----u--	B	0.1
+--u-----u---	6	B	in Behbahani's list	--u-----u---	B	0.1
+--u----u----u--		B	an example in Tabibzadeh	--u----u----u--	B	0.1
+--u----u----u----u--		B	an example in Tabibzadeh	--u----u----u----u--	B	0.1
+--u---u-		A	on 4 Ganjoor poems	--u---u-	A	4
+--u---u--		A	on 2 Ganjoor poems	--u---u--	A	2
+--u---u---		B	an example in Tabibzadeh	--u---u---	B	0.1
+--u---u----		B	in Khanlari's catalogue	--u---u----	B	0.1
+--u---u-----u---u---	10	B	an example in Tabibzadeh	--u---u-----u---u---	B	0.1
+--u---u----u---u--	9	B	in Khanlari's catalogue	--u---u----u---u--	B	0.1
+--u---u---u---		B	an example in Tabibzadeh	--u---u---u---	B	0.1
+--u---u---u----		B	in Khanlari's catalogue	--u---u---u----	B	0.1
+--u---u---u---u--		B	a poet cited in Abolhasani	--u---u---u---u--	B	0.1
+--u---u---u---u---		B	an example in Najafi	--u---u---u---u---	B	0.1
+--u---u---u---u---u-		B	a poet cited in Abolhasani	--u---u---u---u---u-	B	0.1
+--u---u---u---u---u---u-		B	in Thiesen's reference list, with a poem known	--u---u---u---u---u---u-	B	0.1
+--u---u---u-u--		B	in Behbahani's list	--u---u---u-u--	B	0.1
+--u---u--u-		A	on 1 Ganjoor poems	--u---u--u-	A	1
+--u---u--u--		B	an example in Tabibzadeh	--u---u--u--	B	0.1
+--u---u--uu-		B	in Behbahani's list	--u---u--uu-	B	0.1
+--u---u-u-		B	in Behbahani's list	--u---u-u-	B	0.1
+--u---u-u--		A	on 1 Ganjoor poems	--u---u-u--	A	1
+--u---u-uu-		C	an example by no known poet in Najafi	--u---u-uu-	C	0.03
+--u--u--		B	an example in Tabibzadeh	u-u--u--	B	0.1
+--u--u---		B	an example in Tabibzadeh	--u--u---	B	0.1
+--u--u-----u--u---	9	B	an example in Tabibzadeh	--u--u-----u--u---	B	0.1
+--u--u----u-		B	in Behbahani's list	--u--u----u-	B	0.1
+--u--u----u---	8	B	in Behbahani's list	--u--u----u---	B	0.1
+--u--u---u-		B	in Behbahani's list	--u--u---u-	B	0.1
+--u--u---u--		B	in Behbahani's list	--u--u---u--	B	0.1
+--u--u---u--u-	7	B	in Khanlari's catalogue	--u--u---u--u-	B	0.1
+--u--u--u-		B	a poet cited in Abolhasani	--u--u--u-	B	0.1
+--u--u--u--		B	an example in Tabibzadeh	--u--u--u--	B	0.1
+--u--u--u---		C	listed, no poem known	--u--u--u---	C	0.03
+--u--u--u--u--		B	a poet cited in Abolhasani	--u--u--u--u--	B	0.1
+--u--u--u--u---		B	an example in Najafi	--u--u--u--u---	B	0.1
+--u--u--u--u--u-		B	an example in Najafi	--u--u--u--u--u-	B	0.1
+--u--u--u--u--u--		B	an example in Najafi	--u--u--u--u--u--	B	0.1
+--u--u-u-		B	an example in Tabibzadeh	u-u--u-u-	B	0.1
+--u--u-u--		B	in Khanlari's catalogue	مفاعلن فع مفاعلن فع	B	0.1
+--u--u-u---u--u-u-	9	B	in Behbahani's list	--u--u-u---u--u-u-	B	0.1
+--u--u-u--u-		B	in Khanlari's catalogue	u-u--u-u--u-	B	0.1
+--u--uu-		B	an example in Tabibzadeh	u-u--uu-	B	0.1
+--u--uu---u--uu-	8	B	in Behbahani's list	--u--uu---u--uu-	B	0.1
+--u--uu--u-u-		B	an example in Tabibzadeh	--u--uu--u-u-	B	0.1
+--u--uu-u-u-		B	an example in Tabibzadeh	u-u--uu-u-u-	B	0.1
+--u-u---		B	in Behbahani's list	u-u-u---	B	0.1
+--u-u-----u-u---	8	B	in Behbahani's list	--u-u-----u-u---	B	0.1
+--u-u----u--		B	an example in Najafi	--u-u-uu--u--	B	0.1
+--u-u----u-u-		A	on 3 Ganjoor poems	--u-u----u-u-	A	3
+--u-u---u--		C	an example by no known poet in Najafi	--u-u---u--	C	0.03
+--u-u--u-		B	a poet cited in Abolhasani	--u-u--u-	B	0.1
+--u-u--u--		B	an example in Tabibzadeh	--u-u--u--	B	0.1
+--u-u--u---		A	on 1 Ganjoor poems	--u-u--u---	A	1
+--u-u-u-		B	an example in Tabibzadeh	u-u-u-u-	B	0.1
+--u-u-u--		B	an example in Tabibzadeh	u-u-u-u--	B	0.1
+--u-u-u---		A	on 1 Ganjoor poems	--u-u-u---	A	1
+--u-u-u----		B	in Behbahani's list	--u-u-u----	B	0.1
+--u-u-u----u-u-u--	9	B	in Behbahani's list	--u-u-u----u-u-u--	B	0.1
+--u-u-u---u-u-u-	8	B	in Khanlari's catalogue	--u-u-u---u-u-u-	B	0.1
+--u-u-u-u-		B	an example in Tabibzadeh	u-u-u-u-u-	B	0.1
+--u-u-u-u--		B	an example in Tabibzadeh	u-u-u-u-u--	B	0.1
+--u-u-u-u-u-		B	an example in Tabibzadeh	u-u-u-u-u-u-	A	0.1
+--u-u-u-u-u--		B	an example in Tabibzadeh	u-u-u-u-u-u--	B	0.1
+--u-u-u-uu-u-		C	listed, no poem known	--u-u-u-uu-u-	C	0.03
+--u-u-uu-		A	on 1 Ganjoor poems	--u-u-uu-	A	1
+--u-u-uu----		B	an example in Tabibzadeh	--u-u-uu----	B	0.1
+--u-u-uu-----u-u-uu---	11	B	an example in Najafi	--u-u-uu-----u-u-uu---	B	0.1
+--u-u-uu----u-u-	10	B	in Behbahani's list	--u-u-uu----u-u-	B	0.1
+--u-u-uu----u-u-uu--	10	B	in Behbahani's list	--u-u-uu----u-u-uu--	B	0.1
+--u-u-uu---u-u-uu-	9	B	in Behbahani's list	--u-u-uu---u-u-uu-	B	0.1
+--u-u-uu--u--		B	an example in Tabibzadeh	--u-u-uu--u--	B	0.1
+--u-u-uu-u-uu-	9	B	in Behbahani's list	--u-u-uu-u-uu-	B	0.1
+--u-uu--		B	in Behbahani's list	u-u-uu--	B	0.1
+--u-uu---		B	in Behbahani's list	u-u-uu---	B	0.1
+--u-uu-----u-uu---	9	B	in Behbahani's list	--u-uu-----u-uu---	B	0.1
+--u-uu----u-uu-	8	B	in Behbahani's list	--u-uu----u-uu-	B	0.1
+--u-uu----u-uu--		A	on 3 Ganjoor poems	--u-uu----u-uu--	A	3
+--u-uu---u--		A	on 1 Ganjoor poems	--u-uu---u--	A	1
+--u-uu--u--		B	an example in Tabibzadeh	u-u-uu--u--	B	0.1
+--u-uu--u-u-		B	an example in Tabibzadeh	u-u-uu--u-u-	B	0.1
+--u-uu--u-u-uu-		B	an example in Tabibzadeh	مفاعلن فعلاتن مفاعلن فعلن (مجتث مثمن مخبون محذوف)	B	0.1
+--u-uu--uu--		B	an example in Najafi	u-u-uu--uu--	B	0.1
+--u-uu-u-u-		B	an example in Tabibzadeh	--u-uu-u-u-	B	0.1
+--u-uu-u-uu-		B	an example in Tabibzadeh	--u-uu-u-uu-	B	0.1
+--uu----		B	an example in Tabibzadeh	--uu----	B	0.1
+--uu------uu----	8	B	in Behbahani's list	--uu------uu----	B	0.1
+--uu-----uu--		A	on 1 Ganjoor poems	--uu-----uu--	A	1
+--uu-----uu----	7	B	an example in Tabibzadeh	--uu-----uu----	B	0.1
+--uu----uu--	6	B	in Behbahani's list	--uu----uu--	B	0.1
+--uu---u-		A	on 1 Ganjoor poems	--uu---u-	A	1
+--uu---uu--		C	listed, no poem known	--uu---uu--	C	0.03
+--uu---uu---		C	listed, no poem known	--uu---uu---	C	0.03
+--uu---uu----		B	an example in Tabibzadeh	--uu---uu----	B	0.1
+--uu---uu---u-		C	listed, no poem known	--uu---uu---u-	C	0.03
+--uu---uu---uu-		C	listed, no poem known	--uu---uu---uu-	C	0.03
+--uu---uu---uu--		B	an example in Tabibzadeh	--uu---uu---uu--	B	0.1
+--uu---uu---uu---		C	listed, no poem known	--uu---uu---uu---	C	0.03
+--uu---uu---uu----		B	a poet cited in Abolhasani	--uu---uu---uu----	B	0.1
+--uu---uu---uu---u-		C	listed, no poem known	--uu---uu---uu---u-	C	0.03
+--uu---uu---uu---uu-		B	an example in Tabibzadeh	--uu---uu---uu---uu-	B	0.1
+--uu--u-		B	an example in Tabibzadeh	--uu--u-	B	0.1
+--uu--u-u---uu--u-u-	10	B	an example in Tabibzadeh	--uu--u-u---uu--u-u-	B	0.1
+--uu--u-u-uu-		B	an example in Tabibzadeh	u-uu--u-u-uu-	B	0.1
+--uu--uu-		B	an example in Tabibzadeh	--uu--uu-	B	0.1
+--uu--uu--		B	in Khanlari's catalogue	--uu--uu--	B	0.1
+--uu--uu---		A	on 1 Ganjoor poems	--uu--uu---	A	1
+--uu--uu----uu--uu--	10	B	an example in Tabibzadeh	--uu--uu----uu--uu--	B	0.1
+--uu--uu---uu--uu-	9	B	in Behbahani's list	--uu--uu---uu--uu-	B	0.1
+--uu--uu--u-		A	on 1 Ganjoor poems	--uu--uu--u-	A	1
+--uu--uu--uu---		A	on 5 poems of Parhizi's corpus	--uu--uu--uu---	A	4.646
+--uu--uu--uu--uu--		B	a poet cited in Abolhasani	--uu--uu--uu--uu--	B	0.1
+--uu-u--		B	an example in Tabibzadeh	u-uu-u--	B	0.1
+--uu-u-----uu-u---	9	B	in Behbahani's list	--uu-u-----uu-u---	B	0.1
+--uu-u----uu-u--	8	B	a poet cited in Abolhasani	--uu-u----uu-u--	B	0.1
+--uu-u---uu-u-	7	A	on 1 Ganjoor poems	--uu-u---uu-u-	A	1
+--uu-u-u-		B	an example in Tabibzadeh	--uu-u-u-	B	0.1
+--uu-u-u----uu-u-u--	10	B	an example in Tabibzadeh	--uu-u-u----uu-u-u--	B	0.1
+--uu-u-u---uu-u-u-	9	B	in Behbahani's list	--uu-u-u---uu-u-u-	B	0.1
+--uu-u-u--u-		B	an example in Tabibzadeh	--uu-u-u--u-	B	0.1
+--uu-u-u--uu--		C	listed, no poem known	--uu-u-u--uu--	C	0.03
+--uu-u-u--uu---		B	in Thiesen's reference list, with a poem known	--uu-u-u--uu---	B	0.1
+--uu-u-u-u--		C	listed, no poem known	--uu-u-u-u--	C	0.03
+--uu-u-u-u-u---		C	in Thiesen's reference list, no poem known	--uu-u-u-u-u---	C	0.03
+--uu-u-u-uu-		B	an example in Najafi	--uu-u-u-uu-	B	0.1
+--uu-u-uu-		B	an example in Tabibzadeh	u-uu-u-uu-	B	0.1
+--uu-u-uu---uu-u-uu-	10	B	in Behbahani's list	--uu-u-uu---uu-u-uu-	B	0.1
+--uu-uu---		B	an example in Tabibzadeh	--uu-uu---	B	0.1
+--uu-uu---uu-uu-	8	B	in Behbahani's list	--uu-uu---uu-uu-	B	0.1
+-u-----u----	6	A	on 1 Ganjoor poems	-u-----u----	A	1
+-u----u-		C	an example by no known poet in Najafi	-u----u-	C	0.03
+-u----u---		A	on 3 Ganjoor poems	-u----u---	A	3
+-u----u----		C	an example by no known poet in Najafi	-u----u----	C	0.03
+-u----u----u---		B	an example in Tabibzadeh	-u----u----u---	B	0.1
+-u----u--u--		B	in Behbahani's list	-u----u--u--	B	0.1
+-u---u--		B	in Khanlari's catalogue	-u---u--	B	0.1
+-u---u---		B	in Khanlari's catalogue	-u---u---	B	0.1
+-u---u----		B	an example in Tabibzadeh	-u---u----	B	0.1
+-u---u----u-		B	an example in Tabibzadeh	-u---u----u-	B	0.1
+-u---u----u---u---	9	B	in Behbahani's list	-u---u----u---u---	B	0.1
+-u---u---u---		A	on 1 Ganjoor poems	-u---u---u---	A	1
+-u---u---u----		B	an example in Tabibzadeh	-u---u---u----	B	0.1
+-u---u---u---u---		B	a poet cited in Abolhasani	-u---u---u---u---	B	0.1
+-u---u---u--u-		C	listed, no poem known	-u---u---u--u-	C	0.03
+-u---u---u--u---u-		A	on 1 Ganjoor poems	-u---u---u--u---u-	A	1
+-u---u--u-		B	in Behbahani's list	-u---u--u-	B	0.1
+-u---u--u--		B	in Behbahani's list	-u---u--u--	B	0.1
+-u---u--u---	7	B	an example in Tabibzadeh	-u---u--u---	B	0.1
+-u---u--u---u-	7	A	on 3 Ganjoor poems	-u---u--u---u-	A	3
+-u---u--u-u-		B	in Khanlari's catalogue	-u---u--u-u-	B	0.1
+-u---u-u--		B	in Behbahani's list	-u---u-u--	B	0.1
+-u--u---		B	an example in Tabibzadeh	uu--u---	B	0.1
+-u--u----u--u---	8	B	in Behbahani's list	-u--u----u--u---	B	0.1
+-u--u---u--		B	in Thiesen's reference list, with a poem known	-u--u---u--	B	0.1
+-u--u---u--u--	7	A	on 3 Ganjoor poems	-u--u---u--u--	A	3
+-u--u--u-		A	on 1 Ganjoor poems	-u--u--u-	A	1
+-u--u--u--		A	on 3 Ganjoor poems	-u--u--u--	A	3
+-u--u--u---		B	an example in Tabibzadeh	-u--u--u---	B	0.1
+-u--u--u---u--	10	B	in Behbahani's list	-u--u--u---u--	B	0.1
+-u--u--u---u--u--u--	10	B	an example in Tabibzadeh	-u--u--u---u--u--u--	B	0.1
+-u--u--u--u-		A	on 1 Ganjoor poems	-u--u--u--u-	A	1
+-u--u--u--u--		B	a poet cited in Abolhasani	-u--u--u--u--	B	0.1
+-u--u--u--u--u--u-	9	B	in Behbahani's list	-u--u--u--u--u--u-	B	0.1
+-u--u--u-u-		C	in Thiesen's reference list, no poem known	-u--u--u-u-	C	0.03
+-u--u-u--		B	in Khanlari's catalogue	uu--u-u--	B	0.1
+-u--u-u--u-		B	in Khanlari's catalogue	-u--u-u--u-	B	0.1
+-u--u-u--u--		B	in Khanlari's catalogue	-u--u-u--u--	B	0.1
+-u--u-u--u--u-u-	8	A	on 1 Ganjoor poems	-u--u-u--u--u-u-	A	1
+-u--u-uu--u--u-uu-	9	B	in Behbahani's list	-u--u-uu--u--u-uu-	B	0.1
+-u--uu--		B	a poet cited in Abolhasani	uu--uu--	B	0.1
+-u--uu--u--uu-	7	A	on 11 poems of Parhizi's corpus	-u--uu--u--uu-	A	11.27
+-u--uu-u-		B	an example in Tabibzadeh	-u--uu-u-	B	0.1
+-u--uu-u--		C	listed, no poem known	-u--uu-u--	C	0.03
+-u--uu-u-u-		B	a poet cited in Abolhasani	-u--uu-u-u-	B	0.1
+-u--uu-u-u--		C	listed, no poem known	uu--uu-u-u--	B	0.03
+-u--uu-u-u---		B	an example in Tabibzadeh	-u--uu-u-u---	B	0.1
+-u--uu-u-u--u-		C	listed, no poem known	-u--uu-u-u--u-	C	0.03
+-u--uu-u-u--uu-		B	an example in Tabibzadeh	-u--uu-u-u--uu-	B	0.1
+-u--uu-uu--	7	C	an example by no known poet in Najafi	-u--uu-uu--	C	0.03
+-u-u----u-u-uu-		A	on 1 Ganjoor poems	-u-u----u-u-uu-	A	1
+-u-u---u-u--	6	B	in Behbahani's list	-u-u---u-u--	B	0.1
+-u-u--u-		B	an example in Tabibzadeh	-u-u--u-	B	0.1
+-u-u--u--		B	an example in Tabibzadeh	-u-u--u--	B	0.1
+-u-u--u--u-		B	in Behbahani's list	-u-u--u--u-	B	0.1
+-u-u--u--u-u--u-		B	in Khanlari's catalogue	-u-u--u--u-u--u-	B	0.1
+-u-u--u-u--		B	an example in Tabibzadeh	-u-u--u-u--	B	0.1
+-u-u--u-u---		C	listed, no poem known	-u-u--u-u---	C	0.03
+-u-u--u-u--u-		B	an example in Tabibzadeh	-u-u--u-u--u-	B	0.1
+-u-u--u-u--u--		B	an example in Tabibzadeh	-u-u--u-u--u--	B	0.1
+-u-u--u-u--u-u-		B	an example in Tabibzadeh	-u-u--u-u--u-u-	B	0.1
+-u-u--u-u--u-u--		C	listed, no poem known	-u-u--u-u--u-u--	C	0.03
+-u-u--u-u--u-u---		B	a poet cited in Abolhasani	-u-u--u-u--u-u---	B	0.1
+-u-u--u-u--u-u--u-		C	listed, no poem known	-u-u--u-u--u-u--u-	C	0.03
+-u-u--u-u--u-u--u--		C	listed, no poem known	-u-u--u-u--u-u--u--	C	0.03
+-u-u--uu-		B	an example in Tabibzadeh	-u-u--uu-	B	0.1
+-u-u-u--		B	an example in Tabibzadeh	uu-u-u--	B	0.1
+-u-u-u---		B	an example in Tabibzadeh	uu-u-u---	B	0.1
+-u-u-u---u-u-u--	8	A	on 1 Ganjoor poems	-u-u-u---u-u-u--	A	1
+-u-u-u--u-u-u-	7	B	in Behbahani's list	-u-u-u--u-u-u-	B	0.1
+-u-u-u-u-		B	an example in Tabibzadeh	uu-u-u-u-	B	0.1
+-u-u-u-u--		B	an example in Tabibzadeh	-u-u-u-u--	B	0.1
+-u-u-u-u--u-u-u-u-	9	B	in Behbahani's list	-u-u-u-u--u-u-u-u-	B	0.1
+-u-u-u-u-u-		B	in Khanlari's catalogue	-u-u-u-u-u-	B	0.1
+-u-u-u-u-u--		B	a poet cited in Abolhasani	-u-u-u-u-u--	B	0.1
+-u-u-u-u-u--u-u-u-u-u-	11	B	an example in Najafi	-u-u-u-u-u--u-u-u-u-u-	B	0.1
+-u-u-u-u-u-u-		B	an example in Tabibzadeh	-u-u-u-u-u-u-	B	0.1
+-u-u-u-u-u-u--		B	a poet cited in Abolhasani	-u-u-u-u-u-u--	B	0.1
+-u-u-u-u-u-u-u-		B	in Khanlari's catalogue	-u-u-u-u-u-u-u-	B	0.1
+-u-u-u-u-u-u-u--		B	in Khanlari's catalogue	-u-u-u-u-u-u-u--	B	0.1
+-u-u-u-u-u-u-u-u-		B	an example in Najafi	-u-u-u-u-u-u-u-u-	B	0.1
+-u-u-u-u-uu-		B	an example in Tabibzadeh	-u-u-u-u-uu-	B	0.1
+-u-u-u-uu--		B	an example in Tabibzadeh	-u-u-u-uu--	B	0.1
+-u-u-uu-		B	in Khanlari's catalogue	uu-u-uu-	B	0.1
+-u-u-uu--		B	an example in Tabibzadeh	uu-u-uu--	B	0.1
+-u-u-uu---		B	an example in Tabibzadeh	-u-u-uu---	B	0.1
+-u-u-uu----u-u-uu---	10	B	in Behbahani's list	-u-u-uu----u-u-uu---	B	0.1
+-u-u-uu---u-u-uu--	9	B	in Behbahani's list	-u-u-uu---u-u-uu--	B	0.1
+-u-u-uu--u-		B	in Khanlari's catalogue	-u-u-uu--u-	B	0.1
+-u-u-uu--u--		B	a poet cited in Abolhasani	-u-u-uu--u--	B	0.1
+-u-u-uu--u-u-		B	a poet cited in Abolhasani	-u-u-uu--u-u-	B	0.1
+-u-u-uu--u-u--		C	listed, no poem known	-u-u-uu--u-u--	C	0.03
+-u-u-uu--u-u-u-		C	listed, no poem known	-u-u-uu--u-u-u-	C	0.03
+-u-u-uu--u-u-uu-		A	on 4 Ganjoor poems	-u-u-uu--u-u-uu-	A	4
+-u-uu---		B	an example in Tabibzadeh	-u-uu---	B	0.1
+-u-uu----u-uu---	8	B	in Behbahani's list	-u-uu----u-uu---	B	0.1
+-u-uu---u-uu--	7	B	in Khanlari's catalogue	-u-uu---u-uu--	B	0.1
+-u-uu--u-		B	an example in Tabibzadeh	-u-uu--u-	B	0.1
+-u-uu--u--		B	an example in Tabibzadeh	-u-uu--u--	B	0.1
+-u-uu--u--u-uu--u-	9	B	in Behbahani's list	-u-uu--u--u-uu--u-	B	0.1
+-u-uu--u-u-		B	an example in Tabibzadeh	-u-uu--u-u-	B	0.1
+-u-uu--u-u--		B	an example in Tabibzadeh	-u-uu--u-u--	B	0.1
+-u-uu--u-u-u-		C	listed, no poem known	-u-uu--u-u-u-	C	0.03
+-u-uu--u-u-uu-		B	a poet cited in Abolhasani	-u-uu--u-u-uu-	B	0.1
+-u-uu--u-u-uu--		B	in Khanlari's catalogue	-u-uu--u-u-uu--	B	0.1
+-u-uu--u-uu-	6	B	an example in Tabibzadeh	-u-uu--u-uu-	B	0.1
+-u-uu--uu--		B	in Khanlari's catalogue	-u-uu--uu--	B	0.1
+-u-uu-u-		B	an example in Tabibzadeh	uu-uu-u-	B	0.1
+-u-uu-u---u-uu-u--	9	B	in Behbahani's list	-u-uu-u---u-uu-u--	B	0.1
+-u-uu-u--u-uu-u-	8	B	in Khanlari's catalogue	-u-uu-u--u-uu-u-	B	0.1
+-u-uuu--u-uuu-		A	on 1 Ganjoor poems	-u-uuu--u-uuu-	A	1
+-uu-----uu----	7	B	an example in Tabibzadeh	-uu-----uu----	B	0.1
+-uu----uu---	6	B	in Behbahani's list	-uu----uu---	B	0.1
+-uu----uu--uu-		B	in Thiesen's reference list, with a poem known	-uu----uu--uu-	B	0.1
+-uu---u-		C	listed, no poem known	-uu---u-	C	0.03
+-uu---uu-		B	an example in Tabibzadeh	-uu---uu-	B	0.1
+-uu---uu---		C	listed, no poem known	-uu---uu---	C	0.03
+-uu---uu---u-		C	listed, no poem known	-uu---uu---u-	C	0.03
+-uu---uu---uu-		B	an example in Tabibzadeh	-uu---uu---uu-	B	0.1
+-uu---uu---uu--		B	an example in Tabibzadeh	-uu---uu---uu--	B	0.1
+-uu---uu---uu---		B	an example in Tabibzadeh	-uu---uu---uu---	B	0.1
+-uu---uu---uu----		C	listed, no poem known	-uu---uu---uu----	C	0.03
+-uu---uu---uu---u-		C	listed, no poem known	-uu---uu---uu---u-	C	0.03
+-uu---uu---uu---uu-		B	an example in Tabibzadeh	-uu---uu---uu---uu-	B	0.1
+-uu---uu--uu---uu-	9	A	on 1 Ganjoor poems	-uu---uu--uu---uu-	A	1
+-uu--u--		B	an example in Tabibzadeh	-uu--u--	B	0.1
+-uu--u---uu--u--	8	B	in Behbahani's list	-uu--u---uu--u--	B	0.1
+-uu--u--uu-	7	B	an example in Tabibzadeh	-uu--u--uu-	B	0.1
+-uu--u--uu--	7	B	in Behbahani's list	-uu--u--uu--	B	0.1
+-uu--u--uu---	7	B	an example in Tabibzadeh	-uu--u--uu---	B	0.1
+-uu--u-u-		B	an example in Tabibzadeh	-uu--u-u-	B	0.1
+-uu--u-u--		A	on 3 Ganjoor poems	-uu--u-u--	A	3
+-uu--u-u--uu--u-u-	9	B	in Behbahani's list	-uu--u-u--uu--u-u-	B	0.1
+-uu--u-u-u-		B	an example in Tabibzadeh	-uu--u-u-u-	B	0.1
+-uu--u-u-uu---		B	an example in Tabibzadeh	-uu--u-u-uu---	B	0.1
+-uu--u-u-uu--u-		A	on 10 poems of Parhizi's corpus	-uu--u-u-uu--u-	A	10.13
+-uu--uu-		B	an example in Tabibzadeh	-uu--uu-	B	0.1
+-uu--uu--		B	an example in Tabibzadeh	-uu--uu--	B	0.1
+-uu--uu---		B	in Khanlari's catalogue	-uu--uu---	B	0.1
+-uu--uu----uu--uu---	10	B	a poet cited in Abolhasani	-uu--uu----uu--uu---	B	0.1
+-uu--uu---uu---		A	on 1 Ganjoor poems	-uu--uu---uu---	A	1
+-uu--uu--u--		B	in Behbahani's list	-uu--uu--u--	B	0.1
+-uu--uu--u-u-		A	on 1 Ganjoor poems	-uu--uu--u-u-	A	1
+-uu--uu--uu-		A	on 3 Ganjoor poems	-uu--uu--uu-	A	3
+-uu--uu--uu---		B	an example in Tabibzadeh	-uu--uu--uu---	B	0.1
+-uu--uu--uu--u-		B	an example in Tabibzadeh	-uu--uu--uu--u-	B	0.1
+-uu--uu-u-u--uu-		B	in Behbahani's list	-uu--uu-u-u--uu-	B	0.1
+-uu-u---uu-u--	7	A	on 4 Ganjoor poems	-uu-u---uu-u--	A	4
+-uu-u--uu-u-	6	B	an example in Tabibzadeh	-uu-u--uu-u-	B	0.1
+-uu-u-u-		B	an example in Tabibzadeh	-uu-u-u-	B	0.1
+-uu-u-u--		B	a poet cited in Abolhasani	-uu-u-u--	B	0.1
+-uu-u-u---		B	a poet cited in Abolhasani	-uu-u-u---	B	0.1
+-uu-u-u----		B	an example in Najafi	-uu-u-u--uu-	B	0.1
+-uu-u-u--u-		B	an example in Tabibzadeh	-uu-u-u--u-	B	0.1
+-uu-u-u--uu-		B	an example in Tabibzadeh	-uu-u-u--uu-	B	0.1
+-uu-u-u--uu--		B	an example in Tabibzadeh	-uu-u-u--uu--	B	0.1
+-uu-u-u--uu----		B	an example in Najafi	-uu-u-u--uu--uu-	B	0.1
+-uu-u-u--uu--uu-		B	in Behbahani's list	-uu-u-u--uu--uu-	B	0.1
+-uu-u-u--uu-u-		B	an example in Tabibzadeh	-uu-u-u--uu-u-	B	0.1
+-uu-u-u--uu-u--		B	an example in Tabibzadeh	-uu-u-u--uu-u--	B	0.1
+-uu-u-u-u-		B	a poet cited in Abolhasani	-uu-u-u-u-	B	0.1
+-uu-u-u-u--		B	an example in Tabibzadeh	-uu-u-u-u--	B	0.1
+-uu-u-u-u-u-		B	in Behbahani's list	-uu-u-u-u-u-	B	0.1
+-uu-u-u-u-u--uu-		C	in Thiesen's reference list, no poem known	-uu-u-u-u-u--uu-	C	0.03
+-uu-u-uu--uu-u-uu-	9	B	in Behbahani's list	-uu-u-uu--uu-u-uu-	B	0.1
+-uu-uu--		B	an example in Tabibzadeh	-uu-uu--	B	0.1
+-uu-uu---uu-uu--	8	B	in Behbahani's list	-uu-uu---uu-uu--	B	0.1
+-uu-uu-u-		B	an example in Tabibzadeh	-uu-uu-u-	B	0.1
+-uu-uu-uu-		B	an example in Tabibzadeh	-uu-uu-uu-	B	0.1
+-uu-uu-uu--		B	an example in Tabibzadeh	-uu-uu-uu--	B	0.1
+-uu-uu-uu-u-		C	listed, no poem known	-uu-uu-uu-u-	C	0.03
+-uu-uu-uu-uu-		A	on 2 Ganjoor poems	-uu-uu-uu-uu-	A	2
+u----u--		C	an example by no known poet in Najafi	u----u--	C	0.03
+u----u---		B	an example in Tabibzadeh	u----u---	B	0.1
+u----u----	5	B	an example in Tabibzadeh	u----u----	B	0.1
+u----u----u--		B	an example in Tabibzadeh	u----u----u--	B	0.1
+u----u----u---		B	an example in Najafi	u----u----u---	B	0.1
+u----u----u----u---		B	an example in Tabibzadeh	u----u----u----u---	B	0.1
+u----u----u----u----		B	an example in Tabibzadeh	u----u----u----u----	B	0.1
+u----u---u----u---	9	B	an example in Tabibzadeh	u----u---u----u---	B	0.1
+u----u--u---		B	in Behbahani's list	u----u--u---	B	0.1
+u----u--u----u--	8	B	a poet cited in Abolhasani	u----u--u----u--	B	0.1
+u----u-u----		A	on 1 Ganjoor poems	u----u-u----	A	1
+u---u---		A	on 2 Ganjoor poems	u---u---	A	2
+u---u----		C	listed, no poem known	u---u----	C	0.03
+u---u----u--		B	in Behbahani's list	u---u----u--	B	0.1
+u---u---u-		B	an example in Tabibzadeh	u---u---u-	B	0.1
+u---u---u---		A	on 3 Ganjoor poems	u---u---u---	A	3
+u---u---u----		B	an example in Tabibzadeh	u---u---u----	B	0.1
+u---u---u---u-		A	on 1 Ganjoor poems	u---u---u---u-	A	1
+u---u---u---u--		B	in Khanlari's catalogue	u---u---u---u--	B	0.1
+u---u---u---u---u---		B	an example in Najafi	u---u---u---u---u---	B	0.1
+u---u---u--uu--		A	on 1 Ganjoor poems	u---u---u--uu--	A	1
+u---u--u---u--	7	A	on 1 Ganjoor poems	u---u--u---u--	A	1
+u---u-u---u-	6	B	a poet cited in Abolhasani	u---u-u---u-	B	0.1
+u---u-uu-u--		B	an example in Najafi	u-uu-u-uu-u--	B	0.1
+u---u-uu-u---u-		B	an example in Tabibzadeh	u---u-uu-u---u-	B	0.1
+u--u---u--u---		A	on 2 Ganjoor poems	u--u---u--u---	A	2
+u--u---u--u-u-		B	a poet cited in Abolhasani	u--u---u--u-u-	B	0.1
+u--u--u-		B	in Khanlari's catalogue	u--u--u-	B	0.1
+u--u--u--		A	on 1 Ganjoor poems	u--u--u--	A	1
+u--u--u---		B	in Khanlari's catalogue	u--u--u---	B	0.1
+u--u--u----		B	in Behbahani's list	u--u--u----	B	0.1
+u--u--u---u--u--u---	10	B	in Behbahani's list	u--u--u---u--u--u---	B	0.1
+u--u--u--u--u--		A	on 1 Ganjoor poems	u--u--u--u--u--	A	1
+u--u--u--u--u--u-		A	on 1 Ganjoor poems	u--u--u--u--u--u-	A	1
+u--u--u--u--u--u--	9	B	an example in Tabibzadeh	u--u--u--u--u--u--	B	0.1
+u--u--u-u-		A	on 1 Ganjoor poems	u--u--u-u-	A	1
+u--u--u-u--		B	in Behbahani's list	u--u--u-u--	B	0.1
+u--u--u-u--u--u-		B	in Khanlari's catalogue	u--u--u-u--u--u-	B	0.1
+u--u-u--		B	an example in Tabibzadeh	u--u-u--	B	0.1
+u--u-u---		B	an example in Tabibzadeh	u--u-u---	B	0.1
+u--u-u----u-u-		B	an example in Najafi	u--u-u-uu--u-u-	B	0.1
+u--u-u--u-		B	in Khanlari's catalogue	u--u-u--u-	B	0.1
+u--u-u--u--u-u--	8	B	in Khanlari's catalogue	u--u-u--u--u-u--	B	0.1
+u--u-u--u-u--		B	an example in Tabibzadeh	u--u-u--u-u--	B	0.1
+u--u-u--u-u--u-u---		B	an example in Tabibzadeh	u--u-u--u-u--u-u---	B	0.1
+u--u-u-u-		B	a poet cited in Abolhasani	u--u-u-u-	B	0.1
+u--u-u-u-u-		B	an example in Tabibzadeh	u--u-u-u-u-	B	0.1
+u--u-u-uu-		B	an example in Tabibzadeh	u--u-u-uu-	B	0.1
+u--u-u-uu--		B	in Khanlari's catalogue	u--u-u-uu--	B	0.1
+u--u-u-uu---		C	listed, no poem known	u--u-u-uu---	C	0.03
+u--u-u-uu--u-		C	listed, no poem known	u--u-u-uu--u-	C	0.03
+u--u-u-uu--u--		B	an example in Tabibzadeh	u--u-u-uu--u--	B	0.1
+u--u-u-uu--u-u-		B	in Khanlari's catalogue	u--u-u-uu--u-u-	B	0.1
+u--u-uu--u--u-uu--	9	A	on 1 Ganjoor poems	u--u-uu--u--u-uu--	A	1
+u--u-uu-u--u-uu-	8	B	in Khanlari's catalogue	u--u-uu-u--u-uu-	B	0.1
+u--uu---		B	an example in Tabibzadeh	u--uu---	B	0.1
+u--uu---u--uu---	8	B	in Behbahani's list	u--uu---u--uu---	B	0.1
+u--uu--u-		B	an example in Tabibzadeh	u--uu--u-	B	0.1
+u--uu--u-u--		B	an example in Tabibzadeh	u--uu--u-u--	B	0.1
+u--uu--uu-		B	an example in Tabibzadeh	u--uu--uu-	B	0.1
+u--uu--uu--		A	on 2 Ganjoor poems	u--uu--uu--	A	2
+u--uu--uu---		C	listed, no poem known	u--uu--uu---	C	0.03
+u--uu--uu--u-		C	listed, no poem known	u--uu--uu--u-	C	0.03
+u--uu--uu--uu-		B	a poet cited in Abolhasani	u--uu--uu--uu-	B	0.1
+u--uu--uu-u-		B	an example in Tabibzadeh	u--uu--uu-u-	B	0.1
+u--uu-u-		B	a poet cited in Abolhasani	u--uu-u-	B	0.1
+u--uu-u--		B	an example in Tabibzadeh	u--uu-u--	B	0.1
+u--uu-u--uu-	6	B	a poet cited in Abolhasani	u--uu-u--uu-	B	0.1
+u--uu-u-u-		B	an example in Tabibzadeh	u--uu-u-u-	B	0.1
+u--uu-u-u--		B	an example in Tabibzadeh	u--uu-u-u--	B	0.1
+u--uu-u-u---		C	listed, no poem known	u--uu-u-u---	C	0.03
+u--uu-u-u--u-		C	listed, no poem known	u--uu-u-u--u-	C	0.03
+u--uu-u-u--uu-		B	an example in Tabibzadeh	u--uu-u-u--uu-	B	0.1
+u--uu-u-u--uu--		C	listed, no poem known	u--uu-u-u--uu--	C	0.03
+u--uu-u-u--uu-u-		B	in Khanlari's catalogue	u--uu-u-u--uu-u-	B	0.1
+u-u----u-u--		B	an example in Najafi	u-u-uu--u-u--	B	0.1
+u-u----u-u----	7	A	on 2 Ganjoor poems	u-u----u-u----	A	2
+u-u---u-		B	in Behbahani's list	--u---u-	A	0.1
+u-u---u--u-u---u--	9	B	in Behbahani's list	u-u---u--u-u---u--	B	0.1
+u-u---u-u---	6	B	in Behbahani's list	u-u---u-u---	B	0.1
+u-u---u-u-u---u-	8	B	in Khanlari's catalogue	u-u---u-u-u---u-	B	0.1
+u-u---uu-		B	an example in Tabibzadeh	u-u---uu-	B	0.1
+u-u---uu--u-u---uu--	10	B	an example in Tabibzadeh	u-u---uu--u-u---uu--	B	0.1
+u-u---uu-u-u---uu-	9	B	an example in Tabibzadeh	u-u---uu-u-u---uu-	B	0.1
+u-u--u--		B	an example in Tabibzadeh	u-u--u--	B	0.1
+u-u--u--u-u-		B	in Khanlari's catalogue	u-u--u--u-u-	B	0.1
+u-u--u--u-u--u--	8	B	in Khanlari's catalogue	u-u--u--u-u--u--	B	0.1
+u-u--u-u-		B	an example in Tabibzadeh	u-u--u-u-	B	0.1
+u-u--u-u---		B	an example in Tabibzadeh	u-u--u-u---	B	0.1
+u-u--u-u--u-		B	an example in Tabibzadeh	u-u--u-u--u-	B	0.1
+u-u--u-u--u--		C	listed, no poem known	u-u--u-u--u--	C	0.03
+u-u--u-u--u-u-		C	listed, no poem known	u-u--u-u--u-u-	C	0.03
+u-u--u-u--u-u--		B	an example in Tabibzadeh	u-u--u-u--u-u--	B	0.1
+u-u--u-u--u-u---		B	a poet cited in Abolhasani	u-u--u-u--u-u---	B	0.1
+u-u--u-u--u-u--u-		B	an example in Tabibzadeh	u-u--u-u--u-u--u-	B	0.1
+u-u--u-u--u-u--u--		C	listed, no poem known	u-u--u-u--u-u--u--	C	0.03
+u-u--u-u--u-u--u-u-		B	a poet cited in Abolhasani	u-u--u-u--u-u--u-u-	B	0.1
+u-u--u-u-u--u-	7	A	on 4 Ganjoor poems	u-u--u-u-u--u-	A	4
+u-u--u-u-u-u--u-u-	9	B	in Behbahani's list	u-u--u-u-u-u--u-u-	B	0.1
+u-u--u-u-uu-		A	on 1 Ganjoor poems	u-u--u-u-uu-	A	1
+u-u--uu-		B	an example in Tabibzadeh	u-u--uu-	B	0.1
+u-u--uu--		B	an example in Tabibzadeh	u-u--uu--	B	0.1
+u-u--uu--u-u--uu--	9	B	an example in Tabibzadeh	u-u--uu--u-u--uu--	B	0.1
+u-u--uu--uu-		B	an example in Najafi	-uu--uu--uu-	B	0.1
+u-u--uu-u-		B	an example in Tabibzadeh	u-u--uu-u-	B	0.1
+u-u--uu-u--		B	an example in Tabibzadeh	u-u--uu-u--	B	0.1
+u-u--uu-u-u-		B	in Khanlari's catalogue	u-u--uu-u-u-	B	0.1
+u-u--uu-u-u--		B	an example in Tabibzadeh	u-u--uu-u-u--	B	0.1
+u-u--uu-u-u---		B	an example in Tabibzadeh	u-u--uu-u-u---	B	0.1
+u-u--uu-u-u--u-		B	an example in Tabibzadeh	u-u--uu-u-u--u-	B	0.1
+u-u--uu-u-u--uu-		B	in Khanlari's catalogue	u-u--uu-u-u--uu-	B	0.1
+u-u-u---		B	an example in Tabibzadeh	u-u-u---	B	0.1
+u-u-u----		B	in Behbahani's list	u-u-u----	B	0.1
+u-u-u---u-u-u---	8	B	in Khanlari's catalogue	u-u-u---u-u-u---	B	0.1
+u-u-u--u-		C	listed, no poem known	--u-u--u-	B	0.03
+u-u-u--u-u-u--		A	on 3 Ganjoor poems	u-u-u--u-u-u--	A	3
+u-u-u--uu-		B	an example in Tabibzadeh	u-u-u--uu-	B	0.1
+u-u-u--uu--		B	an example in Tabibzadeh	u-u-u--uu--	B	0.1
+u-u-u--uu-u-		B	an example in Tabibzadeh	u-u-u--uu-u-	B	0.1
+u-u-u--uu-u--		C	listed, no poem known	u-u-u--uu-u--	C	0.03
+u-u-u--uu-u-u-		B	an example in Tabibzadeh	u-u-u--uu-u-u-	B	0.1
+u-u-u--uu-u-u--		B	in Khanlari's catalogue	u-u-u--uu-u-u--	B	0.1
+u-u-u--uu-u-u---		C	in Thiesen's reference list, no poem known	u-u-u--uu-u-u---	C	0.03
+u-u-u-u-		B	a base of Nima's in Hasani	u-u-u-u-	B	0.1
+u-u-u-u--		B	an example in Tabibzadeh	u-u-u-u--	B	0.1
+u-u-u-u---		B	an example in Tabibzadeh	--u-u-u---	A	0.1
+u-u-u-u--u-		A	on 1 Ganjoor poems	u-u-u-u--u-	A	1
+u-u-u-u--u-u-u-u--	9	B	in Behbahani's list	u-u-u-u--u-u-u-u--	B	0.1
+u-u-u-u--uu-		B	a poet cited in Abolhasani	u-u-u-u--uu-	B	0.1
+u-u-u-u--uu-u-u-		B	an example in Tabibzadeh	u-u-u-u--uu-u-u-	B	0.1
+u-u-u-u-u-		B	an example in Tabibzadeh	u-u-u-u-u-	B	0.1
+u-u-u-u-u--		B	an example in Tabibzadeh	u-u-u-u-u--	B	0.1
+u-u-u-u-u-u-		A	on 3 Ganjoor poems	u-u-u-u-u-u-	A	3
+u-u-u-u-u-u--		B	in Behbahani's list	u-u-u-u-u-u--	B	0.1
+u-u-u-u-u-u---		B	in Behbahani's list	u-u-u-u-u-u---	B	0.1
+u-u-u-u-u-u-u-		B	a poet cited in Abolhasani	u-u-u-u-u-u-u-	B	0.1
+u-u-u-u-u-u-u--		B	an example in Tabibzadeh	u-u-u-u-u-u-u--	B	0.1
+u-u-u-u-uu--		B	an example in Tabibzadeh	u-u-u-u-uu--	B	0.1
+u-u-u-uu-u-u-u-uu-	9	B	in Behbahani's list	u-u-u-uu-u-u-u-uu-	B	0.1
+u-u-uu--		B	in Khanlari's catalogue	u-u-uu--	B	0.1
+u-u-uu---		B	an example in Tabibzadeh	u-u-uu---	B	0.1
+u-u-uu---u-u-uu---	9	B	in Behbahani's list	u-u-uu---u-u-uu---	B	0.1
+u-u-uu--u-		B	an example in Tabibzadeh	u-u-uu--u-	B	0.1
+u-u-uu--u--		B	a poet cited in Abolhasani	u-u-uu--u--	B	0.1
+u-u-uu--u-u-		B	in Khanlari's catalogue	u-u-uu--u-u-	B	0.1
+u-u-uu--u-u--		B	in Khanlari's catalogue	u-u-uu--u-u--	B	0.1
+u-u-uu--u-u-u-		B	a poet cited in Abolhasani	u-u-uu--u-u-u-	B	0.1
+u-u-uu--u-u-u-uu--u-	10	B	a poet cited in Abolhasani	u-u-uu--u-u-u-uu--u-	B	0.1
+u-u-uu--uu--		B	an example in Tabibzadeh	u-u-uu--uu--	B	0.1
+u-u-uu-u-		B	an example in Tabibzadeh	u-u-uu-u-	B	0.1
+u-u-uu-u--		B	an example in Tabibzadeh	u-u-uu-u--	B	0.1
+u-u-uu-u-u-u-uu-u-	9	B	a poet cited in Abolhasani	u-u-uu-u-u-u-uu-u-	B	0.1
+u-u-uu-u-u-uu-	7	B	in Behbahani's list	u-u-uu-u-u-uu-	B	0.1
+u-uu---u-uu---	7	B	in Behbahani's list	u-uu---u-uu---	B	0.1
+u-uu--u-		C	listed, no poem known	--uu--u-	B	0.03
+u-uu--u-u-		B	a poet cited in Abolhasani	مفعول مفاعیل فاعلن	B	0.1
+u-uu--u-u--		C	listed, no poem known	مفعول مفاعیل فاعلاتن	C	0.03
+u-uu--u-u-u-		C	listed, no poem known	u-uu--u-u-u-	C	0.03
+u-uu--u-u-u-uu--u-u-	10	B	in Behbahani's list	u-uu--u-u-u-uu--u-u-	B	0.1
+u-uu--u-u-uu-		B	a poet cited in Abolhasani	u-uu--u-u-uu-	B	0.1
+u-uu--u-u-uu--		B	an example in Tabibzadeh	u-uu--u-u-uu--	B	0.1
+u-uu--u-uu-	6	B	an example in Tabibzadeh	u-uu--u-uu-	B	0.1
+u-uu--u-uu--	6	B	in Behbahani's list	u-uu--u-uu--	B	0.1
+u-uu-u--		B	an example in Tabibzadeh	u-uu-u--	B	0.1
+u-uu-u---u-uu-u---	9	B	in Behbahani's list	u-uu-u---u-uu-u---	B	0.1
+u-uu-u--u-uu-u--	8	B	in Khanlari's catalogue	u-uu-u--u-uu-u--	B	0.1
+u-uu-u-u-		C	listed, no poem known	--uu-u-u-	B	0.03
+u-uu-u-u-uu-u-	7	B	an example in Tabibzadeh	u-uu-u-u-uu-u-	B	0.1
+u-uu-u-uu-		B	an example in Tabibzadeh	u-uu-u-uu-	B	0.1
+u-uu-u-uu--		C	listed, no poem known	u-uu-u-uu--	C	0.03
+u-uu-u-uu-u-		C	listed, no poem known	u-uu-u-uu-u-	C	0.03
+u-uu-u-uu-u--		B	in Khanlari's catalogue	u-uu-u-uu-u--	B	0.1
+u-uu-u-uu-u-u-		C	listed, no poem known	u-uu-u-uu-u-u-	C	0.03
+u-uu-u-uu-u-uu-		B	an example in Tabibzadeh	u-uu-u-uu-u-uu-	B	0.1
+u-uu-u-uu-u-uu--		C	listed, no poem known	u-uu-u-uu-u-uu--	C	0.03
+u-uu-u-uu-u-uu-u-		C	listed, no poem known	u-uu-u-uu-u-uu-u-	C	0.03
+u-uu-u-uu-u-uu-u--		C	listed, no poem known	u-uu-u-uu-u-uu-u--	C	0.03
+u-uu-u-uu-u-uu-u-u-		C	listed, no poem known	u-uu-u-uu-u-uu-u-u-	C	0.03
+u-uu-u-uu-u-uu-u-uu-		A	on 1 Ganjoor poems	u-uu-u-uu-u-uu-u-uu-	A	1
+u-uu-uu-		C	listed, no poem known	u-uu-uu-	C	0.03
+u-uu-uu--		B	a poet cited in Abolhasani	u-uu-uu--	B	0.1
+u-uu-uu--u-uu-uu--	9	B	in Behbahani's list	u-uu-uu--u-uu-uu--	B	0.1
+u-uu-uu-u-		B	a poet cited in Abolhasani	u-uu-uu-u-	B	0.1
+u-uu-uu-u-uu-uu-	8	C	listed, no poem known	u-uu-uu-u-uu-uu-	C	0.03
+u-uu-uu-uu-		C	listed, no poem known	مفعول مفاعلتن فعلن	C	0.03
+uu---u-uu-		B	an example in Tabibzadeh	uu---u-uu-	B	0.1
+uu---uu-		B	an example in Tabibzadeh	uu---uu-	B	0.1
+uu---uu--		B	an example in Tabibzadeh	uu---uu--	B	0.1
+uu---uu---		B	an example in Tabibzadeh	uu---uu---	B	0.1
+uu---uu----		C	listed, no poem known	uu---uu----	C	0.03
+uu---uu---u-		C	listed, no poem known	uu---uu---u-	C	0.03
+uu---uu---uu-		B	an example in Tabibzadeh	uu---uu---uu-	B	0.1
+uu---uu---uu--		C	listed, no poem known	uu---uu---uu--	C	0.03
+uu---uu---uu---		C	listed, no poem known	uu---uu---uu---	C	0.03
+uu---uu---uu----		B	an example in Tabibzadeh	uu---uu---uu----	B	0.1
+uu---uu---uu---u-		C	listed, no poem known	uu---uu---uu---u-	C	0.03
+uu---uu---uu---uu-		C	listed, no poem known	uu---uu---uu---uu-	C	0.03
+uu---uu---uu---uu--		B	an example in Tabibzadeh	uu---uu---uu---uu--	B	0.1
+uu---uu---uu---uu---		B	an example in Tabibzadeh	uu---uu---uu---uu---	B	0.1
+uu---uu--uu---uu--	9	B	an example in Tabibzadeh	uu---uu--uu---uu--	B	0.1
+uu---uu-uu---uu-	8	B	an example in Tabibzadeh	uu---uu-uu---uu-	B	0.1
+uu--u---		B	an example in Tabibzadeh	uu--u---	B	0.1
+uu--u---uu--u--		B	an example in Tabibzadeh	uu--u---uu--u--	B	0.1
+uu--u--uu--u--	7	B	an example in Tabibzadeh	uu--u--uu--u--	B	0.1
+uu--u-u-		B	in Khanlari's catalogue	uu--u-u-	B	0.1
+uu--u-u--		B	in Khanlari's catalogue	uu--u-u--	B	0.1
+uu--u-u--uu--u-u--	9	A	on 1 Ganjoor poems	uu--u-u--uu--u-u--	A	1
+uu--u-u-u-		B	an example in Tabibzadeh	uu--u-u-u-	B	0.1
+uu--u-u-u-u-		B	an example in Tabibzadeh	uu--u-u-u-u-	B	0.1
+uu--u-u-uu---		B	an example in Tabibzadeh	uu--u-u-uu---	B	0.1
+uu--u-u-uu--u-		C	listed, no poem known	uu--u-u-uu--u-	C	0.03
+uu--u-u-uu--u--		C	listed, no poem known	uu--u-u-uu--u--	C	0.03
+uu--u-uu--u-	6	B	an example in Tabibzadeh	uu--u-uu--u-	B	0.1
+uu--u-uu-uu--u-uu-	9	B	an example in Tabibzadeh	uu--u-uu-uu--u-uu-	B	0.1
+uu--uu--		B	in Khanlari's catalogue	uu--uu--	B	0.1
+uu--uu---		B	in Khanlari's catalogue	uu--uu---	B	0.1
+uu--uu---uu--uu---	9	B	in Behbahani's list	uu--uu---uu--uu---	B	0.1
+uu--uu--u-		B	an example in Tabibzadeh	uu--uu--u-	B	0.1
+uu--uu--u-u-		B	in Khanlari's catalogue	uu--uu--u-u-	B	0.1
+uu--uu--u-u-uu-		C	in Thiesen's reference list, no poem known	uu--uu--u-u-uu-	C	0.03
+uu--uu--uu--		B	in Khanlari's catalogue	uu--uu--uu--	B	0.1
+uu--uu--uu--u-		B	in Khanlari's catalogue	uu--uu--uu--u-	B	0.1
+uu--uu-u-u--		B	an example in Tabibzadeh	uu--uu-u-u--	B	0.1
+uu-u---u---u-		B	an example in Najafi	uu-u-uu-u-uu-u-	B	0.1
+uu-u---u-uu-u---u-	9	B	an example in Tabibzadeh	uu-u---u-uu-u---u-	B	0.1
+uu-u---uu-u---	7	B	in Behbahani's list	uu-u---uu-u---	B	0.1
+uu-u--u-uu-u--u-	8	B	an example in Tabibzadeh	uu-u--u-uu-u--u-	B	0.1
+uu-u--uu-u-		B	in Behbahani's list	uu-u--uu-u-	B	0.1
+uu-u--uu-u--		A	on 2 Ganjoor poems	uu-u--uu-u--	A	2
+uu-u--uu-uu-u--uu-	9	B	in Behbahani's list	uu-u--uu-uu-u--uu-	B	0.1
+uu-u-u--		B	an example in Tabibzadeh	uu-u-u--	B	0.1
+uu-u-u---		B	a poet cited in Abolhasani	uu-u-u---	B	0.1
+uu-u-u---uu-u-u---	9	B	in Behbahani's list	uu-u-u---uu-u-u---	B	0.1
+uu-u-u--u-		B	an example in Tabibzadeh	uu-u-u--u-	B	0.1
+uu-u-u--uu-		B	an example in Tabibzadeh	uu-u-u--uu-	B	0.1
+uu-u-u--uu--		B	an example in Tabibzadeh	uu-u-u--uu--	B	0.1
+uu-u-u--uu-u-		B	a poet cited in Abolhasani	uu-u-u--uu-u-	B	0.1
+uu-u-u--uu-u--		A	on 1 Ganjoor poems	uu-u-u--uu-u--	A	1
+uu-u-u--uu-u-u-		A	on 1 Ganjoor poems	uu-u-u--uu-u-u-	A	1
+uu-u-u-u-		B	an example in Tabibzadeh	uu-u-u-u-	B	0.1
+uu-u-u-uu-u-u-	7	B	an example in Tabibzadeh	uu-u-u-uu-u-u-	B	0.1
+uu-u-u-uu-uu-u-u-uu-	10	B	an example in Tabibzadeh	uu-u-u-uu-uu-u-u-uu-	B	0.1
+uu-u-uu-		B	an example in Tabibzadeh	uu-u-uu-	B	0.1
+uu-u-uu--		B	an example in Tabibzadeh	uu-u-uu--	B	0.1
+uu-u-uu---uu-u-uu---	10	B	in Behbahani's list	uu-u-uu---uu-u-uu---	B	0.1
+uu-u-uu--uu-u-uu--	9	B	in Behbahani's list	uu-u-uu--uu-u-uu--	B	0.1
+uu-u-uu-u-		A	on 1 Ganjoor poems	uu-u-uu-u-	A	1
+uu-u-uu-u--		C	listed, no poem known	uu-u-uu-u--	C	0.03
+uu-u-uu-u-u-		C	listed, no poem known	uu-u-uu-u-u-	C	0.03
+uu-u-uu-u-uu-		B	a poet cited in Abolhasani	uu-u-uu-u-uu-	B	0.1
+uu-u-uu-u-uu--		B	an example in Tabibzadeh	uu-u-uu-u-uu--	B	0.1
+uu-u-uu-u-uu-u-		A	on 1 Ganjoor poems	uu-u-uu-u-uu-u-	A	1
+uu-u-uu-u-uu-u--		B	an example in Tabibzadeh	uu-u-uu-u-uu-u--	B	0.1
+uu-u-uu-u-uu-u-u-		C	listed, no poem known	uu-u-uu-u-uu-u-u-	C	0.03
+uu-u-uu-u-uu-u-uu-		C	listed, no poem known	uu-u-uu-u-uu-u-uu-	C	0.03
+uu-u-uu-u-uu-u-uu--		C	listed, no poem known	uu-u-uu-u-uu-u-uu--	C	0.03
+uu-u-uu-uu-u-uu-	8	A	on 1 Ganjoor poems	uu-u-uu-uu-u-uu-	A	1
+uu-uu--uu-uu--	7	B	in Behbahani's list	uu-uu--uu-uu--	B	0.1
+uu-uu-u-		B	an example in Tabibzadeh	uu-uu-u-	B	0.1
+uu-uu-u-uu-uu-u-	8	B	an example in Tabibzadeh	uu-uu-u-uu-uu-u-	B	0.1
+uu-uu-uu-		B	in Khanlari's catalogue	uu-uu-uu-	B	0.1
+uu-uu-uu--		B	an example in Tabibzadeh	uu-uu-uu--	B	0.1
+uu-uu-uu--uu-uu-uu--	10	C	listed, no poem known	uu-uu-uu--uu-uu-uu--	C	0.03
+uu-uu-uu-u-		B	an example in Tabibzadeh	uu-uu-uu-u-	B	0.1
+uu-uu-uu-uu-uu-uu-uu-uu-		A	on 3 Ganjoor poems	uu-uu-uu-uu-uu-uu-uu-uu-	A	3
+uu-uuu-uu-uuu-		A	on 3 Ganjoor poems	uu-uuu-uu-uuu-	A	3
+uuu-uu-uuu-uu-	7	C	listed, no poem known	uuu-uu-uuu-uu-	C	0.03
+uuu-uuu-uuu-		C	listed, no poem known	uuu-uuu-uuu-	C	0.03
+uuuu-uuuu-uuuu-uuuu-		B	a poet cited in Abolhasani	uuuu-uuuu-uuuu-uuuu-	B	0.1

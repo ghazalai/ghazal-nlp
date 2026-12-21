@@ -229,6 +229,46 @@ the change once on 4,000 poems none of my tests had used, against 0.17.0:
 The scanner itself is unchanged: given the same reading, it let rare metres of
 two halves take single lines of common ones.
 
+### `aruz_rare`: metres beyond the common list
+
+The scanner and `aruz_model` know the 65 metres at least five Ganjoor poems use.
+Poets have used many more, Nima's «افسانه» among them, and the books on prosody
+list others. `aruz_rare` holds 586 more weight patterns of 8 syllables or more
+and says when a text may be in one, so you can check your own poem in a metre
+the other tools don't know.
+
+```python
+from ghazal_nlp import aruz, aruz_rare
+
+r = aruz_rare.reader().read("چکنم حدیث شکر چو لبت گزیدم\nچکنم نبات مصری چو شکر مزیدم")
+r.metre, r.sure                                  # ("uu-u-u--uu-u--", True)
+aruz_rare.metres()[r.metre].source               # where the pattern is known from
+r = aruz_rare.reader().read("گزیدم چکنم لبت حدیث چو شکر")
+r.possible, r.common                             # for each half-line, the rare metres it may be in, and the nearest common one
+aruz.scanner().nearest(line, "-u--u--u--")       # a line held against a pattern; each Syllable has .fault
+```
+
+A couplet is given a metre when both half-lines allow it, it has 9 syllables or
+more and no other rare metre comes near. A poem is given one when it beats every
+common metre over the lines read together; under 13 half-lines `sure` is False.
+A single half-line is never given one, only the metres it may be in.
+`aruz_model`'s own answers don't change.
+
+`standing` says how well a pattern is known: `A` has whole poems, `B` a line or a
+place in a book's list, `C` no known poem. Of 100 of each kind:
+
+| | half-lines that list a rare metre | couplets given one |
+|---|---:|---:|
+| verse in common metres (2,000 couplets) | 2.0 | 0.05 |
+| … with a word dropped, added or moved (3,000) | 29.4 | 0.03 |
+| … with the words shuffled (1,000) | 23.4 | 0.7 |
+| classical prose (1,000 pairs) | 10.9 | 0 |
+| modern prose (500 pairs) | 1.2 | 0 |
+
+So what it lists is a possibility, not an answer: a common line with a mistake
+often fits some rare metre. I haven't yet measured how often it names a couplet
+that is in a rare metre rightly.
+
 ### `rhyme`: qāfiya and radif
 
 Give it a poem, one hemistich per line, and its form (ghazal, qasida, qeta,
@@ -768,6 +808,7 @@ the normalizer's tables as the corpus has them, counted on the corpus.
 `tokenizer.json` is the tokenizer; `data/LICENSE` says what it was learned from.
 `language-ngrams.tsv.gz` is `language`'s table of letter groups; `data/LICENSE` says the same for it.
 `aruz-model.tsv.gz` is `aruz_model`'s table of counts.
+`aruz-rare.tsv` is `aruz_rare`'s list of patterns, each with where it is known from.
 The Arabic model also derives statistics and parameters from Ganjoor and the
 sources listed in its provenance; it is CC BY-SA 4.0.
 The vowel tables and models are also CC BY-SA 4.0; HomoRich's recommended
@@ -806,6 +847,7 @@ What the tools are built from and tested on:
 
 - Ganjoor: [ganjoor.net](https://ganjoor.net), its [API](https://api.ganjoor.net) and [source](https://github.com/ganjoor). The poems, the editors' marks and the metre labels behind `aruz`, `vowels` and `ezafe`.
 - Finn Thiesen, *A Manual of Classical Persian Prosody, with Chapters on Urdu, Karakhanidic and Ottoman Prosody*. Wiesbaden: Harrassowitz, 1982. ISBN 3-447-02104-7. The source of `readings-thiesen.tsv`, and of the است contraction, the robāʿī family and the دوری caesura in `aruz`.
+- پرویز ناتل خانلری، ابوالحسن نجفی، امید طبیب‌زاده و ابوالحسنی، in their books on Persian metres, and the metres of سیمین بهبهانی's and نیما's poems: with Ganjoor and Thiesen, where the patterns in `aruz-rare.tsv` are known from.
 - امید طبیب‌زاده (به کوشش)، *وزن شعر فارسی از دیروز تا امروز* (مجموعهٔ سخنرانی‌های نخستین هم‌اندیشی وزن شعر فارسی و اشعار ایرانی در انجمن زبان‌شناسی ایران، ۹ و ۱۰ اردیبهشت ۱۳۸۹). تهران: فرهنگستان زبان و ادب فارسی، نشر آثار، ۱۳۹۰. ISBN 978-600-6143-12-5. Najafi's «دایره‌ای با ۱۸۰ وزن» (one metre is what can co-occur in one poem; the دوری halves), Shamisa on ابدال in the first foot, and Samiʿi Gilani's table of Saʿdī's metres, used to check Ganjoor's labels.
 - John Mace, *Persian Grammar: For Reference and Revision*. London: RoutledgeCurzon, 2003. Appendix I, the irregular present stems behind `verb-stems.tsv`.
 - فرهنگستان زبان و ادب فارسی، *دستور خطّ فارسی*، ویراست جدید، ۱۴۰۱ ([PDF](https://apll.ir/wp-content/uploads/2023/07/Dastour-e-Khat-17.04.1402.pdf)). The `academy` rules, the silent-ه spellings (pp. 46–47) and the stem changes after ب، ن and می (pp. 38–39).
