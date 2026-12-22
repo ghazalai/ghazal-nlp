@@ -40,3 +40,13 @@ def test_aruz_models_answers_do_not_move():
 def test_what_cannot_be_read():
     assert reader().read("") == Rare(None, False, (), ())
     assert reader().read("metre 12\nmetre 13\nmetre 14") == Rare(None, False, (), ())
+
+
+def test_metre_list():
+    lines = (aruz_rare.DATA / "metre-list.tsv").read_text(encoding="utf-8").splitlines()
+    rows = [x.split("\t") for x in lines if not x.startswith("#")]
+    head, rows = rows[0], rows[1:]
+    assert head == ["id", "pattern", "syllables", "break", "standing", "name", "source", "page"]
+    assert len(rows) == 785 and len({r[1] for r in rows}) == 785
+    assert all(set(r[1]) <= {"u", "-"} and int(r[2]) == len(r[1]) and r[6] for r in rows)
+    assert set(metres()) <= {r[1] for r in rows}

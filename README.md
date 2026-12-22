@@ -274,6 +274,11 @@ Khanlari, Najafi and Abolhasani), it gives 70 in 100 the book's metre, 3 another
 one and 27 none. I set the rule on these same couplets, so expect a little less
 on new ones.
 
+`ghazal_nlp/data/metre-list.tsv` lists every pattern I know of, common and rare,
+short ones too: 785 of them, each with one place it can be checked (a book and
+page, or a Ganjoor label) and no verses. The 120 without a `standing` aren't
+judged yet, so `aruz_rare` leaves them out.
+
 ### `rhyme`: qāfiya and radif
 
 Give it a poem, one hemistich per line, and its form (ghazal, qasida, qeta,
