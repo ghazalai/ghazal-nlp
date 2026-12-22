@@ -108,8 +108,8 @@ answer. The GPT2-fa classifier reported at 90.4%
 ([kasraSMD/Persian-Poetry-Rhythm-Detection](https://github.com/kasraSMD/Persian-Poetry-Rhythm-Detection))
 isn't here: its weights are behind a Google sign-in.
 
-Thiesen's *Manual of Classical Persian Prosody* scans 509 classical hemistichs; the
-scanner reaches his exact weights for 503 of them.
+Thiesen's *Manual of Classical Persian Prosody* scans 505 classical hemistichs; the
+scanner reaches his exact weights for 499 of them.
 
 Where a line leaves the metre, `nearest` reads it in a given pattern with the
 fewest breaks and marks each one on its syllable. `sakta` marks where a line
