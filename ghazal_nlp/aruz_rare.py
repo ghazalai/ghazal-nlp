@@ -18,8 +18,9 @@ from .aruz import ScriptError, Trie, _word_spans, hemistichs, prepare
 
 DATA = Path(__file__).parent / "data"
 KEEP = 1e-9  # the least share of a line's readings kept
-GAMMA, LEAD, LINE, PAIR, LISTED = 0.75, -1.0, 1.5, 3.0, 2  # what a hemistich lists, alone and in a couplet
-LEAST, CLEAR = 9, 5  # a couplet's metre: its fewest syllables, and how many times likelier than any other
+GAMMA, LEAD, LINE, LISTED = 0.75, -1.0, 1.5, 2  # what a hemistich lists
+LEAST, CLEAR = 9, 5  # a couplet's metre: its fewest syllables, and how many times likelier than any other rare one
+SEEN, AMONG, MISSED = 1e-5, 3, 1e-4  # its least share and lowest place in a hemistich; a common metre's share where it has none
 THETA, PHI, BETA, FIT, SURE, MOST = 1.0, 0.7, 0.5, 0.03, 13, 40  # a poem
 
 
@@ -86,7 +87,7 @@ class Reader:
                     into[metre] = into.get(metre, 0.0) + s
         return held, rare, twin
 
-    def _listed(self, found, low):
+    def _listed(self, found):
         """The rare metres a line lists, at most two, and the common metre that weighs most."""
         held, rare, twin = found
         weigh = lambda share, poems: math.log10(share) + GAMMA * math.log10(1 + poems)
@@ -94,16 +95,19 @@ class Reader:
         common = max(shares, key=lambda m: weigh(shares[m], self.poems[m]), default=None)
         bar = weigh(shares[common], self.poems[common]) + LEAD if common else -math.inf
         ranked = sorted(((s, m) for m, s in rare.items()), reverse=True)[:LISTED]
-        return tuple(m for s, m in ranked if s >= 10**-low and weigh(s, self.weight[m]) >= bar), common
+        return tuple(m for s, m in ranked if s >= 10**-LINE and weigh(s, self.weight[m]) >= bar), common
 
-    def _pair(self, found, answers):
-        if answers[0] and answers[0][:1] == answers[1][:1]:
-            return None
-        a, b = (self._listed(f, PAIR)[0] for f in found)
-        joint = {m: s * found[1][1].get(m, 0.0) for m, s in found[0][1].items()}
+    def _couplet(self, a, b):
+        """The rare metre that weighs most over a couplet, or None: a metre weighs the product of its shares of the
+        two hemistichs times its poems and one."""
+        shares = [{m: held.get(m, 0.0) + twin.get(m, 0.0) for m in held | twin} for held, _, twin in (a, b)]
+        common = max((math.prod(max(s.get(m, 0.0), MISSED) for s in shares) * (1 + self.poems[m]) for m in shares[0] | shares[1]), default=0.0)
+        joint = {m: s * b[1][m] * (1 + self.weight[m]) for m, s in a[1].items() if m in b[1]}
         best = max(joint, key=joint.get, default=None)
-        if best in a and best in b and len(best) >= LEAST and joint.pop(best) >= CLEAR * max(joint.values(), default=0.0):
-            return best
+        if best and len(best) >= LEAST and all(rare[best] >= SEEN and best in sorted(rare, key=rare.get, reverse=True)[:AMONG] for _, rare, _ in (a, b)):
+            if joint.pop(best) >= max(common, CLEAR * max(joint.values(), default=0.0)):
+                return best
+        return None
 
     def _poem(self, lines):
         read, score, rare = 0, {}, {}
@@ -133,10 +137,10 @@ class Reader:
         if len(lines) > 2:
             return self._poem(lines)
         found = [self._line(x) or ({}, {}, {}) for x in lines]
-        answers = [self.released.read(x).metres for x in lines]
-        if len(lines) == 2 and (metre := self._pair(found, answers)):
+        if len(lines) == 2 and (metre := self._couplet(*found)):
             return Rare(metre, True, (), ())
-        listed = [self._listed(f, LINE) for f in found]
+        answers = [self.released.read(x).metres for x in lines]
+        listed = [self._listed(f) for f in found]
         return Rare(None, False, tuple(rare for rare, _ in listed), tuple(common if rare and not a else None for (rare, common), a in zip(listed, answers)))
 
 

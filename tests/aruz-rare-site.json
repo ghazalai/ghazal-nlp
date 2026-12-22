@@ -407,18 +407,14 @@ null
 },
 {
 "text": "فغان از این غراب بین و وای او\nکه در نوا فکندمان نوای او",
-"rare": null,
+"rare": {
+"pattern": "u-u-u-u-u-u-",
+"standing": "A",
+"answer": true
+},
 "lines": [
 null,
-{
-"metres": [
-{
-"pattern": "u-u-u-u-u-u-",
-"standing": "A"
-}
-],
-"common": "مفعول فاعلات مفاعیل فاعلن (مضارع مثمن اخرب مکفوف محذوف)"
-}
+null
 ]
 },
 {
@@ -2203,6 +2199,86 @@ null
 ],
 "common": "مفعول فاعلات فعولن"
 }
+]
+},
+{
+"text": "سرم پیر شد ور رسم به تو\nز سر بار دیگر جوان شوم",
+"rare": {
+"pattern": "u--u--u-u-",
+"standing": "A",
+"answer": true
+},
+"lines": [
+null,
+null
+]
+},
+{
+"text": "ای فتنه‌ی صبح خیز آمد گه صبح خیز\nدر جام عقیق ریز آن باده‌ی لعل ناب",
+"rare": {
+"pattern": "--uu-u---uu-u-",
+"standing": "A",
+"answer": true
+},
+"lines": [
+null,
+null
+]
+},
+{
+"text": "یار ما دلدار ما عالم اسرار ما\nیوسف دیدار ما رونق بازار ما",
+"rare": {
+"pattern": "-u---u--u---u-",
+"standing": "A",
+"answer": true
+},
+"lines": [
+null,
+null
+]
+},
+{
+"text": "بر دل خواجو چرا پسندی\nاین همه بیداد ناپسندان",
+"rare": null,
+"lines": [
+null,
+{
+"metres": [
+{
+"pattern": "-uu--u-u--",
+"standing": "A"
+},
+{
+"pattern": "-u---u-u--",
+"standing": "B"
+}
+],
+"common": "مفعول مفاعلن فعولن (هزج مسدس اخرب مقبوض محذوف)"
+}
+]
+},
+{
+"text": "دارد قدم مانند تار قصب\nاز فرقتش آن ترک دیبا سلب",
+"rare": {
+"pattern": "--u---u--u-",
+"standing": "A",
+"answer": true
+},
+"lines": [
+null,
+null
+]
+},
+{
+"text": "دل ز هجرت ای صنم خون خود را می‌خورد\nجان ز دستت ای صنم جامه بر تن می‌درد",
+"rare": {
+"pattern": "-u---u--u---u-",
+"standing": "A",
+"answer": true
+},
+"lines": [
+null,
+null
 ]
 }
 ]

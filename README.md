@@ -249,7 +249,8 @@ aruz.scanner().nearest(line, "-u--u--u--")       # a line held against a pattern
 ```
 
 A couplet is given a metre when both half-lines allow it, it has 9 syllables or
-more and no other rare metre comes near. A poem is given one when it beats every
+more, no common metre fits the two together better and no other rare metre comes
+near. A poem is given one when it beats every
 common metre over the lines read together; under 13 half-lines `sure` is False.
 A single half-line is never given one, only the metres it may be in.
 `aruz_model`'s own answers don't change.
@@ -260,14 +261,18 @@ place in a book's list, `C` no known poem. Of 100 of each kind:
 | | half-lines that list a rare metre | couplets given one |
 |---|---:|---:|
 | verse in common metres (2,000 couplets) | 2.0 | 0.05 |
-| … with a word dropped, added or moved (3,000) | 29.4 | 0.03 |
+| … with a word dropped, added or moved (3,000) | 29.4 | 0.1 |
 | … with the words shuffled (1,000) | 23.4 | 0.7 |
 | classical prose (1,000 pairs) | 10.9 | 0 |
 | modern prose (500 pairs) | 1.2 | 0 |
 
 So what it lists is a possibility, not an answer: a common line with a mistake
-often fits some rare metre. I haven't yet measured how often it names a couplet
-that is in a rare metre rightly.
+often fits some rare metre.
+
+On 1,220 couplets that books on prosody quote for these metres (Shams Qays,
+Khanlari, Najafi and Abolhasani), it gives 70 in 100 the book's metre, 3 another
+one and 27 none. I set the rule on these same couplets, so expect a little less
+on new ones.
 
 ### `rhyme`: qāfiya and radif
 
