@@ -46,6 +46,8 @@ JOINED = re.compile(f"(?<!می)(?<!ه){ZWNJ}")
 PRESENT_I = re.compile("(?:(کن|دان|خواه|باش|گوی|دار)|[بن].+)(?:ند|یم)ی")
 # The person is a pronoun before the added ی: رفتمانی is رفتیم + ی.
 PRONOUN_I = {"مانی": "یم", "تانی": "ید", "یتان": "ید", "یتی": "ی", "تی": "ی"}
+# The person said twice: رفتیمان. After a verb that takes an object the second is likelier the object (دیدیمان).
+DOUBLE_ENDING = {"یمان": "یم", "یتان": "ید", "ندشان": "ند"}
 # می before these may be wine (می خورد), so a reading of می apart names that.
 WINE = frozenset("خوردن نوشیدن دادن ریختن آوردن خواستن کشیدن گرفتن فروختن خریدن".split())
 
@@ -64,7 +66,13 @@ def _listed() -> dict[tuple[str, ...], str]:
     """The verbs and the preverb pairs of the old lists, with their flags."""
     rows = [line.split("\t") for name in ("verb-old-stems.tsv", "verb-old-preverbs.tsv")
             for line in (DATA / name).read_text(encoding="utf-8").splitlines() if line and not line.startswith("#")]
-    return {tuple(row[:1] if row[0].endswith("ن") else row[:2]): row[-1] for row in rows}
+    out = {}
+    for row in rows:
+        if row[0].endswith("ن"):  # one key for each stem, so that آورید is old and آورد is not
+            out.update({(row[0], stem): row[-1] for cell in row[1:3] for stem in cell.split("|")})
+        else:
+            out[tuple(row[:2])] = row[-1]
+    return out
 
 
 @lru_cache(maxsize=1)
@@ -75,7 +83,8 @@ def _old() -> Analyzer:
 
 @lru_cache(maxsize=1024)
 def _readings(form: str):
-    return _old().analyze(form).readings
+    """Its readings, those from an old stem of a verb of today's (آورید for آورد) last."""
+    return sorted(_old().analyze(form).readings, key=lambda r: (r.base_lemma or r.lemma, r.stem) in _listed())
 
 
 def _verbal(form: str, tense: str | None = None):
@@ -133,7 +142,7 @@ def _rules(bare: str, token: str = ""):
     out += [("verb", x) for x in dict.fromkeys((token or bare, bare)) if _verbal(x) or _participle(x)]
     if (hami := bare.startswith("همی")) and len(bare) > 5 and _finite(MI + bare[3:]):
         out.append(("hami", MI + bare[3:]))
-    if bare.startswith("نا") and len(bare) > 3 and _finite("نیا" + bare[2:]):
+    if bare.startswith("نا") and len(bare) > 3 and (_finite("نیا" + bare[2:]) or _participle("نیا" + bare[2:])):
         out.append(("na_for_nia", "نیا" + bare[2:]))
     if (m := re.fullmatch(r"(.+?)ه?(ستم|ستی|ست|ستیم|ستید|ستند)", bare)) and _finite(form := m[1] + "ه" + ZWNJ + PERFECT[m[2]]):
         out.append(("st_perfect", form))
@@ -143,6 +152,10 @@ def _rules(bare: str, token: str = ""):
             if bare.startswith(head) and any(r.person and r.mood != "imperative" for r in _verbal("ن" + bare[len(head):], tense)):
                 out.append(("be_n", "ن" + bare[len(head):]))
     out += [("continuous_i", x) for x in _continuous(bare)]
+    for ending, person in DOUBLE_ENDING.items():
+        form = bare.removesuffix(ending) + person
+        if bare.endswith(ending) and any(r.lemma in INTRANSITIVE or r.lemma == "کردن" for r in _finite(form, "past")):
+            out.append(("double_ending", form))
     if (m := PRESENT_I.fullmatch(bare)) and any(m[1] or not bare.startswith(r.stem) for r in _finite(bare[:-1], "present")):
         out.append(("present_i", bare[:-1]))
     if bare.endswith("ا") and _third(bare[:-1]) and analyzer().analyze(bare[:-1]).readings:
@@ -162,6 +175,9 @@ def _word(bare: str) -> bool:
     stem = re.sub("(یمی?|ید|ندی?)$", "", bare)
     if not {bare, stem} & words and (by_past.get(stem) and stem != bare or any(by_past.get(stem.removeprefix(p)) for p in ("ب", *_old().preverbs) if stem.startswith(p))):  # برفت is not برف + ت
         return False
+    old = {x[k:] for x in (bare, re.sub("(یم|ید|ند|م|ی)$", "", bare)) for k in range(1 + bare.startswith("ب"))}
+    if bare not in words and any(len(k) == 2 and k[1] in old and k[0].endswith("ن") and "word" not in f for k, f in _listed().items()):  # خستند، یارستم، بیارست
+        return False
     cuts = [bare] + [bare[:-len(s)] for s in SUFFIXES if bare.endswith(s) and len(bare) > len(s) + 1]
     cuts += [c[:-1] for c in list(cuts) if c.endswith("ی") and len(c) > 2]
     # a preposition written joined (بگوش، بچشمم، زدادش), unless a bare past stem follows (بگذشت)
@@ -177,7 +193,8 @@ def _read(token: str, fired):
                 continue
             if (rule == "present_i" and r.tense != "present" or r.tense != "past" and (continuous or rule.endswith("past_a") or rule == "be_past")
                     or rule == "optative" and r.mood != "subjunctive" or rule == "be_n" and (r.mood == "imperative" or r.polarity == "pos")
-                    or rule == "verb" and not _old_verb(token, r)):
+                    or rule == "double_ending" and (r.tense, r.number) != ("past", "plur")
+                    or rule == "prohibitive_me" and _key(r) in _listed() or rule == "verb" and not _old_verb(token, r)):
                 continue
             name = f"old:{rule}"
             if rule == "verb":
@@ -187,7 +204,7 @@ def _read(token: str, fired):
 
 
 def _key(r) -> tuple[str, ...]:
-    return (r.preverb, r.base_lemma) if r.preverb else (r.lemma,)
+    return (r.preverb, r.base_lemma) if r.preverb else (r.lemma, r.stem)
 
 
 def _old_verb(token: str, r) -> bool:
@@ -201,8 +218,8 @@ def _old_verb(token: str, r) -> bool:
     if r.preverb:
         noun = r.tense == "present" and (r.person, r.number) == (2, "sing") and not (r.mood == "imperative" and r.preverb in ("فراز", "فرود"))
         return not noun and not (with_copula and (r.aspect == "perfect" or r.preverb == "فا"))  # برجسته‌اند، فارسند
-    third = r.tense == "past" and bare.endswith(r.stem)  # قاپید is not قاپ + ید
-    return not (not third and with_copula
+    past = r.tense == "past" and (bare.endswith(r.stem) or bare.startswith(r.stem) and r.aspect != "perfect" and "word" not in flags)  # قاپید is not قاپ + ید
+    return not (not past and with_copula
                 or r.tense == "present" and r.stem in words and "می" + ZWNJ not in token and (r.person, r.number) != (3, "sing"))
 
 
@@ -240,7 +257,7 @@ def analyze(token: str) -> Analysis:
     if bare.startswith("ب") and len(bare) > 4:   # بگفتا، بدیدمی، بیامدی
         fired += [("be_" + rule, form) for x in _unprefixed(bare) for rule, form in _rules(x)
                   if rule == "continuous_i" or not fired and rule in ("past_a", "st_perfect")]
-    if fired and bare not in CLOSED and fired[0][0] != "optative" and _word(bare):
+    if fired and bare not in CLOSED and fired[0][0] not in ("optative", "double_ending") and _word(bare):
         return Analysis(token, (), "old_form_or_word")
     readings = tuple(dict.fromkeys(_read(token, fired)))
     return Analysis(token, readings) if readings else found
@@ -254,7 +271,8 @@ def pair(left: str, right: str) -> Analysis | None:
         return None
     mi, hami = m[1] + ("" if m[2] != "نمی" else "ن") + MI, m[2] == "همی"
     rule = "hami_apart" if hami else "mi_apart"
-    found = [(r, ()) for r in _finite(mi + b)]
+    today = analyzer().analyze(mi + b).readings
+    found = sorted(((r, () if r in today or not today else ("old:verb",)) for r in _finite(mi + b)), key=lambda x: bool(x[1]))
     if not found and not m[1]:
         found = [(r, (f"old:{name}",)) for name, form in (_mi(b) if m[2] != "نمی" else [("continuous_i", mi + x) for x in _continuous(b)])
                  for r in _finite(form)]

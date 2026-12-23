@@ -1,52 +1,98 @@
-# Verbs that verb-stems.tsv lacks, read by verb_old only: infinitive, past stem, present stem ("-" where today's verb has it or the form is another word's, می‌زارم).
-# "living" marks a verb still in use; it is here because its stem is also a common word (گندم، ترشی).
-# Checked against Khanlari, Tarikh-e zaban-e farsi, vol. 2.
+# Verbs and stems that verb-stems.tsv lacks, read by verb_old only: infinitive, past stem, present stem ("-" where today's verb has it or the form is another word's, می‌زارم), flags.
+# "living" marks a verb still in use; it is here because its stem is also a common word (گندم، ترشی). "word": the past itself is a common adjective (سخت).
+# A verb of today's has here its other old past (آورید for آورد) or present (زیو).
+# Checked against Khanlari, Tarikh-e zaban-e farsi, vol. 2, and Sadeghi, Masael-e tarikhi-ye zaban-e farsi and Takvin-e zaban-e farsi.
 آشوفتن	آشوفت	-
 آهنجیدن	آهنجید	آهنج
 آهیختن	آهیخت	آهنج
+آوردن	آورید	-
+افتادن	افتید	-
 افگندن	افگند	افگن
+الفغدن	الفغد	-
+انداختن	اندازید	-
+انگاشتن	انگارید	-
+انگیختن	انگیزید	-
 اوباشتن	اوباشت	اوبار
+اوکندن	اوکند	اوکن
+ایستادن	ایستید	-
+باختن	بازید	-
+برزیدن	برزید	برز
+بزیدن	بزید	-
+بستن	بندید	-
 بسودن	بسود	بساو
 بسیجیدن	بسیجید	بسیج
+بودن	باشید	-
+تاختن	تازید	-
+توانستن	توانید	-
+جستن	جویید	-
 خستن	خست	-
+خسپیدن	خسپید	خسپ
+خموشیدن	خموشید	خموش
 خوفیدن	خوفید	خوف
 درویدن	دروید	-
 رخشیدن	رخشید	رخش
 رندیدن	رندید	رند
+ریختن	ریزید	-
 زاریدن	زارید	-
+زیستن	-	زیو
+ساختن	سازید	-
 ستیهیدن	ستیهید	ستیه
-سختن	سخت	-
+سختن	سخت	-	word
+سوختن	سوزید	-
 سپوختن	سپوخت	سپوز
+شناختن	شناسید	-
 شنودن	شنود	-
+شنیدن	شنوید	-
 شکیفتن	شکیفت	شکیب
-شگفتن	شگفت	-
+شگفتن	شگفت	-	word
 طوفیدن	طوفید	طوف
 غارتیدن	غارتید	غارت
+فرستادن	فرستید	-
+فروختن	فروشید	-
 لندیدن	لندید	لند
 لهیدن	لهید	له
+مانستن	مانید	-
 مولیدن	مولید	مول
 موییدن	مویید	موی
+نبشتن	نبشت	-
+نشاختن	نشاخت	-
+نهادن	نهید	-
+نواختن	نوازید	-
+نگریستن	نگرید	-
+پختن	پزید	-
 پراگندن	پراگند	پراگن
+پرداختن	پردازید	-
 پناهیدن	پناهید	پناه
+پژمردن	پژمرید	-
 چمیدن	چمید	چم
+کاشتن	کارید	-
+کافتن	کافت	-
 کفتن	کفت	کف
 کفیدن	کفید	کف
 گاشتن	گاشت	گار
+گداختن	گدازید	-
 گرازیدن	گرازید	گراز
 گساردن	گسارد	گسار
 یارستن	یارست	یار
+یافتن	یابید	-
 برازیدن	برازید	براز	living
 ترشیدن	ترشید	ترش	living
+توپیدن	توپید	توپ	living
 خیسیدن	خیسید	خیس	living
 زیبیدن	زیبید	زیب	living
 سریدن	سرید	سر	living
 شاشیدن	شاشید	شاش	living
+شلیدن	شلید	شل	living
+صرفیدن	صرفید	صرف	living
 قاپیدن	قاپید	قاپ	living
 قبولاندن	قبولاند	قبولان	living
+لاسیدن	لاسید	لاس	living
 لمیدن	لمید	لم	living
+لولیدن	لولید	لول	living
 پلاسیدن	پلاسید	پلاس	living
 پلکیدن	پلکید	پلک	living
 چاییدن	چایید	چای	living
+چسیدن	چسید	چس	living
 چلاندن	چلاند	چلان	living
 چلانیدن	چلانید	چلان	living
 چپیدن	چپید	چپ	living

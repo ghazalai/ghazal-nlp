@@ -1,6 +1,7 @@
 # Preverbs and verbs that verb-preverbs.tsv lacks, read by verb_old only: preverb, base infinitive, flags.
 # "living" marks a pair still in use, "past" one read only in the past, its present being another word (فرارود، بازخواهد گشت).
-# Checked against Khanlari, Tarikh-e zaban-e farsi, vols. 2 and 3.
+# Checked against Khanlari, Tarikh-e zaban-e farsi, vols. 2 and 3, and Sadeghi, Takvin-e zaban-e farsi.
+ابر	خاستن
 اندر	آمدن
 اندر	آموختن
 اندر	آمیختن

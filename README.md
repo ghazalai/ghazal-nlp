@@ -323,7 +323,7 @@ ghazal-nlp rhyme-eval poems.jsonl [--misses 20]
 ### `verb`: verb analysis and generation
 
 Every reading of a verb token: tense, aspect, mood, person, number, polarity,
-participles and perfects. It knows 316 verbs and 124 separable preverb pairs
+participles and perfects. It knows 320 verbs and 124 separable preverb pairs
 (بر، در، باز، وا، فرو، سر، فرا، ور، پیش، پس، پا), the copula, and spoken forms (میشه، کنه،
 اومدم، نمیدونم). It abstains on a stem it doesn't know.
 Vowel marks are fine, and have to fit the verb: کُنَم is read, کُردی isn't کردن.
@@ -398,7 +398,7 @@ when I last changed the rules, so new lines may do worse:
 
 | | |
 |---|---:|
-| old-form readings with the right verb | 113 of 117 |
+| old-form readings with the right verb | 113 of 118 |
 | می apart before a verb that doesn't take wine, read as the particle | 27 of 28 |
 | other words given a reading, on 250 lines drawn at random | 0 of 1,568 |
 | verbs read on those 250 lines, by the analyser alone and with `verb_old` | 233 and 238 of 260 |
@@ -408,7 +408,7 @@ while I wrote the rules):
 
 | | |
 |---|---:|
-| old verb forms read as the book reads them | 2,393 of 2,939 |
+| old verb forms read as the book reads them | 2,405 of 2,939 |
 | verbs with a preverb | 95 of 109 |
 
 It is for text full of these forms; on random lines it adds little. Bare imperatives
@@ -877,6 +877,7 @@ What the tools are built from and tested on:
 - John Mace, *Persian Grammar: For Reference and Revision*. London: RoutledgeCurzon, 2003. Appendix I, the irregular present stems behind `verb-stems.tsv`.
 - فرهنگستان زبان و ادب فارسی، *دستور خطّ فارسی*، ویراست جدید، ۱۴۰۱ ([PDF](https://apll.ir/wp-content/uploads/2023/07/Dastour-e-Khat-17.04.1402.pdf)). The `academy` rules, the silent-ه spellings (pp. 46–47) and the stem changes after ب، ن and می (pp. 38–39).
 - پرویز ناتل خانلری، *تاریخ زبان فارسی*، ج ۲ و ۳. Old verb forms, and the verbs and preverbs in `verb-old-stems.tsv` and `verb-old-preverbs.tsv`.
+- علی‌اشرف صادقی، *مسائل تاریخی زبان فارسی* و *تکوین زبان فارسی*. More old verb forms, and four verbs of today in `verb-stems.tsv`.
 - [لغت‌نامهٔ دهخدا](https://dehkhoda.ut.ac.ir), for doubtful verbs (اندودن، فراختن).
 - [UD Persian Seraji](https://github.com/UniversalDependencies/UD_Persian-Seraji): Mojgan Seraji, Filip Ginter and Joakim Nivre, [Universal Dependencies for Persian](https://aclanthology.org/L16-1374/), LREC 2016.
 - [UD Persian PerDT](https://github.com/UniversalDependencies/UD_Persian-PerDT): Mohammad Sadegh Rasooli et al., [The Persian Dependency Treebank Made Universal](https://arxiv.org/abs/2009.10205), 2020.

@@ -255,7 +255,7 @@ def test_construction_limits():
 
 
 def test_inventory():
-    assert len(A.stems) == 316 and "برداشتن" not in A.stems.by_infinitive
+    assert len(A.stems) == 320 and "برداشتن" not in A.stems.by_infinitive
     r = Reading("رفت", "رفتن", "رفت", "past", "past", "perfective", "indicative", 3, "sing", "pos")
     assert r.features() == "Tense=Past|Aspect=Perf|Mood=Indicative|Person=3|Number=Sing|Polarity=Pos"
 
@@ -546,3 +546,8 @@ def test_vowel_marks():
     assert {r.polarity for r in read("نبُوَد")} == {"neg"}
     assert {r.lemma for r in read("پرّید")} == {"پریدن"}
     assert all(read(t) == () for t in ("مردِ", "کُردی", "مَردم", "دوّم", "بُرهان", "خِرَد", "رُم"))
+
+
+@pytest.mark.parametrize("token,lemma", [("بتمرگ", "تمرگیدن"), ("می‌چزاند", "چزاندن"), ("واترقیده", "واترقیدن"), ("واچرتید", "واچرتیدن")])
+def test_newer_verbs(token, lemma):
+    assert {r.lemma for r in A.analyze(token).readings} == {lemma}
