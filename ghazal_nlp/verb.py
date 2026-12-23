@@ -2,8 +2,8 @@
 
 Every valid reading of a token is returned, each naming the rules that built
 it. An unknown stem abstains. Light-verb constructions are syntax and are not
-analysed; two-token tenses (رفته بودم، خواهم رفت) are read by
-``constructions`` over two analysed tokens.
+analysed; tenses of two words or more (رفته بودم، دیده شده است) are read by
+``constructions`` over the analysed tokens.
 """
 
 from __future__ import annotations
@@ -180,6 +180,9 @@ class Analyzer:
             person, number, polarity = COPULAS[token]
             return Analysis(token, (Reading(token, "بودن", "هست", "present", "present", None, "indicative", person, number,
                                             polarity, rules=("copula",)),))
+        if token == "باد":  # زنده باد
+            return Analysis(token, (Reading(token, "بودن", "باش", "present", "present", None, "subjunctive", 3, "sing", "pos",
+                                            rules=("optative",)),))
         found = self._analyze(token)
         if found.readings:
             return self._with_homographs(token, found.readings)
@@ -309,6 +312,8 @@ class Analyzer:
                                   "indicative", *past_endings[ending], polarity)
         for written, ending in _split_ending(body, present_endings):
             for stem, verb in lookup(present, written):
+                if spoken and stem == "ا" and aspect is None:  # بیام after ب, not بام
+                    continue
                 if (verb.infinitive, stem) in self.colloquial and ending == ("ند" if stem[-1] == "ا" else "د" if len(stem) == 1 else None):
                     continue  # می‌خواند and می‌شد are other forms: they say میخوان and میشه
                 if spoken and ending in ("ه", "ن", "ین") and not prefixed and not bare_imperative and verb.infinitive not in LIGHT:
@@ -372,6 +377,8 @@ class Analyzer:
             if aspect == "imperfective":
                 return mi + ZWNJ + body
             return NEG + _after_prefix(body) if polarity == "neg" else body
+        if not verb.present:
+            return None
         ending = next(e for e, v in PRESENT_ENDINGS.items() if v == cell)
         if mood == "imperative":
             ending = "" if number == "sing" else "ید"
@@ -390,17 +397,17 @@ def analyzer() -> Analyzer:
 
 @dataclass(frozen=True, slots=True)
 class Construction:
-    """A possible two-token tense; adjectival participles and lexical شدن or
-    خواستن can look the same, and negation scope is not resolved."""
+    """A possible tense of two words or more; adjectival participles and lexical شدن,
+    داشتن or خواستن can look the same, and negation scope is not resolved."""
 
-    tokens: tuple[str, str]
+    tokens: tuple[str, ...]
     lemma: str
     construction: str
     tense: str
     aspect: str | None
     mood: str
-    person: int
-    number: str
+    person: int | None
+    number: str | None
     polarity: str
     voice: str
     component_polarities: tuple[str, str]
@@ -423,20 +430,39 @@ def _auxiliaries():
 AUXILIARIES = _auxiliaries()
 
 
-def constructions(left: Analysis, right: Analysis, *, separator: str = " ") -> tuple[Construction, ...]:
-    """Perfects, past perfects, passives and futures over two adjacent tokens
-    separated by whitespace only. The token readings are not changed."""
-    if not separator or not separator.isspace():
+# داشتن before a verb of the same person, by its own tense and aspect: the aspect of that verb.
+PROGRESSIVE = {("present", None): "imperfective", ("past", "perfective"): "imperfective", ("past", "perfect"): "imperfective_perfect"}
+
+
+def _impersonal(token: str, aux: Reading) -> bool:
+    """باید، نشاید، می‌توان، می‌شود before a short infinitive; شاید there is "perhaps"."""
+    if aux.preverb or (aux.person, aux.number) != (3, "sing"):
+        return False
+    return (aux.mood == "indicative" and (aux.lemma == "بایستن" or aux.lemma == "شایستن" and aux.polarity == "neg") or aux.lemma == "توانستن" and token.endswith("توان")
+            or aux.lemma == "شدن" and (aux.aspect == "imperfective" or aux.mood == "subjunctive" and "bare_subjunctive" not in aux.rules))
+
+
+def constructions(*words: Analysis, separator: str = " ") -> tuple[Construction, ...]:
+    """Perfects, past perfects, passives, futures, progressives and impersonals
+    over adjacent tokens separated by whitespace only: two, or up to four where
+    the auxiliary is itself in such a tense (دیده شده بوده است), which then names
+    the passive's construction. The token readings are not changed."""
+    if len(words) < 2 or not separator or not separator.isspace():
         return ()
+    left, *rest = words
+    right = rest[0] if len(rest) == 1 else Analysis("", ())
+    tail = right.readings or constructions(*rest, separator=separator)
     out = []
 
     def add(head, aux, kind, tense, aspect, mood, person, number, aux_polarity, voice="active", head_first=True):
         polarities = (head.polarity, aux_polarity) if head_first else (aux_polarity, head.polarity)
-        components = (head,) + ((aux,) if aux else ())
-        out.append(Construction((left.token, right.token), head.lemma, kind, tense, aspect, mood, person, number,
+        parts = [getattr(x, "components", (x,)) for x in (head, aux) if x]
+        out.append(Construction(tuple(w.token for w in words), head.lemma, kind, tense, aspect, mood, person, number,
                                 "neg" if "neg" in polarities else "pos", voice, polarities,
-                                components if head_first else components[::-1]))
+                                sum(parts if head_first else parts[::-1], ())))
 
+    plain = [x for x in tail if x.person and getattr(x, "voice", "active") == "active" and getattr(x, "construction", "") != "progressive"]
+    simple = [x for x in plain if getattr(x, "construction", "perfect") == "perfect"]
     for head in left.readings:
         if head.verb_form != "participle":
             continue
@@ -445,19 +471,29 @@ def constructions(left: Analysis, right: Analysis, *, separator: str = " ") -> t
             add(head, None, kind, "past", head.aspect, mood, person, number, polarity)
             if right.token in ("باشید", "نباشید"):
                 add(head, None, "perfect_imperative", "past", head.aspect, "imperative", 2, "plur", polarity)
-        if head.aspect == "perfect":
-            for aux in right.readings:
-                if aux.lemma == "شدن" and aux.verb_form != "participle" and aux.person is not None:
-                    add(head, aux, "passive", aux.tense, aux.aspect, aux.mood, aux.person, aux.number,
-                        aux.polarity, "passive")
+        for aux in plain:
+            if head.aspect == "perfect" and (aux.lemma in ("شدن", "گردیدن") or aux.lemma == "گشتن" and aux.tense != "present"):
+                add(head, aux, getattr(aux, "construction", "passive"), aux.tense, aux.aspect, aux.mood, aux.person, aux.number,
+                    aux.polarity, "passive")
+        for aux in simple:
+            if aux.lemma == "بودن" and aux.aspect == "perfect":
+                add(head, aux, "remote_past_perfect", "past", head.aspect, "indicative", aux.person, aux.number, aux.polarity)
     for aux in left.readings:
-        if not (aux.lemma == "خواستن" and aux.stem == "خواه" and aux.tense == "present"
-                and aux.mood == "indicative" and aux.aspect is None and aux.person is not None):
+        if aux.lemma == "داشتن" and aux.mood == "indicative" and aux.polarity == "pos":
+            for head in simple:
+                if (head.tense == aux.tense and head.aspect == PROGRESSIVE.get((aux.tense, aux.aspect), "") and head.mood == "indicative"
+                        and head.polarity == "pos" and aux.person in (None, head.person) and aux.number in (None, head.number)):
+                    add(head, aux, "progressive", head.tense, head.aspect, "indicative", head.person, head.number, "pos", head_first=False)
+        future = (aux.lemma == "خواستن" and aux.stem == "خواه" and aux.tense == "present"
+                  and aux.mood == "indicative" and aux.aspect is None and aux.person is not None)
+        if not future and not _impersonal(left.token, aux):
             continue
         for head in right.readings:
             # The short infinitive is the bare past stem, so only that surface is a future.
             if (head.tense == "past" and head.aspect == "perfective" and head.polarity == "pos" and head.person == 3
                     and head.number == "sing" and right.token.replace(ZWNJ, "") == (head.preverb or "") + head.stem):
-                add(head, aux, "future", "future", None, "indicative", aux.person, aux.number, aux.polarity,
-                    head_first=False)
+                if future:
+                    add(head, aux, "future", "future", None, "indicative", aux.person, aux.number, aux.polarity, head_first=False)
+                else:
+                    add(head, aux, "impersonal", aux.tense, aux.aspect, aux.mood, None, None, aux.polarity, head_first=False)
     return tuple(dict.fromkeys(out))

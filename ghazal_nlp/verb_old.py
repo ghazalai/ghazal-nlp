@@ -2,10 +2,10 @@
 
 بـ on a past form (بگفت), the مـ of prohibition (مرو), the continuous ـی
 (رفتمی), the perfect in ـست (شنیدستم), همی (همی‌گوید), ـا on a past form
-(گفتا), نا for نیا (نامد), مباد, and the copula's short forms (ست، اند).
+(گفتا), نا for نیا (نامد), the optative (کناد، مباد), and the copula's short forms (ست، اند).
 Each reading is the analyser's reading of the form the rule rewrites to, with
 the rule named. A rule that fires on a word Moin lists as a noun, adjective or
-adverb (بهشت، بچشمم) gives nothing, except the copula's short forms.
+adverb (بهشت، بچشمم) gives nothing, except the optative and the copula's short forms.
 ``pair`` reads همی، می and نمی written apart from their verb.
 """
 
@@ -22,6 +22,8 @@ COPULA = {"ست": "است", "اند": "اند", "ند": "اند"}
 CLITICS = ("شان", "مان", "تان", "ش", "م", "ت")
 SUFFIXES = (*CLITICS, "ی", "ها", "ان", "هایی", "هاش", "هام", "هات")
 PERFECT = {"ستم": "ام", "ستی": "ای", "ست": "است", "ستیم": "ایم", "ستید": "اید", "ستند": "اند"}
+# The stems whose optative in ـاد is met in classical verse; جهاد and فرهاد are words.
+OPTATIVE = re.compile("(م?)((?:ب?(?:کن|ده|رس|بین|مان|دار|ریز|گردان)|آمرز|بیامرز))اد")
 # می before these may be wine (می خورد), so a reading of می apart names that.
 WINE = frozenset("خوردن نوشیدن دادن ریختن آوردن خواستن کشیدن گرفتن فروختن خریدن".split())
 
@@ -44,9 +46,11 @@ def _finite(form: str, tense: str | None = None):
 def _rules(bare: str):
     if bare in COPULA:
         return [("short_copula", COPULA[bare])]
-    if bare in ("مباد", "مبادا"):
-        return [("optative", "نباشد")]
+    if bare in ("مباد", "مبادا", "بادا"):
+        return [("optative", "نباشد" if bare[0] == "م" else "باشد")]
     out = []
+    if m := OPTATIVE.fullmatch(bare):
+        out.append(("optative", ("ن" if m[1] else "") + m[2] + "د"))
     if bare.startswith("همی") and len(bare) > 5 and _finite("می" + ZWNJ + bare[3:]):
         out.append(("hami", "می" + ZWNJ + bare[3:]))
     if bare.startswith("مین") and _finite("نمی" + ZWNJ + bare[3:]):
@@ -85,11 +89,13 @@ def analyze(token: str) -> Analysis:
     fired = _rules(bare)
     if not fired and bare.startswith("ب") and len(bare) > 4:   # بگفتا، بدیدمی
         fired = [("be_" + rule, form) for rule, form in _rules(bare[1:]) if rule in ("past_a", "continuous_i", "st_perfect")]
-    if fired and fired[0][0] != "short_copula" and _word(bare):
+    if fired and fired[0][0] not in ("short_copula", "optative") and _word(bare):
         return Analysis(token, (), "old_form_or_word")
     readings = []
     for rule, form in fired:
         for r in _verbal(form, "past" if rule.endswith(("continuous_i", "past_a")) else None):
+            if rule == "optative" and r.mood != "subjunctive":
+                continue
             r = replace(r, aspect="imperfective") if rule.endswith("continuous_i") else r
             readings.append(replace(r, token=token, rules=(*r.rules, f"old:{rule}")))
     return Analysis(token, tuple(dict.fromkeys(readings))) if readings else found

@@ -11,6 +11,10 @@ from ghazal_nlp import verb_old
     ("گفتا", "گفتن", "old:past_a", "Tense=Past|Aspect=Perf|Mood=Indicative|Person=3|Number=Sing|Polarity=Pos"),
     ("بگفتا", "گفتن", "old:be_past_a", "Tense=Past|Aspect=Perf|Mood=Indicative|Person=3|Number=Sing|Polarity=Pos"),
     ("مپرس", "پرسیدن", "old:prohibitive_me", "Mood=Imperative"),
+    ("کناد", "کردن", "old:optative", "Tense=Pres|Mood=Subjunctive|Person=3|Number=Sing|Polarity=Pos"),
+    ("بیامرزاد", "آمرزیدن", "old:optative", "Tense=Pres|Mood=Subjunctive|Person=3|Number=Sing|Polarity=Pos"),
+    ("مبیناد", "دیدن", "old:optative", "Tense=Pres|Mood=Subjunctive|Person=3|Number=Sing|Polarity=Neg"),
+    ("بادا", "بودن", "old:optative", "Tense=Pres|Mood=Subjunctive|Person=3|Number=Sing|Polarity=Pos"),
     ("ست", "بودن", "old:short_copula", "Tense=Pres|Mood=Indicative|Person=3|Number=Sing|Polarity=Pos"),
 ])
 def test_old_forms(token, lemma, rule, features):
@@ -22,7 +26,7 @@ def test_what_the_analyser_reads_is_left_alone():
     assert all(not any(s.startswith("old:") for s in r.rules) for r in verb_old.analyze("می‌رود").readings)
 
 
-@pytest.mark.parametrize("token", ["بهشت", "مرو", "بچشمم", "کتاب"])
+@pytest.mark.parametrize("token", ["بهشت", "مرو", "بچشمم", "کتاب", "جهاد", "فرهاد", "بیفتاد"])
 def test_words_get_nothing(token):
     assert verb_old.analyze(token).readings == ()
 

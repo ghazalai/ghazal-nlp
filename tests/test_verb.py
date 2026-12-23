@@ -244,7 +244,7 @@ def test_construction_limits():
 
 
 def test_inventory():
-    assert len(A.stems) == 313 and "برداشتن" not in A.stems.by_infinitive
+    assert len(A.stems) == 316 and "برداشتن" not in A.stems.by_infinitive
     r = Reading("رفت", "رفتن", "رفت", "past", "past", "perfective", "indicative", 3, "sing", "pos")
     assert r.features() == "Tense=Past|Aspect=Perf|Mood=Indicative|Person=3|Number=Sing|Polarity=Pos"
 
@@ -467,3 +467,62 @@ def test_an_adjective_with_the_copula_is_read_only_as_the_verb(form, lemma):
 def test_bitavan_is_no_imperative():
     assert {r.mood for r in A.analyze("بتوان").readings} == {"subjunctive"}
     assert "hamza_spelling" in A.analyze("بگوئی").readings[0].rules
+
+
+@pytest.mark.parametrize("text,lemma,kind,tense,aspect,mood,person,voice", [
+    ("داشتم می‌خوردم", "خوردن", "progressive", "past", "imperfective", "indicative", 1, "active"),
+    ("دارند می‌خورند", "خوردن", "progressive", "present", "imperfective", "indicative", 3, "active"),
+    ("داره میره", "رفتن", "progressive", "present", "imperfective", "indicative", 3, "active"),
+    ("داشته‌ام می‌خورده‌ام", "خوردن", "progressive", "past", "imperfective_perfect", "indicative", 1, "active"),
+    ("داشته می‌رفته است", "رفتن", "progressive", "past", "imperfective_perfect", "indicative", 3, "active"),
+    ("خورده بوده‌ام", "خوردن", "remote_past_perfect", "past", "perfect", "indicative", 1, "active"),
+    ("خورده بوده است", "خوردن", "remote_past_perfect", "past", "perfect", "indicative", 3, "active"),
+    ("دیده شده است", "دیدن", "perfect", "past", "perfect", "indicative", 3, "passive"),
+    ("دیده می‌شده است", "دیدن", "perfect", "past", "imperfective_perfect", "indicative", 3, "passive"),
+    ("دیده شده بودم", "دیدن", "past_perfect", "past", "perfect", "indicative", 1, "passive"),
+    ("دیده شده باشی", "دیدن", "perfect_subjunctive", "past", "perfect", "subjunctive", 2, "passive"),
+    ("دیده خواهم شد", "دیدن", "future", "future", None, "indicative", 1, "passive"),
+    ("دیده شده بوده است", "دیدن", "remote_past_perfect", "past", "perfect", "indicative", 3, "passive"),
+    ("افسرده گشته‌اند", "افسردن", "passive", "past", "perfect", "indicative", 3, "passive"),
+    ("آشفته گردیده است", "آشفتن", "perfect", "past", "perfect", "indicative", 3, "passive"),
+    ("نباید گفت", "گفتن", "impersonal", "present", None, "indicative", None, "active"),
+    ("می‌شد رفت", "رفتن", "impersonal", "past", "imperfective", "indicative", None, "active"),
+])
+def test_tenses_of_a_school_grammar(text, lemma, kind, tense, aspect, mood, person, voice):
+    c, = constructions(*(A.analyze(t) for t in text.split()))
+    assert (c.lemma, c.construction, c.tense, c.aspect, c.mood, c.person, c.voice) == (lemma, kind, tense, aspect, mood, person, voice)
+    assert c.tokens == tuple(text.split()) and c.polarity == ("neg" if text.startswith("ن") else "pos")
+
+
+@pytest.mark.parametrize("text", ["داشتم می‌خوردی", "دارم می‌خوردم", "نداشتم می‌خوردم", "داشتم خوردم", "دیده داشت می‌شد", "داشت دیده می‌شد",
+                                  "شاید رفت", "باید رفتند", "می‌تواند رفت", "شد رفت", "خانه شده است", "دیده شده خانه", "باید"])
+def test_word_groups_that_are_no_tense(text):
+    assert not constructions(*(A.analyze(t) for t in text.split()))
+
+
+def test_three_words_need_spaces():
+    assert not constructions(*(A.analyze(t) for t in "دیده شده است".split()), separator="، ")
+
+
+@pytest.mark.parametrize("token", ["نام", "نان", "بام", "بان", "نای", "بای"])
+def test_a_noun_is_no_spoken_amadan(token):
+    assert not A.analyze(token).readings
+
+
+@pytest.mark.parametrize("form", "میام میای میاد میایم میاین میان نمیام بیام بیاد بیان نیام نیاد نیومد".split())
+def test_spoken_amadan_after_its_prefixes(form):
+    assert "آمدن" in lemmas(form)
+
+
+def test_bad_is_the_optative_of_budan():
+    assert [(r.lemma, r.mood, r.person, r.rules) for r in A.analyze("باد").readings] == [("بودن", "subjunctive", 3, ("optative",))]
+
+
+@pytest.mark.parametrize("form,lemma", [("می‌چربد", "چربیدن"), ("پیراسته", "پیراستن"), ("بپیراید", "پیراستن"), ("ستدند", "ستدن")])
+def test_verbs_of_a_school_grammar(form, lemma):
+    assert lemma in lemmas(form)
+
+
+def test_a_verb_without_a_present():
+    assert A.conjugate("ستدن") is None and A.conjugate("ستدن", tense="past", person=1) == "ستدم"
+    assert "ستدن" not in lemmas("می‌ستاند")

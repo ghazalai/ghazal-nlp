@@ -10,6 +10,8 @@
 # at least two unreserved corpus kinds (news, Wikipedia, books, verse, social).
 # Wiktionary contributors, https://en.wiktionary.org/ ; CC BY-SA 4.0.
 # Dehkhoda: https://dehkhoda.ut.ac.ir/ ; lexical facts only, no definitions.
+# چربیدن, پیراستن, ستدن: Anvari and Ahmadi Givi 1390, pp. 15, 27, 79. The present of
+# ستدن is that of ستاندن, so it has none here (-).
 # شور for شستن, خنداندن and پراندن: Bateni 1348, pp. 115, 121, 184.
 بودن	بود	باش|هست
 شدن	شد	شو
@@ -324,3 +326,6 @@
 گستراندن	گستراند	گستران
 خنداندن	خنداند|خندانید	خندان
 پراندن	پراند|پرانید	پران
+چربیدن	چربید	چرب
+پیراستن	پیراست	پیرا|پیرای
+ستدن	ستد	-
