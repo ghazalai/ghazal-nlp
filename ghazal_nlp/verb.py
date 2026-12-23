@@ -370,9 +370,11 @@ class Analyzer:
             return None
         mi = NEG_MI if polarity == "neg" else MI
         if tense == "past":
+            copula = next(e for e, v in COPULA.items() if v == cell)
             if aspect == "imperfective_perfect":
-                copula = next(e for e, v in COPULA.items() if v == cell)
                 return mi + ZWNJ + verb.past[0] + "ه" + ZWNJ + copula
+            if aspect == "perfect":
+                return (NEG + _after_prefix(verb.past[0]) if polarity == "neg" else verb.past[0]) + "ه" + (" " if copula == "است" else ZWNJ) + copula
             body = verb.past[0] + next(e for e, v in PAST_ENDINGS.items() if v == cell)
             if aspect == "imperfective":
                 return mi + ZWNJ + body

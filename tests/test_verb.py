@@ -49,6 +49,12 @@ def test_what_it_refuses():
     ("بازگشتن", dict(mood="subjunctive", polarity="neg"), "بازنگردد"),
     ("برداشتن", dict(mood="imperative", person=2), "بردار"),
     ("کردن", dict(tense="past", aspect="imperfective_perfect", person=1), "می‌کرده‌ام"),
+    ("رفتن", dict(tense="past", aspect="perfect", person=1), "رفته‌ام"),
+    ("رفتن", dict(tense="past", aspect="perfect", person=1, polarity="neg"), "نرفته‌ام"),
+    ("آمدن", dict(tense="past", aspect="perfect", person=1), "آمده‌ام"),
+    ("آمدن", dict(tense="past", aspect="perfect", person=3, number="plur", polarity="neg"), "نیامده‌اند"),
+    ("انداختن", dict(tense="past", aspect="perfect", person=2, polarity="neg"), "نینداخته‌ای"),
+    ("برداشتن", dict(tense="past", aspect="perfect", person=1, number="plur", polarity="neg"), "برنداشته‌ایم"),
     ("برآمدن", dict(mood="imperative", person=2), "برآ"),
     ("برآمدن", dict(mood="subjunctive", number="plur"), "برآیند"),
     ("برآوردن", dict(mood="imperative", person=2), "برآور"),
@@ -64,7 +70,12 @@ def test_generation():
     assert A.conjugate("رفتن", person=4) is None
     assert A.conjugate("گفتن", tense="past", mood="subjunctive") is None
     assert A.conjugate("گفتن", mood="imperative", person=3) is None
-    assert A.conjugate("رفتن", aspect="imperfective_perfect") is None
+    assert A.conjugate("رفتن", aspect="imperfective_perfect") is None and A.conjugate("رفتن", aspect="perfect") is None
+    assert A.conjugate("رفتن", tense="past", aspect="perfect") == "رفته است"
+    assert A.conjugate("برگشتن", tense="past", aspect="perfect", polarity="neg") == "برنگشته است"
+    for token in "رفتم نرفت می‌رفتید رفته‌ام نیامده‌ایم می‌رفته‌ام می‌روم نمی‌روند بروم برو".split():
+        assert token in {A.conjugate(r.lemma, tense=r.tense, mood=r.mood, aspect=r.aspect, person=r.person, number=r.number,
+                                     polarity=r.polarity) for r in A.analyze(token).readings}
     assert A.conjugate("گفتن", mood="subjunctive", aspect="imperfective") is None
     for person in (1, 2, 3):
         for number in ("sing", "plur"):

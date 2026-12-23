@@ -90,7 +90,7 @@ def evaluate(paths, analyzer: Analyzer) -> dict:
     }
 
 
-# UniMorph cells conjugate can build, as its arguments; the others (perfects, future, progressive, the bare
+# The UniMorph cells scored, as arguments of conjugate; the others (perfects, future, progressive, the bare
 # present PFV, participles) are counted, not scored.
 CELLS = {("PRS", "IPFV"): {}, ("PST",): {"tense": "past"}, ("PST", "IPFV"): {"tense": "past", "aspect": "imperfective"},
          ("SBJV", "PRS"): {"mood": "subjunctive"}, ("IMP",): {"mood": "imperative"}}

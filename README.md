@@ -326,7 +326,8 @@ Every reading of a verb token: tense, aspect, mood, person, number, polarity,
 participles and perfects. It knows 316 verbs and 124 separable preverb pairs
 (بر، در، باز، وا، فرو، سر، فرا، ور، پیش، پس، پا), the copula, and spoken forms (میشه، کنه،
 اومدم، نمیدونم). It abstains on a stem it doesn't know.
-`constructions` reads two-word tenses (رفته بود، خواهد رفت، گفته شد), and
+`constructions` reads tenses of two to four words (رفته بود، خواهد رفت، گفته شد،
+دارم می‌روم، رفته بوده‌ام، باید گفت، دیده شده بوده است), and
 `conjugate` builds any form.
 
 ```python
@@ -352,7 +353,7 @@ They don't agree with each other on lemmas and some features, so lemmas and
 features are scored separately; `verb_eval.py` has the exact rule.
 
 `conjugate` against [UniMorph's Persian paradigms](https://github.com/unimorph/fas),
-on the cells it builds (present and past imperfective, simple past, present
+on five of the tenses it builds (present and past imperfective, simple past, present
 subjunctive, imperative). UniMorph writes no ZWNJ, so neither side has one.
 
 | | simple verbs | compound verbs |

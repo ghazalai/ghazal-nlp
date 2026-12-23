@@ -230,7 +230,7 @@ def main() -> None:
     c.add_argument("--person", type=int, choices=[1, 2, 3], default=3)
     c.add_argument("--number", default="sing", choices=["sing", "plur"])
     c.add_argument("--polarity", default="pos", choices=["pos", "neg"])
-    c.add_argument("--aspect", choices=["imperfective", "imperfective_perfect"])
+    c.add_argument("--aspect", choices=["imperfective", "perfect", "imperfective_perfect"])
     c = command("verb-eval", lambda a: dump(verb_eval.evaluate(a.conllu, verb.analyzer())),
                 "score the verb analyser on UD treebank files")
     c.add_argument("conllu", nargs="+", type=Path)

@@ -6,7 +6,7 @@ import sys
 
 import pytest
 
-from ghazal_nlp import mcp
+from ghazal_nlp import mcp, mcp_tools
 
 
 @pytest.mark.parametrize("revision", [mcp.MODERN, *mcp.LEGACY])
@@ -73,6 +73,14 @@ def test_bad_tool_arguments(args):
     reply, _ = mcp.respond({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {
         "name": "check_persian", "arguments": args}}, mcp.LEGACY[0])
     assert reply["result"]["isError"]
+
+
+@pytest.mark.parametrize("text,groups", [
+    ("دیده شده بوده است", ["دیده شده بوده است"]), ("دیده شده است و رفته بود", ["دیده شده است", "رفته بود"]),
+    ("دارم می‌روم، باید گفت", ["دارم می‌روم", "باید گفت"]), ("دیده، شده است", ["شده است"]), ("رفته", []),
+])
+def test_verb_groups_of_up_to_four_words(text, groups):
+    assert [" ".join(c["words"]) for c in mcp_tools.conjugated(text)["constructions"]] == groups
 
 
 def test_request_text_is_only_data(tmp_path):

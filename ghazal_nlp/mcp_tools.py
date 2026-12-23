@@ -87,13 +87,19 @@ def conjugated(text):
                 ("present", "present", "indicative", None), ("subjunctive", "present", "subjunctive", None),
                 ("past", "past", "indicative", None), ("imperfect", "past", "indicative", "imperfective"),
                 ("imperative", "present", "imperative", None))} for polarity in ("pos", "neg")}
+    gaps, found, end = [text[a.end:b.start] for a, b in zip(tokens, tokens[1:])], [], 0
+    for i in range(len(gaps)):  # the longest group first; the shorter ones inside it are left out
+        for j in range(min(i + 4, len(tokens)), max(i + 1, end), -1):
+            if all(map(str.isspace, gaps[i:j - 1])) and (made := verb.constructions(*analyses[i:j])):
+                found += made
+                end = j
+                break
     return {"verbs": [{"text": t.text, "readings": [
         {**{k: getattr(r, k) for k in ("lemma", "tense", "aspect", "mood", "person", "number", "polarity")},
          "form": r.verb_form} for r in a.readings]} for t, a in zip(tokens, analyses) if a.readings],
         "constructions": [{"words": list(c.tokens), **{k: getattr(c, k) for k in (
             "construction", "lemma", "person", "number", "polarity")}}
-            for i in range(len(tokens) - 1) for c in verb.constructions(
-                analyses[i], analyses[i + 1], separator=text[tokens[i].end:tokens[i + 1].start])], "tables": tables}
+            for c in found], "tables": tables}
 
 
 CHECK = {"text": TEXT, "format": choice("text", "markdown"), "style": choice("ghazal", "academy")}
