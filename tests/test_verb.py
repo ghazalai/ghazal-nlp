@@ -312,6 +312,49 @@ def test_the_verbs_beside_them_stay(form, lemma):
     assert lemma in lemmas(form)
 
 
+SPOKEN_PRESENT = {
+    "رفتن": "رم ری ره ریم رین رید رن", "دادن": "دم دی ده دیم دین دید دن", "گفتن": "گم گی گه گیم گین گید گن",
+    "شدن": "شم شی شه شیم شین شید شن", "خواستن": "خوام خوای خواد خوایم خواین خواید خوان",
+    "توانستن": "تونم تونی تونه تونیم تونین تونید تونن", "دانستن": "دونم دونی دونه دونیم دونین دونید دونن",
+    "گذاشتن": "ذارم ذاری ذاره ذاریم ذارین ذارید ذارن", "نشستن": "شینم شینی شینه شینیم شینین شینید شینن",
+    "ایستادن": "وایسم وایسی وایسه وایسیم وایسین وایسید وایسن",
+}
+
+
+@pytest.mark.parametrize("lemma", SPOKEN_PRESENT)
+def test_every_person_of_a_spoken_present(lemma):
+    for form in SPOKEN_PRESENT[lemma].split():
+        for prefix in ("می", "نمی", "می‌", "نمی‌", "ب", "ن"):
+            if (prefix + form) not in ("می‌دید", "نمی‌دید", "بخوان", "نخوان"):
+                assert lemma in lemmas(prefix + form), prefix + form
+
+
+@pytest.mark.parametrize("lemma,forms", [
+    ("رفتن", "برو نرو"), ("آمدن", "میام میای میاد میایم میاین میان نمیام بیام بیاد بیاین بیان نیاد نیومد نیومدم نمیومدن بیا نیا"),
+    ("آوردن", "میارم میاره میارن نمیارم بیارم بیاره بیارین بیارن نیاره بیار نیار اوردم اورد میاورد"),
+    ("ایستادن", "وایسا واینسا وایستا وایسادم وایساد وایسادن وایساده واینساد وایمیسم وایمیسه وامیسه وای‌می‌سه نمی‌ایستم وایمیسادم وایسین وایسن"),
+    ("پاشدن", "پاشو پاشم پاشی پاشه پاشیم پاشین پاشن پاشدم پاشد پاشدیم پاشده پامیشم پامی‌شه پانمیشه پانشو پانشد"),
+    ("برگشتن", "برمیگردم برمی‌گرده برگرده"),
+])
+def test_everyday_spoken_forms(lemma, forms):
+    assert [f for f in forms.split() if lemma not in lemmas(f)] == []
+
+
+def test_a_spoken_reading_stands_beside_the_formal_ones():
+    assert {"بردن", "بریدن", "رفتن"} <= lemmas("بریم") and lemmas("بدم") == {"دمیدن", "دادن"} and lemmas("ندید") == {"دیدن", "دادن"}
+    assert any(r.mood == "imperative" and r.lemma == "رفتن" for r in A.analyze("برین").readings)
+    for form, lemma in (("می‌شد", "شدن"), ("می‌دید", "دیدن"), ("می‌بردند", "بردن"), ("بخوان", "خواندن"), ("پسندید", "پسندیدن"), ("می‌خواند", "خواندن"), ("درمی‌آید", "درآمدن")):
+        assert lemmas(form) == {lemma} and not any("colloquial" in r.rules for r in A.analyze(form).readings)
+    for token in ("وارد", "بازار", "درباره", "دربار", "وایس", "ناورد"):
+        assert not A.analyze(token).readings
+
+
+@pytest.mark.parametrize("form,first", [("بریم", "رفتن"), ("میرم", "رفتن"), ("برین", "رفتن"), ("نرید", "رفتن"), ("بدم", "دادن"),
+                                        ("پاشم", "پاشدن"), ("ندید", "دیدن"), ("برید", "بردن"), ("بخوان", "خواندن")])
+def test_which_of_two_verbs_comes_first(form, first):
+    assert A.analyze(form).readings[0].lemma == first
+
+
 COVERAGE_VERBS = """
 انجامیدن کندن گستردن زادن نهفتن سودن آشفتن آرامیدن آرمیدن شکافتن شکافیدن ستیزیدن چاپیدن
 هراسیدن لنگیدن دوشیدن لرزاندن چرخاندن تکاندن تکانیدن سگالیدن سزیدن شایستن شاییدن پژمردن

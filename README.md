@@ -323,8 +323,8 @@ ghazal-nlp rhyme-eval poems.jsonl [--misses 20]
 ### `verb`: verb analysis and generation
 
 Every reading of a verb token: tense, aspect, mood, person, number, polarity,
-participles and perfects. It knows 251 verbs and 94 separable preverb pairs
-(بر، در، باز، وا، فرو، سر، فرا), the copula, and spoken forms (میشه، کنه،
+participles and perfects. It knows 313 verbs and 124 separable preverb pairs
+(بر، در، باز، وا، فرو، سر، فرا، ور، پیش، پس، پا), the copula, and spoken forms (میشه، کنه،
 اومدم، نمیدونم). It abstains on a stem it doesn't know.
 `constructions` reads two-word tenses (رفته بود، خواهد رفت، گفته شد), and
 `conjugate` builds any form.
@@ -340,11 +340,11 @@ Tested on every VERB and AUX word in the UD Persian treebanks:
 | | Seraji | PerDT | iPerUDT (informal) |
 |---|---:|---:|---:|
 | verbs | 17,680 | 72,817 | 8,911 |
-| analysed | 97.5% | 97.0% | 89.7% |
-| features agree, when analysed | 99.5% | 98.9% | 97.5% |
-| features and mood agree, where mood is marked | 98.4% | 90.4% | 93.2% |
-| readings per analysed verb | 1.30 | 1.35 | 1.24 |
-| می‌ and نمی‌ forms analysed | 99.7% | 98.9% | 99.3% |
+| analysed | 97.4% | 97.5% | 89.2% |
+| features agree, when analysed | 99.5% | 98.9% | 97.9% |
+| features and mood agree, where mood is marked | 98.6% | 90.5% | 95.1% |
+| readings per analysed verb | 1.46 | 1.57 | 1.40 |
+| می‌ and نمی‌ forms analysed | 99.9% | 99.4% | 99.6% |
 
 Most of what's left are pieces the treebanks split off a word (ست، ند، کن)
 and, in iPerUDT, a spoken ه written apart. None of the treebanks marks aspect.
@@ -489,13 +489,13 @@ I check it on labelled sites and on SentenceBench and HomoRich pronunciations:
 | `written`, first test | 61 | 57 (93.4%) | 85.2% |
 | `written`, second test | 48 | 46 (95.8%) | 95.8% |
 | `written`, SentenceBench | 14 | 13 (93%) | 100% |
-| `written`, HomoRich | 2,724 | 98.5% | 98.9% |
+| `written`, HomoRich | 2,747 | 98.5% | 98.9% |
 | `junction`, prose, 5 folds | 524 | 480 (91.6%) | 66.8% |
 | `junction`, prose, random sample, 5 folds | 149 | 137 (91.9%) | 73.2% |
 | `junction`, prose, held-out text | 300 | 89.6% | 69.4% |
 | `junction`, verse | 252 | 238 (94.4%) | 91.3% |
-| `junction`, SentenceBench | 132 | 116 (88%) | 76.5% |
-| `junction`, HomoRich | 58,947 | 89.8% | 73.6% |
+| `junction`, SentenceBench | 132 | 117 (89%) | 76.5% |
+| `junction`, HomoRich | 59,080 | 90.5% | 73.5% |
 
 The `written` dev sites (`data/ezafe-written-dev.jsonl`) were labelled while I
 wrote the rules, and I changed the rules after looking at the first test
@@ -595,14 +595,14 @@ kept.
 | `vowels`, one reading: it fits | 5,499 | 87.6% | |
 | `vowels`, several: the commonest fits | 6,689 | 59.4% | a random one 46.1% |
 | `vowels`, several: one of them fits | 6,689 | 95.5% | |
-| `ezafe.junction`, prose | 561 | 71.8% | always none 90.6% |
+| `ezafe.junction`, prose | 561 | 71.3% | always none 90.6% |
 | `ezafe.junction`, verse, the metre given | 561 | 96.4% | always none 90.6% |
 | `ezafe.written`, marked sites | 51 | 96.1% | always ezāfe 96.1% |
 
 The vowels are the Tajik edition's (یَکی، سَر، و read u), and Tajik doesn't
 tell i from ī or u from ū. The prose profile fails on the verse: a silent-ه
 head before a noun with no ezāfe is the usual case there (همه کوه، تیره خاک),
-and it finds one at 152 of 508 such junctions. I tuned the verse profile on the
+and it finds one at 155 of 508 such junctions. I tuned the verse profile on the
 other four fifths of the poems (11,417 sites), where it gets 97.1% against 90.5%
 for always none. In this metre an ezāfe after a silent ه is always long, so the
 verse profile doesn't count lengthening it as a licence.

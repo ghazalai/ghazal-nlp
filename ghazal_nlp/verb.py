@@ -8,6 +8,7 @@ analysed; two-token tenses (رفته بودم، خواهم رفت) are read by
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, replace
 from functools import lru_cache
 from pathlib import Path
@@ -33,6 +34,9 @@ IMPERSONAL = frozenset({"توان"})
 # The verbs a bare spoken present in ه، ن or ین is read for (کار کنه، دارن، باشین); after any other stem it is
 # likely another word (نامه، درون، پایین).
 LIGHT = frozenset("کردن شدن داشتن بودن دادن زدن گرفتن خوردن آمدن".split())
+# The prefix inside spoken ایستادن: وایمیسه، واینسا.
+STAND = re.compile(rf"وا(?:ی{ZWNJ}?)?(ن?می{ZWNJ}?|ن)(?=ست?)")
+STAND_IMPERATIVES = {"وایسا": "وایس", "وایستا": "وایست"}
 UD_ASPECT = {"imperfective": "Imp", "perfective": "Perf", "perfect": "Perf", "imperfective_perfect": "Imp"}
 
 
@@ -159,6 +163,7 @@ class Analyzer:
         spoken = spoken if spoken is not None else Stems.load(DATA / "verb-colloquial.tsv")
         self.spoken = Stems([*self.stems.verbs, *(Verb(v.infinitive, *(tuple(s.lstrip("+") for s in x) for x in (v.past, v.present)))
                                                   for v in spoken.verbs)])
+        self.colloquial = {(v.infinitive, s.lstrip("+")) for v in spoken.verbs for s in (*v.past, *v.present)}
         self.prefix_only = {s[1:] for v in spoken.verbs for s in (*v.past, *v.present) if s.startswith("+")}
         self.preverbs: dict[str, set[str]] = {}
         for preverb, base in load_preverbs() if preverbs is None else preverbs:
@@ -177,7 +182,7 @@ class Analyzer:
                                             polarity, rules=("copula",)),))
         found = self._analyze(token)
         if found.readings:
-            return found
+            return self._with_homographs(token, found.readings)
         if "ئی" in token:  # the older spelling: بگوئی، گوئیم; formal only, or پائین is پای + ین
             newer = token.replace("ئی", "یی")
             readings = [replace(r, token=token, rules=(*r.rules, *(("zwnj_missing",) if form != newer else ()), "hamza_spelling"))
@@ -190,8 +195,20 @@ class Analyzer:
                         for form in (*self._unjoined(token), *((token,) if spoken else ()))
                         for r in self._analyze(form, spoken).readings]
             if readings:
-                return Analysis(token, tuple(dict.fromkeys(readings)))
+                return self._with_homographs(token, readings)
         return found
+
+    def _with_homographs(self, token: str, readings) -> Analysis:
+        """With the readings a form has from the colloquial stem of another verb: بریم is ببریم and برویم.
+        The spoken verb comes first (بریم، بدم، پاشم), but after a formal past (ندید، برید); می‌دید is only the past."""
+        lemmas = {r.lemma for r in readings}
+        past = any(r.tense == "past" and r.lemma != "ریدن" for r in readings)
+        more = () if past and ZWNJ in token or token.endswith("ند") else [
+            replace(r, token=token, rules=(*r.rules, *(("zwnj_missing",) if form != token else ()), "colloquial"))
+            for form in (token, *self._unjoined(token)) for r in self._analyze(form, True).readings
+            if r.lemma not in lemmas and r.tense == "present" and (r.base_lemma or r.lemma) in ("رفتن", "دادن", "شدن")
+            and len(r.stem) == 1 and (r.preverb == "پا" or not r.preverb and "bare_subjunctive" not in r.rules)]
+        return Analysis(token, tuple(dict.fromkeys((*readings, *more) if past else (*more, *readings))))
 
     @staticmethod
     def _unjoined(token: str):
@@ -207,34 +224,39 @@ class Analyzer:
                 yield head + ZWNJ + copula
 
     def _analyze(self, token: str, spoken: bool = False) -> Analysis:
+        if spoken and (stand := STAND.match(token)):
+            token = stand[1] + (ZWNJ if stand[1].endswith("می") else "") + "وای" + token[stand.end():]
         readings = [r for polarity, aspect, mood, body in self._prefixes(token)
                     for r in self._body(token, body, polarity, aspect, mood, prefixed=body != token, spoken=spoken)]
-        readings += () if spoken else self._compounds(token)
+        readings += self._compounds(token, spoken)
         if readings:
             readings = list(dict.fromkeys(readings))
             readings.sort(key=lambda r: (r.lemma, r.tense, r.mood, r.person or 0))
             return Analysis(token, tuple(readings))
         return Analysis(token, (), "unknown_stem")
 
-    def _compounds(self, token: str):
+    def _compounds(self, token: str, spoken: bool = False):
         """An attested preverb before the inflected base (برنمی‌دارد) or after
         می (می‌بردارد), with at most one ZWNJ at its edge."""
         for preverb, bases in self.preverbs.items():
             paths = []
             if token.startswith(preverb):
                 rest = token[len(preverb):].removeprefix(ZWNJ)
-                paths += [(*p, p[3] != rest, "preverb_before_inflection") for p in self._prefixes(rest)]
+                paths += [(*p, p[3] != form, "preverb_before_inflection") for form in (rest, *(self._unjoined(rest) if spoken else ()))
+                          for p in self._prefixes(form)]
             for polarity, aspect, mood, body in self._prefixes(token):
-                if aspect == "imperfective" and body.startswith(preverb):
+                if not spoken and aspect == "imperfective" and body.startswith(preverb):
                     paths.append((polarity, aspect, mood, body[len(preverb):].removeprefix(ZWNJ), True, "mi_before_preverb"))
             for polarity, aspect, mood, body, prefixed, rule in paths:
+                if spoken and prefixed and aspect is None and body.startswith("ا"):  # دربیار، not دربار
+                    continue
                 bare = aspect is None and mood == "indicative" and polarity == "pos"
-                parsed = list(self._body(token, body, polarity, aspect, mood, prefixed=prefixed, bare_imperative=bare))
+                parsed = list(self._body(token, body, polarity, aspect, mood, prefixed=prefixed, bare_imperative=bare, spoken=spoken))
                 if bare:  # a compound subjunctive may omit ب
                     parsed += [replace(r, mood="subjunctive") for r in tuple(parsed)
                                if r.stem_type == "present" and r.mood == "indicative"]
                 for r in parsed:
-                    if r.lemma in bases:
+                    if r.lemma in bases and not (spoken and token.replace(ZWNJ, "") == preverb + r.lemma):
                         yield replace(r, lemma=_with_preverb(preverb, r.lemma), preverb=preverb, base_lemma=r.lemma,
                                       rules=(*r.rules, f"separable_preverb:{rule}"))
 
@@ -256,6 +278,10 @@ class Analyzer:
     def _body(self, token, body, polarity, aspect, mood, *, prefixed=False, bare_imperative=False, spoken=False):
         if body == "بایستی" or body == "بایست" and aspect:  # variants of باید, not past or second person
             body = "باید"
+        if spoken and polarity == "neg" and aspect is None and body.startswith("اورد"):  # they say نیاورد; ناورد is battle
+            return
+        if spoken and body.startswith("وایس"):
+            bare_imperative = body != "وایس"
         stems = self.spoken if spoken else self.stems
         past, present = stems.by_past, stems.by_present
         present_endings, past_endings = (SPOKEN_PRESENT, SPOKEN_PAST) if spoken else (PRESENT_ENDINGS, PAST_ENDINGS)
@@ -283,7 +309,9 @@ class Analyzer:
                                   "indicative", *past_endings[ending], polarity)
         for written, ending in _split_ending(body, present_endings):
             for stem, verb in lookup(present, written):
-                if spoken and ending in ("ه", "ن", "ین") and not prefixed and verb.infinitive not in LIGHT:
+                if (verb.infinitive, stem) in self.colloquial and ending == ("ند" if stem[-1] == "ا" else "د" if len(stem) == 1 else None):
+                    continue  # می‌خواند and می‌شد are other forms: they say میخوان and میشه
+                if spoken and ending in ("ه", "ن", "ین") and not prefixed and not bare_imperative and verb.infinitive not in LIGHT:
                     continue
                 # A stem with a glide alternate takes it before ی: می‌گوید is گوی+د, not گو+ید.
                 if not _stem_allowed(stem, verb.present, prefixed=prefixed) or (
@@ -303,8 +331,8 @@ class Analyzer:
             for verb in present.get(body, ()):
                 yield Reading(token, verb.infinitive, body, "present", "present", aspect, mood, 3, "sing", polarity)
         if (mood == "subjunctive" or bare_imperative) and body not in IMPERSONAL:
-            for stem, verb in lookup(present, body):
-                if _stem_allowed(stem, verb.present, prefixed=prefixed):
+            for stem, verb in lookup(present, STAND_IMPERATIVES.get(body, body)):
+                if _stem_allowed(stem, verb.present, prefixed=prefixed) and not (spoken and len(stem) == 1):
                     yield Reading(token, verb.infinitive, stem, "present", "present", None, "imperative",
                                   2, "sing", polarity)
 

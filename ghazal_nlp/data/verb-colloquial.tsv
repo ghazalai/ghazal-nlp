@@ -1,8 +1,8 @@
 # Colloquial (Tehrani) stems: infinitive, past stems, present stems; "-" for none, "|" between alternates.
 # A stem starting with + stands only after a prefix (بیاد، میومد).
-# Read only when a token has no formal reading; endings may be colloquial too (کنه، کنن، کنین).
-آمدن	اومد|+ومد	+ا|+یا|+آ
-آوردن	-	ار|+یار
+# Read when a token has no formal reading (and رفتن، دادن، پاشدن beside one: بریم، بدم); endings may be colloquial too (کنه، کنن، کنین).
+آمدن	اومد|+ومد|+یومد	+ا|+یا|+آ
+آوردن	اورد	+ار|+یار
 خواندن	خوند	خون
 دانستن	دونست	دون
 توانستن	تونست	تون
@@ -15,3 +15,4 @@
 دادن	-	+د
 خواستن	-	خوا
 نشستن	-	شین
+ایستادن	وایساد|وایستاد	وایس|وایست
