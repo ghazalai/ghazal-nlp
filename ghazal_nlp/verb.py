@@ -24,7 +24,7 @@ COPULA = {"ام": (1, "sing"), "ای": (2, "sing"), "است": (3, "sing"), "ای
 SPOKEN_PRESENT = {**PRESENT_ENDINGS, "ه": (3, "sing"), "ین": (2, "plur"), "ن": (3, "plur")}
 SPOKEN_PAST = {**PAST_ENDINGS, "ین": (2, "plur"), "ن": (3, "plur")}
 # The copula and its negative; هست + ending is the present of بودن.
-COPULAS = {**{form: (*v, "pos") for form, v in COPULA.items()}, "هست": (3, "sing", "pos"), "نیست": (3, "sing", "neg"),
+COPULAS = {"است": (3, "sing", "pos"), "هست": (3, "sing", "pos"), "نیست": (3, "sing", "neg"),
            **{"نیست" + e: (*v, "neg") for e, v in PRESENT_ENDINGS.items() if e != "د"}}
 
 # A bare present stem is an imperative or a noun, never a finite verb, except
@@ -173,9 +173,12 @@ class Analyzer:
         found = self._analyze(token)
         if found.readings:
             return found
-        if "ئی" in token:  # the older spelling: بگوئی، گوئیم
-            newer = self.analyze(token.replace("ئی", "یی"))
-            return Analysis(token, tuple(replace(r, token=token, rules=(*r.rules, "hamza_spelling")) for r in newer.readings), newer.abstention)
+        if "ئی" in token:  # the older spelling: بگوئی، گوئیم; formal only, or پائین is پای + ین
+            newer = token.replace("ئی", "یی")
+            readings = [replace(r, token=token, rules=(*r.rules, *(("zwnj_missing",) if form != newer else ()), "hamza_spelling"))
+                        for form in (newer, *self._unjoined(newer)) for r in self._analyze(form).readings]
+            if readings:
+                return Analysis(token, tuple(dict.fromkeys(readings)))
         for spoken in (False, True):
             readings = [replace(r, token=token, rules=(*r.rules, *(("zwnj_missing",) if form != token else ()),
                                                         *(("colloquial",) if spoken else ())))
@@ -246,6 +249,8 @@ class Analyzer:
             yield "neg", None, "subjunctive", token[1:]
 
     def _body(self, token, body, polarity, aspect, mood, *, prefixed=False, bare_imperative=False, spoken=False):
+        if body == "بایستی" or body == "بایست" and aspect:  # variants of باید, not past or second person
+            body = "باید"
         stems = self.spoken if spoken else self.stems
         past, present = stems.by_past, stems.by_present
         present_endings, past_endings = (SPOKEN_PRESENT, SPOKEN_PAST) if spoken else (PRESENT_ENDINGS, PAST_ENDINGS)
@@ -269,10 +274,8 @@ class Analyzer:
         if mood != "subjunctive":  # ب does not attach to a past stem
             for written, ending in _split_ending(body, past_endings):
                 for stem, verb in lookup(past, written):
-                    # می‌بایستی is a variant of می‌بایست, not a second person.
-                    cell = (3, "sing") if (verb.infinitive, ending) == ("بایستن", "ی") else past_endings[ending]
                     yield Reading(token, verb.infinitive, stem, "past", "past", aspect or "perfective",
-                                  "indicative", *cell, polarity)
+                                  "indicative", *past_endings[ending], polarity)
         for written, ending in _split_ending(body, present_endings):
             for stem, verb in lookup(present, written):
                 if spoken and ending == "ه" and not prefixed and verb.infinitive not in LIGHT:

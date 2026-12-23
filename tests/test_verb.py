@@ -97,6 +97,7 @@ def test_preverb_ambiguity_and_omitted_b():
     "در", "بر", "در خانه", "بر میز", "در می‌خواند", "بر می‌خواند", "درکشتن", "درداشتن", "سرکشتن", "بازکشتن",
     "درمی‌خواند", "برمی‌پژوهد", "وامی‌رود", "برمی‌ناشناختهد", "می‌ناشناخته", "نمی‌ناشناخته",
     "بایدن", "درایدن", "می‌بایدن", "درمی‌بایدن", "بر‌می‌‌دارد", "بر می‌دارد",
+    "پائین", "آئین", "توانائی", "ام", "ای", "ایم", "اید", "اند", "ای ساقی", "خانه ای",
 ])
 def test_abstains(token):
     assert not A.analyze(token).readings
@@ -230,7 +231,7 @@ def test_construction_limits():
 
 
 def test_inventory():
-    assert len(A.stems) == 315 and "برداشتن" not in A.stems.by_infinitive
+    assert len(A.stems) == 313 and "برداشتن" not in A.stems.by_infinitive
     r = Reading("رفت", "رفتن", "رفت", "past", "past", "perfective", "indicative", 3, "sing", "pos")
     assert r.features() == "Tense=Past|Aspect=Perf|Mood=Indicative|Person=3|Number=Sing|Polarity=Pos"
 
@@ -354,21 +355,47 @@ def test_coverage_keeps_ambiguity_and_limits():
 
 @pytest.mark.parametrize("form,lemma,tense,mood,person,number", [
     ("بگوئی", "گفتن", "present", "subjunctive", 2, "sing"), ("بیائی", "آمدن", "present", "subjunctive", 2, "sing"),
-    ("می‌گوئیم", "گفتن", "present", "indicative", 1, "plur"), ("گوئید", "گفتن", "present", "indicative", 2, "plur"),
+    ("می‌گوئیم", "گفتن", "present", "indicative", 1, "plur"), ("میگوئی", "گفتن", "present", "indicative", 2, "sing"),
+    ("گوئید", "گفتن", "present", "indicative", 2, "plur"),
     ("بتوان", "توانستن", "present", "subjunctive", 3, "sing"), ("نتوان", "توانستن", "present", "indicative", 3, "sing"),
-    ("بایستی", "بایستن", "past", "indicative", 3, "sing"), ("می‌بایستی", "بایستن", "past", "indicative", 3, "sing"),
     ("می‌خندانیدی", "خنداندن", "past", "indicative", 2, "sing"), ("می‌خندانی", "خنداندن", "present", "indicative", 2, "sing"),
-    ("پرانیدی", "پراندن", "past", "indicative", 2, "sing"), ("می‌شورد", "شستن", "present", "indicative", 3, "sing"),
-    ("می‌جهد", "جستن", "present", "indicative", 3, "sing"),
-    ("می‌کارد", "کشتن", "present", "indicative", 3, "sing"),
-    ("ام", "بودن", "present", "indicative", 1, "sing"), ("اند", "بودن", "present", "indicative", 3, "plur"),
+    ("پرانیدی", "پراندن", "past", "indicative", 2, "sing"), ("می‌پرانیدم", "پراندن", "past", "indicative", 1, "sing"),
+    ("می‌پرانیدی", "پراندن", "past", "indicative", 2, "sing"), ("می‌شورد", "شستن", "present", "indicative", 3, "sing"),
+    ("می‌جهد", "جهیدن", "present", "indicative", 3, "sing"), ("می‌کارد", "کاشتن", "present", "indicative", 3, "sing"),
 ])
 def test_forms_of_a_structural_grammar(form, lemma, tense, mood, person, number):
-    assert (lemma, tense, mood, person, number) in {(r.lemma, r.tense, r.mood, r.person, r.number) for r in A.analyze(form).readings}
+    rs = {(r.lemma, r.tense, r.mood, r.person, r.number) for r in A.analyze(form).readings}
+    assert (lemma, tense, mood, person, number) in rs
+    assert form == "می‌شورد" or {r[0] for r in rs} == {lemma}
 
 
-def test_impersonal_and_copula_forms_have_no_other_person():
+@pytest.mark.parametrize("form,like", [("بایستی", "باید"), ("می‌بایست", "می‌باید"), ("می‌بایستی", "می‌باید"),
+                                       ("نبایستی", "نباید"), ("نمی‌بایست", "نمی‌باید"), ("نمی‌بایستی", "نمی‌باید")])
+def test_variants_of_bayad(form, like):
+    readings = lambda t: {(r.tense, r.aspect, r.mood, r.person, r.number, r.polarity) for r in A.analyze(t).readings if r.lemma == "بایستن"}
+    assert readings(form) == readings(like) != set()
+
+
+def test_bayesti_keeps_istadan():
+    assert any((r.lemma, r.mood, r.person) == ("ایستادن", "subjunctive", 2) for r in A.analyze("بایستی").readings)
+
+
+@pytest.mark.parametrize("text,person,number", [("رفته ام", 1, "sing"), ("رفته ای", 2, "sing"), ("رفته ایم", 1, "plur"),
+                                                ("رفته اید", 2, "plur"), ("رفته اند", 3, "plur")])
+def test_the_copula_is_read_after_a_participle_only(text, person, number):
+    c, = constructions(*(A.analyze(t) for t in text.split()))
+    assert (c.lemma, c.construction, c.person, c.number) == ("رفتن", "perfect", person, number)
+    assert not constructions(A.analyze("خانه"), A.analyze(text.split()[1]))
+
+
+@pytest.mark.parametrize("form,lemma", [("خندانم", "خنداندن"), ("خندانی", "خنداندن"), ("خندانند", "خنداندن"),
+                                        ("پرانم", "پراندن"), ("گریانم", "گریاندن"), ("لرزانم", "لرزاندن"), ("سوزانم", "سوزاندن")])
+def test_an_adjective_with_the_copula_is_read_only_as_the_verb(form, lemma):
+    # «خندانم» is also "I am laughing"; the analyser has no reading for that.
+    assert lemmas(form) == {lemma}
+    assert {r.mood for r in A.analyze(form).readings} == {"indicative", "subjunctive"}
+
+
+def test_bitavan_is_no_imperative():
     assert {r.mood for r in A.analyze("بتوان").readings} == {"subjunctive"}
-    assert {r.person for t in ("می‌بایستی", "نمی‌بایستی") for r in A.analyze(t).readings} == {3}
-    assert {r.lemma for t in ("ام", "ای", "ایم", "اید", "اند") for r in A.analyze(t).readings} == {"بودن"}
-    assert all("hamza_spelling" in r.rules for r in A.analyze("بگوئی").readings)
+    assert "hamza_spelling" in A.analyze("بگوئی").readings[0].rules

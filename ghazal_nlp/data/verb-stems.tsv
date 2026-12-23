@@ -10,7 +10,7 @@
 # at least two unreserved corpus kinds (news, Wikipedia, books, verse, social).
 # Wiktionary contributors, https://en.wiktionary.org/ ; CC BY-SA 4.0.
 # Dehkhoda: https://dehkhoda.ut.ac.ir/ ; lexical facts only, no definitions.
-# شور for شستن, the last four lines: Bateni 1348, pp. 115, 121, 183-185. جستن and کشتن share their spelling with another verb.
+# شور for شستن, خنداندن and پراندن: Bateni 1348, pp. 115, 121, 184.
 بودن	بود	باش|هست
 شدن	شد	شو
 کردن	کرد	کن
@@ -322,7 +322,5 @@
 ماسیدن	ماسید	ماس
 شوراندن	شوراند	شوران
 گستراندن	گستراند	گستران
-جستن	جست	جه
-کشتن	کشت	کار
 خنداندن	خنداند|خندانید	خندان
 پراندن	پراند|پرانید	پران
