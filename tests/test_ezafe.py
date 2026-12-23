@@ -79,6 +79,30 @@ def test_junctions(text, label):
     assert ezafe.junction(next(ezafe.sites(segment(text)))).label == label
 
 
+@pytest.mark.parametrize("text,label,reason", [
+    ("فاصله میان دو شهر", "ezafe", "model"), ("طبقه زیر زمین", "ezafe", "model"), ("فرضیه بی پایه", "ezafe", "model"),
+    ("خانه برای من", "none", "preposition"), ("خانه بدون در", "none", "preposition"), ("خانه نزد من", "none", "preposition"),
+    ("نامه به‌عنوان سند", "none", "preposition"), ("خانه به‌جز در", "none", "preposition"), ("نامه درباره او", "none", "preposition"),
+    ("خانه بعد از باران", "none", "preposition"), ("هفته بعد آمد", "ezafe", "model"),
+])
+def test_prepositions_after_a_heh(text, label, reason):
+    assert ezafe.junction(next(ezafe.sites(segment(text)))) == ezafe.Decision(label, reason)
+
+
+@pytest.mark.parametrize("text,label", [
+    ("طبقه درون ساختمان", "ezafe"), ("پله پایین خانه", "ezafe"), ("خانه آن مرد", "ezafe"), ("سده دوم میلادی", "ezafe"),
+    ("نامه رفت و", "none"), ("خانه ساخت", "none"),
+])
+def test_a_word_that_is_also_a_verb(text, label):
+    assert ezafe.junction(next(ezafe.sites(segment(text)))).label == label
+
+
+@pytest.mark.parametrize("text", ["به‌وسیله مردم", "به‌واسطه دوستان", "به‌منزله پایان", "بوسیله مردم", "درباره رفت و آمد"])
+def test_a_preposition_in_heh_takes_an_ezafe(text):
+    row = next(ezafe.sites(segment(text)))
+    assert ezafe.junction(row).label == "ezafe" and row["head_span"] == [0, text.index(" ")]
+
+
 def test_only_the_neutral_text_is_read():
     row = next(ezafe.sites(segment("خانه من")))
     assert ezafe.junction({**row, "marked": True, "head": "رفته", "text": "رفته است", "observed_mark_class": "heh_hamza"}) == ezafe.junction(row)
@@ -93,8 +117,8 @@ def test_the_development_rulings():
     junctions = [json.loads(line) for line in open(DATA / "ezafe-junctions-dev.jsonl", encoding="utf-8")]
     assert ezafe.score(written, ezafe.written, "blind")["agree"] == 88
     assert ezafe.score(written, ezafe.written, "revised")["agree"] == 91
-    assert ezafe.score(junctions, ezafe.junction, "blind")["agree"] == 107
-    assert ezafe.score(junctions, ezafe.junction, "revised")["agree"] == 107
+    assert ezafe.score(junctions, ezafe.junction, "blind")["agree"] == 111
+    assert ezafe.score(junctions, ezafe.junction, "revised")["agree"] == 111
 
 
 def test_junctions_in_plain_text():

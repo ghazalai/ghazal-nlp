@@ -34,7 +34,9 @@ PRONOUNS = frozenset("من تو او ما شما ایشان آنان آنها آ
                      "خویش همدیگر یکدیگر".split())
 CLITICS = frozenset("ای ام ات اش ایم اید اند".split())
 PREPOSITIONS = frozenset("از به با در بر برای بدون بی تا جز نزد پیش پس چون مانند همچون سوی زیر روی میان "
-                         "اندر ز کز".split())
+                         "اندر ز کز به‌جز بجز بنابر بنابه به‌طرف به‌عوض به‌جای به‌ازای به‌سوی به‌جهت به‌خاطر به‌وسیله "
+                         "به‌واسطه به‌منزله به‌عنوان به‌رغم علی‌رغم برحسب برسر برعلیه برله درباره علیه موجب راجع".split())
+EZAFE_PREPOSITIONS = frozenset("درباره بوسیله بواسطه بمنزله".split())
 # Heads that don't take an ezāfe: adverbs, and the participles of شدن and بودن.
 NO_EZAFE = frozenset("همیشه چگونه چه‌گونه هرگونه هیچ‌گونه این‌گونه اینگونه آن‌گونه آنگونه شده بوده گشته گردیده".split())
 PARTICIPLE_AUXILIARIES = frozenset("شده بوده گشته گردیده".split())
@@ -49,6 +51,12 @@ def inventory() -> dict[str, dict[str, int]]:
 @lru_cache(maxsize=65536)
 def bare(token: str) -> str:
     return vowels.skeleton(vowels.canonicalize(token)).replace(ZWJ, "")
+
+
+def solid(token: str) -> str:
+    """Without its ZWNJ, به‌وسیله as بوسیله: how the inventory and the counts spell a word."""
+    word = bare(token)
+    return ("ب" + word[3:] if word.startswith("به" + ZWNJ) else word).replace(ZWNJ, "")
 
 
 def has_letter(word: str) -> bool:
@@ -77,7 +85,7 @@ def sites(segment: dict, lexicon: dict | None = None):
         if glyph == "ە" and "ٔ" not in marks:
             continue  # a real Kurdish ae
         raw_head = token.group()[:match.start()] + "ه"
-        head = bare(raw_head).replace(ZWNJ, "")
+        head = solid(raw_head)
         if head not in lexicon:
             continue
         following = words[index + 1]
@@ -219,14 +227,23 @@ DETERMINER = frozenset("این آن هر همین همان یه هیچ".split())
 
 @lru_cache(maxsize=1)
 def junction_counts() -> dict:
-    out = {"pair": {}, "next": {}, "head": {}, "joined": {}}
+    out = {"pair": {}, "next": {}, "head": {}, "joined": {}, "high": {}}
     with gzip.open(orthography.DATA / "ezafe-junction-counts.tsv.gz", "rt", encoding="utf-8") as f:
         for line in f:
             if not line.startswith("#"):
                 kind, *rest = line.rstrip("\n").split("\t")
                 two = kind in ("pair", "joined")
                 out[kind][tuple(rest[:2]) if two else rest[0]] = tuple(map(int, rest[2 if two else 1:]))
+                if kind == "pair":
+                    seen, marked = out["high"].get(rest[1], (0, 0))
+                    out["high"][rest[1]] = seen + int(rest[8]), marked + int(rest[9])
     return out
+
+
+def often_marked(nxt: str) -> bool:
+    """Do writers who mark the ezāfe mark it before ``nxt`` at least half the time? میان and دوم, not برای or رفت."""
+    seen, marked = junction_counts()["high"].get(nxt, (0, 0))
+    return seen >= 20 and 2 * marked >= seen
 
 
 @lru_cache(maxsize=1)
@@ -242,7 +259,7 @@ def junction_features(site: dict) -> dict[str, float]:
     """What the corpus counts say about the pair, the next word and the head, how writers who mark the ezāfe
     write the pair, and the classes of the words around."""
     text, (h0, h1), (n0, n1) = site["neutralized_text"], site["neutral_head_span"], site["neutral_next_span"]
-    head, nxt = bare(text[h0:h1]).replace(ZWNJ, ""), bare(text[n0:n1])
+    head, nxt = solid(text[h0:h1]), bare(text[n0:n1])
     before = NEAR.findall(text[max(0, h0 - 100):h0])[-1:]
     before = bare(before[0]) if before else ""
     tail = text[n1:n1 + 100]
@@ -305,8 +322,8 @@ def junction(site: dict, profile: str = "prose", probability=junction_probabilit
 
     None across punctuation, before a participle's auxiliary or شده، after a head
     that takes none (همیشه، چگونه، از جمله، شده), in a reduplication (تکه تکه),
-    before a connector, a preposition, a copula or a verb, and before a plural ها or
-    a می written apart. In profile ``verse`` the metre's none stands (``metre``).
+    before a connector, a preposition, a copula or a verb (unless ``often_marked``), and
+    before a plural ها or a می written apart. In profile ``verse`` the metre's none stands (``metre``).
     Before a pronoun, a participle or any other content word, ``probability`` decides
     (``junction_probability`` unless given).
     """
@@ -323,9 +340,14 @@ def junction(site: dict, profile: str = "prose", probability=junction_probabilit
     if bare(nxt) == bare(head):
         return Decision("none", "reduplication")
     cls = word_class(nxt)
+    after = re.match(r"(\s+)([^\s،؛؟!.:]+)", text[site["neutral_next_span"][1]:])
+    if bare(nxt) == "بعد" and after and bare(after[2]) == "از":
+        return Decision("none", "preposition")
+    if cls == "verb_reading" and solid(head) in EZAFE_PREPOSITIONS or (
+            cls == "preposition" or cls == "verb_reading" and after) and often_marked(bare(nxt)):
+        cls = "content_unknown"
     if cls in ("connector", "preposition", "copula", "clitic", "verb_reading"):
         return Decision("none", cls)
-    after = re.match(r"(\s+)([^\s،؛؟!.:]+)", text[site["neutral_next_span"][1]:])
     if cls == "participle_reading" and after and (
             bare(after[2]) in PARTICIPLE_AUXILIARIES or verb.constructions(readings(nxt), readings(after[2]), separator=after[1])):
         return Decision("none", "participle_auxiliary")

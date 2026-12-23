@@ -30,7 +30,8 @@ COPULAS = {"است": (3, "sing", "pos"), "هست": (3, "sing", "pos"), "نیست
 # A bare present stem is an imperative or a noun, never a finite verb, except
 # the impersonal می‌توان, بتوان, نتوان, which has no personal subject.
 IMPERSONAL = frozenset({"توان"})
-# The verbs a bare spoken present in ه is read for (کار کنه، داره، باشه); any other stem + ه is likely a noun.
+# The verbs a bare spoken present in ه، ن or ین is read for (کار کنه، دارن، باشین); after any other stem it is
+# likely another word (نامه، درون، پایین).
 LIGHT = frozenset("کردن شدن داشتن بودن دادن زدن گرفتن خوردن آمدن".split())
 UD_ASPECT = {"imperfective": "Imp", "perfective": "Perf", "perfect": "Perf", "imperfective_perfect": "Imp"}
 
@@ -139,6 +140,10 @@ def _after_prefix(stem: str) -> str:
     return "یا" + stem[1:] if stem.startswith("آ") else "ی" + stem[1:] if stem.startswith("ا") else stem
 
 
+def _with_preverb(preverb: str, form: str) -> str:
+    return preverb + (ZWNJ if preverb[-1] in "شس" else "") + form
+
+
 def _stem_allowed(stem: str, alternates, *, prefixed: bool) -> bool:
     """A listed alternate that drops an initial ا (افت → فت) or turns آ into یا
     (آور → یاور) stands only after ب, ن or می."""
@@ -230,7 +235,7 @@ class Analyzer:
                                if r.stem_type == "present" and r.mood == "indicative"]
                 for r in parsed:
                     if r.lemma in bases:
-                        yield replace(r, lemma=preverb + r.lemma, preverb=preverb, base_lemma=r.lemma,
+                        yield replace(r, lemma=_with_preverb(preverb, r.lemma), preverb=preverb, base_lemma=r.lemma,
                                       rules=(*r.rules, f"separable_preverb:{rule}"))
 
     def _prefixes(self, token: str):
@@ -278,8 +283,8 @@ class Analyzer:
                                   "indicative", *past_endings[ending], polarity)
         for written, ending in _split_ending(body, present_endings):
             for stem, verb in lookup(present, written):
-                if spoken and ending == "ه" and not prefixed and verb.infinitive not in LIGHT:
-                    continue  # نامه is a letter, not نام+ه
+                if spoken and ending in ("ه", "ن", "ین") and not prefixed and verb.infinitive not in LIGHT:
+                    continue
                 # A stem with a glide alternate takes it before ی: می‌گوید is گوی+د, not گو+ید.
                 if not _stem_allowed(stem, verb.present, prefixed=prefixed) or (
                         ending.startswith("ی") and stem + "ی" in verb.present):
@@ -309,7 +314,7 @@ class Analyzer:
         verb = self.stems.by_infinitive.get(infinitive)
         if verb is None:
             for preverb, bases in self.preverbs.items():
-                base = infinitive.removeprefix(preverb)
+                base = infinitive.removeprefix(preverb).removeprefix(ZWNJ)
                 if base == infinitive or base not in bases:
                     continue
                 form = self.conjugate(base, tense=tense, mood=mood, person=person, number=number,
@@ -323,7 +328,7 @@ class Analyzer:
                         form = "آ" + form[2:]
                     elif stem.startswith("ا") and not stem.startswith("ای"):
                         form = "ا" + form[1:]
-                return preverb + form
+                return _with_preverb(preverb, form)
             return None
         cell = (person, number)
         if (cell not in COPULA.values() or (tense == "past" and mood != "indicative")

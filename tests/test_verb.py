@@ -86,6 +86,19 @@ def test_preverbs(token, lemma, tense, polarity):
     assert rs and all(r.preverb and r.base_lemma and r.rules[-1].startswith("separable_preverb") for r in rs)
 
 
+@pytest.mark.parametrize("infinitive,past,present,participle", [
+    ("وارفتن", "وارفت", "وامی‌رود", "وارفته"), ("وررفتن", "وررفت", "ورمی‌رود", "وررفته"),
+    ("ورآمدن", "ورآمد", "ورمی‌آید", "ورآمده"), ("فراخواندن", "فراخواند", "فرامی‌خواند", "فراخوانده"),
+    ("سررسیدن", "سررسید", "سرمی‌رسد", "سررسیده"), ("پیش‌آمدن", "پیش‌آمد", "پیش‌می‌آید", "پیش‌آمده"),
+    ("پیش‌بردن", "پیش‌برد", "پیش‌می‌برد", "پیش‌برده"), ("پس‌دادن", "پس‌داد", "پس‌می‌دهد", "پس‌داده"),
+    ("پس‌گرفتن", "پس‌گرفت", "پس‌می‌گیرد", "پس‌گرفته"),
+])
+def test_preverb_verbs_of_a_structural_grammar(infinitive, past, present, participle):
+    assert all(infinitive in lemmas(t) for t in (past, present, participle, past.replace(ZWNJ, "")))
+    assert A.conjugate(infinitive, tense="past") == past and A.conjugate(infinitive) == present
+    assert A.conjugate(infinitive.replace(ZWNJ, "")) == present
+
+
 def test_preverb_ambiguity_and_omitted_b():
     assert {r.tense for r in A.analyze("درمی‌آورد").readings if r.lemma == "درآوردن"} == {"past", "present"}
     assert lemmas("بازمی‌گردد") == {"بازگردیدن", "بازگشتن"}
@@ -95,7 +108,7 @@ def test_preverb_ambiguity_and_omitted_b():
 
 @pytest.mark.parametrize("token", [
     "در", "بر", "در خانه", "بر میز", "در می‌خواند", "بر می‌خواند", "درکشتن", "درداشتن", "سرکشتن", "بازکشتن",
-    "درمی‌خواند", "برمی‌پژوهد", "وامی‌رود", "برمی‌ناشناختهد", "می‌ناشناخته", "نمی‌ناشناخته",
+    "درمی‌خواند", "برمی‌پژوهد", "وامی‌نویسد", "برمی‌ناشناختهد", "می‌ناشناخته", "نمی‌ناشناخته",
     "بایدن", "درایدن", "می‌بایدن", "درمی‌بایدن", "بر‌می‌‌دارد", "بر می‌دارد",
     "پائین", "آئین", "توانائی", "ام", "ای", "ایم", "اید", "اند", "ای ساقی", "خانه ای",
 ])
@@ -285,6 +298,18 @@ def test_colloquial(form, lemma, mood, person, number):
 def test_colloquial_only_when_formal_fails():
     assert not any("colloquial" in r.rules for r in A.analyze("می‌رود").readings)
     assert not A.analyze("یاد").readings and not A.analyze("یار").readings
+
+
+@pytest.mark.parametrize("token", ["درون", "پایین", "دم", "آن", "دین", "ده", "گردن", "فرمان"])
+def test_a_common_word_is_no_bare_spoken_verb(token):
+    assert not A.analyze(token).readings
+
+
+@pytest.mark.parametrize("form,lemma", [("میدم", "دادن"), ("بدن", "دادن"), ("میان", "آمدن"), ("بیان", "آمدن"),
+                                        ("کنن", "کردن"), ("باشین", "بودن"), ("دارن", "داشتن"), ("می‌دمد", "دمیدن"),
+                                        ("بدم", "دمیدن"), ("می‌درون", "درودن"), ("روی", "رفتن")])
+def test_the_verbs_beside_them_stay(form, lemma):
+    assert lemma in lemmas(form)
 
 
 COVERAGE_VERBS = """
