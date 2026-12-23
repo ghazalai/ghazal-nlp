@@ -37,6 +37,10 @@ LIGHT = frozenset("کردن شدن داشتن بودن دادن زدن گرفت�
 # The prefix inside spoken ایستادن: وایمیسه، واینسا.
 STAND = re.compile(rf"وا(?:ی{ZWNJ}?)?(ن?می{ZWNJ}?|ن)(?=ست?)")
 STAND_IMPERATIVES = {"وایسا": "وایس", "وایستا": "وایست"}
+# Vowel marks go before a word is looked up, but not one on the last letter (مردِ، قالَ): no verb ends in one.
+MARKS = re.compile("[\u064e-\u0652](?!$)")
+# بُوَد, whose fatha tells it from بود.
+BOVAD = re.compile("(نَ?)?بُ?وَ(م|ی|د|یم|ید|ند)")
 UD_ASPECT = {"imperfective": "Imp", "perfective": "Perf", "perfect": "Perf", "imperfective_perfect": "Imp"}
 
 
@@ -110,7 +114,7 @@ class Stems:
         rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()
                 if line.strip() and not line.startswith("#")]
         split = lambda cell: tuple(x for x in cell.strip().split("|") if x != "-")
-        return cls(Verb(i.strip(), split(p), split(s)) for i, p, s in rows)
+        return cls(Verb(i.strip(), split(p), split(s)) for i, p, s, *_ in rows)
 
 
 def load_preverbs(path: Path = DATA / "verb-preverbs.tsv") -> list[tuple[str, str]]:
@@ -157,6 +161,38 @@ def _stem_allowed(stem: str, alternates, *, prefixed: bool) -> bool:
     )
 
 
+@lru_cache(maxsize=256)
+def _said(word: str) -> list:
+    """The letters and marks of the ways ``word`` is said, from the vowel lexicon; one said less than once in twenty is left out."""
+    from . import vowels  # a large table, needed only when a token has marks
+
+    ways = vowels.lookup(word)
+    return [vowels.slots(w.form) for w in ways if w.count * 20 >= sum(x.count for x in ways)]
+
+
+def fits(marked: str, r: Reading) -> bool:
+    """Whether the vowel marks of a token allow a reading: کُرد is not from کردن, nor مَردم from مردن."""
+    from . import vowels
+
+    letters = vowels.slots(marked)
+    plain = "".join(x for x, _ in letters)
+
+    def ways(part: str, word: str) -> list:
+        return [w[i:i + len(part)] for w in _said(word) if (i := "".join(x for x, _ in w).find(part)) >= 0]
+
+    def agrees(part: str, said: list) -> bool:
+        here = [set(m) - {"\u0651", "\u0652"} for _, m in letters[plain.find(part):][:max(len(part) - 1, 1)]]
+        return not said or any(all(mine <= set(m) for mine, (_, m) in zip(here, w)) for w in said)
+
+    stem = r.stem if r.stem in plain else r.stem[1:]  # بیاور from آور
+    said = ways(stem, r.base_lemma or r.lemma if r.tense == "past" else MI + ZWNJ + r.stem + "د")
+    # بـ is said بُ only before a stem in ـُ (بُکن); بُرهان is no verb.
+    be = letters[0] == ["ب", "\u064f"] and r.tense == "present" and r.mood != "indicative" and plain.startswith(SUBJ + stem)
+    return ("colloquial" not in r.rules and all(x == "ر" or "\u0651" not in m for x, m in letters)  # پرّید, but not دوّم
+            and agrees(stem, said) and (not r.preverb or agrees(r.preverb, ways(r.preverb, r.preverb)))
+            and not (be and said and not any("\u064f" in w[0][1] for w in said)))
+
+
 class Analyzer:
     def __init__(self, stems: Stems | None = None, preverbs=None, spoken: Stems | None = None):
         self.stems = stems if stems is not None else Stems.load()
@@ -176,6 +212,14 @@ class Analyzer:
         token = fold(token.strip())
         if not token:
             return Analysis(token, (), "empty")
+        if m := BOVAD.fullmatch(token):
+            token = MARKS.sub("", token)
+            return Analysis(token, tuple(Reading(token, "بودن", "باش", "present", "present", None, mood, *PRESENT_ENDINGS[m[2]],
+                                                 "neg" if m[1] else "pos", rules=("bovad",)) for mood in ("indicative", "subjunctive")))
+        if (plain := MARKS.sub("", token)) != token:
+            found = self.analyze(plain)
+            readings = tuple(r for r in found.readings if fits(token, r))
+            return replace(found, readings=readings, abstention=None if readings else "unknown_stem")
         if token in COPULAS:
             person, number, polarity = COPULAS[token]
             return Analysis(token, (Reading(token, "بودن", "هست", "present", "present", None, "indicative", person, number,
@@ -414,6 +458,7 @@ class Construction:
     voice: str
     component_polarities: tuple[str, str]
     components: tuple[Reading, ...]
+    rules: tuple[str, ...] = ()
 
 
 def _auxiliaries():

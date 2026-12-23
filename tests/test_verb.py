@@ -537,3 +537,12 @@ def test_verbs_of_a_school_grammar(form, lemma):
 def test_a_verb_without_a_present():
     assert A.conjugate("ستدن") is None and A.conjugate("ستدن", tense="past", person=1) == "ستدم"
     assert "ستدن" not in lemmas("می‌ستاند")
+
+
+def test_vowel_marks():
+    read = lambda t: A.analyze(t).readings
+    assert read("کُنَم") == read("کنم") and read("می‌گُفتند") == read("می‌گفتند")
+    assert {(r.lemma, r.tense, r.person) for r in read("بُوَد")} == {("بودن", "present", 3)}
+    assert {r.polarity for r in read("نبُوَد")} == {"neg"}
+    assert {r.lemma for r in read("پرّید")} == {"پریدن"}
+    assert all(read(t) == () for t in ("مردِ", "کُردی", "مَردم", "دوّم", "بُرهان", "خِرَد", "رُم"))

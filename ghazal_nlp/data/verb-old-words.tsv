@@ -1,4 +1,4 @@
-# Words that Mohammad Moin's Farhang-e Farsi labels as nouns, adjectives or adverbs (infinitives left out), from OCR of the printed volumes and a Babylon glossary of it.
+# Words that Mohammad Moin's Farhang-e Farsi labels as nouns, adjectives or adverbs (infinitives and برنشست left out), from OCR of the printed volumes and a Babylon glossary of it.
 # Words and labels only, no definitions. Folded, without ZWNJ or spaces. verb_old holds back an old-form reading of any of them.
 آئروپلان
 آئورت
@@ -3942,7 +3942,6 @@
 برندک
 برنز
 برنس
-برنشست
 برنشیت
 برنوشته
 بره
@@ -29608,3 +29607,50 @@
 یگانه
 یگونه
 ییلاق
+# Newer words and names, not from Moin, that an old form also spells.
+آهنجیده
+بازبست
+بازخواست
+بازخور
+بازخورد
+بازداد
+برست
+برندد
+برکردی
+برکشند
+بزارید
+بنافت
+بنبری
+بندوی
+بنرود
+بنهبندی
+بنگود
+بنگوی
+خوفد
+دیدمان
+رستمان
+زدتی
+سریده
+شنوده
+شگفته
+طوف
+فرارفت
+فراکرد
+فراکشند
+فراگذشت
+فروشکست
+فروکشند
+مردمان
+مولید
+موید
+میارا
+نگوزی
+هاداد
+پناهیده
+چائی
+چمد
+چیدمان
+کاستتی
+کفد
+گوار
+یارست

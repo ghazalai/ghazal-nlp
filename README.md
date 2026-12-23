@@ -326,6 +326,7 @@ Every reading of a verb token: tense, aspect, mood, person, number, polarity,
 participles and perfects. It knows 316 verbs and 124 separable preverb pairs
 (بر، در، باز، وا، فرو، سر، فرا، ور، پیش، پس، پا), the copula, and spoken forms (میشه، کنه،
 اومدم، نمیدونم). It abstains on a stem it doesn't know.
+Vowel marks are fine, and have to fit the verb: کُنَم is read, کُردی isn't کردن.
 `constructions` reads tenses of two to four words (رفته بود، خواهد رفت، گفته شد،
 دارم می‌روم، رفته بوده‌ام، باید گفت، دیده شده بوده است), and
 `conjugate` builds any form.
@@ -359,12 +360,12 @@ subjunctive, imperative). UniMorph writes no ZWNJ, so neither side has one.
 | | simple verbs | compound verbs |
 |---|---:|---:|
 | cells | 1,794 | 5,304 |
-| built | 85.5% | 99.0% |
-| same form, when built | 95.4% | 98.3% |
+| built | 87.6% | 99.0% |
+| same form, when built | 95.5% | 98.3% |
 | every verb regular (baseline) | 76.6% | 50.0% |
 
 Of the 162 cells that differ, 160 are UniMorph's own garbles (ببرخیز، میبه کار
-برند، بافکن) and 2 are بگشا where UniMorph has بگشای. Eleven verbs aren't in
+برند، بافکن) and 2 are بگشا where UniMorph has بگشای. Nine verbs aren't in
 my stem list, three of them typos in UniMorph (خندسن، چیندن، رختن).
 
 ```sh
@@ -372,33 +373,46 @@ ghazal-nlp verb-eval <treebank>/*.conllu
 ghazal-nlp conjugate-eval <unimorph>/fas
 ```
 
-`verb_old` reads old and poetic forms the analyser leaves alone: بگفت، رفتمی،
-شنیدستم، همی‌گوید، گفتا، نامدم، مباد, the prohibitive مـ (مپرس) and the
-copula's short forms (ست، اند). Each reading names its rule (`old:be_past` and
-so on). `verb_old.pair` reads همی، می and نمی written apart from their verb,
-and adds `wine_possible` when می could be the wine. A rule that fires on a word
-Moin's dictionary lists as a noun, adjective or adverb gives nothing (بهشت،
-مرو): it misses some verbs so as not to read words as verbs.
+`verb_old` adds the old and poetic forms: بگفت، بیامد، رفتمی، رفتمانی، شنیدستم،
+همی‌گوید، می‌برود، بندانی، گفتا، نامدم، مباد, the prohibitive مـ (مپرس), the copula's
+short forms (ست، اند), and verbs and preverbs I keep out of the main list
+(یارستن، اندرآمد، هاگرفت). Each reading names its rule (`old:be_past` and so on);
+`verb:living` marks a verb that's still in use, like قاپیدن. If a form has a reading
+today, that comes first and the old one after it: گفتی is "you said", then "he would
+say". A rule that fires on a word Moin's dictionary lists as a noun, adjective or
+adverb gives nothing (بهشت، مرو): it misses some verbs so as not to read words as verbs.
+
+`verb_old.pair` reads همی، می and نمی written apart from their verb, and adds
+`wine_possible` when می could be the wine. `verb_old.constructions` takes the words
+as strings and reads the old tenses along with today's: گفته آمد، خواهد کردن، بگرفته بود.
 
 ```python
 from ghazal_nlp import verb_old
 verb_old.analyze("بگفتا").readings[0].lemma  # گفتن
 verb_old.pair("همی", "رفت").readings[0].features()
+verb_old.constructions("گفته", "آمد")[0].voice  # passive
 ```
 
-I wrote the rules on one set of lines from classical poems, tagged by hand, and
-read them once on a second set of 478 lines. I chose the word list afterwards,
-on both sets. On the second set:
+Tested by me on 478 lines from classical poems, tagged by hand. I had seen these lines
+when I last changed the rules, so new lines may do worse:
 
 | | |
 |---|---:|
-| old-form readings with the right verb | 101 of 104 |
+| old-form readings with the right verb | 113 of 117 |
 | می apart before a verb that doesn't take wine, read as the particle | 27 of 28 |
 | other words given a reading, on 250 lines drawn at random | 0 of 1,568 |
-| verbs read on those 250 lines, by the analyser alone and with `verb_old` | 230 and 234 of 260 |
+| verbs read on those 250 lines, by the analyser alone and with `verb_old` | 233 and 238 of 260 |
 
-It is for verse full of these forms; on random lines it adds little. Bare
-imperatives (کن، باش، گو) stay unread.
+And on the forms a history of Persian lists from early prose and verse (also seen
+while I wrote the rules):
+
+| | |
+|---|---:|
+| old verb forms read as the book reads them | 2,393 of 2,939 |
+| verbs with a preverb | 95 of 109 |
+
+It is for text full of these forms; on random lines it adds little. Bare imperatives
+(کن، باش، گو) stay unread, and so do object pronouns on a verb (دیدمش).
 
 ### `vowels`: readings and vowel marks
 
@@ -862,6 +876,7 @@ What the tools are built from and tested on:
 - امید طبیب‌زاده (به کوشش)، *وزن شعر فارسی از دیروز تا امروز* (مجموعهٔ سخنرانی‌های نخستین هم‌اندیشی وزن شعر فارسی و اشعار ایرانی در انجمن زبان‌شناسی ایران، ۹ و ۱۰ اردیبهشت ۱۳۸۹). تهران: فرهنگستان زبان و ادب فارسی، نشر آثار، ۱۳۹۰. ISBN 978-600-6143-12-5. Najafi's «دایره‌ای با ۱۸۰ وزن» (one metre is what can co-occur in one poem; the دوری halves), Shamisa on ابدال in the first foot, and Samiʿi Gilani's table of Saʿdī's metres, used to check Ganjoor's labels.
 - John Mace, *Persian Grammar: For Reference and Revision*. London: RoutledgeCurzon, 2003. Appendix I, the irregular present stems behind `verb-stems.tsv`.
 - فرهنگستان زبان و ادب فارسی، *دستور خطّ فارسی*، ویراست جدید، ۱۴۰۱ ([PDF](https://apll.ir/wp-content/uploads/2023/07/Dastour-e-Khat-17.04.1402.pdf)). The `academy` rules, the silent-ه spellings (pp. 46–47) and the stem changes after ب، ن and می (pp. 38–39).
+- پرویز ناتل خانلری، *تاریخ زبان فارسی*، ج ۲ و ۳. Old verb forms, and the verbs and preverbs in `verb-old-stems.tsv` and `verb-old-preverbs.tsv`.
 - [لغت‌نامهٔ دهخدا](https://dehkhoda.ut.ac.ir), for doubtful verbs (اندودن، فراختن).
 - [UD Persian Seraji](https://github.com/UniversalDependencies/UD_Persian-Seraji): Mojgan Seraji, Filip Ginter and Joakim Nivre, [Universal Dependencies for Persian](https://aclanthology.org/L16-1374/), LREC 2016.
 - [UD Persian PerDT](https://github.com/UniversalDependencies/UD_Persian-PerDT): Mohammad Sadegh Rasooli et al., [The Persian Dependency Treebank Made Universal](https://arxiv.org/abs/2009.10205), 2020.
