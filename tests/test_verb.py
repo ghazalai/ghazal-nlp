@@ -230,7 +230,7 @@ def test_construction_limits():
 
 
 def test_inventory():
-    assert len(A.stems) == 311 and "برداشتن" not in A.stems.by_infinitive
+    assert len(A.stems) == 315 and "برداشتن" not in A.stems.by_infinitive
     r = Reading("رفت", "رفتن", "رفت", "past", "past", "perfective", "indicative", 3, "sing", "pos")
     assert r.features() == "Tense=Past|Aspect=Perf|Mood=Indicative|Person=3|Number=Sing|Polarity=Pos"
 
@@ -350,3 +350,25 @@ def test_coverage_keeps_ambiguity_and_limits():
     assert A.analyze("بینجامید").readings and all(r.tense == "present" for r in A.analyze("بینجامید").readings)
     for token in ("کتاب", "گندم", "می‌کتابد", "تولیدند", "انجامده", "انجامیدندند", "انجام می‌دهد", "کار می‌کند"):
         assert not A.analyze(token).readings
+
+
+@pytest.mark.parametrize("form,lemma,tense,mood,person,number", [
+    ("بگوئی", "گفتن", "present", "subjunctive", 2, "sing"), ("بیائی", "آمدن", "present", "subjunctive", 2, "sing"),
+    ("می‌گوئیم", "گفتن", "present", "indicative", 1, "plur"), ("گوئید", "گفتن", "present", "indicative", 2, "plur"),
+    ("بتوان", "توانستن", "present", "subjunctive", 3, "sing"), ("نتوان", "توانستن", "present", "indicative", 3, "sing"),
+    ("بایستی", "بایستن", "past", "indicative", 3, "sing"), ("می‌بایستی", "بایستن", "past", "indicative", 3, "sing"),
+    ("می‌خندانیدی", "خنداندن", "past", "indicative", 2, "sing"), ("می‌خندانی", "خنداندن", "present", "indicative", 2, "sing"),
+    ("پرانیدی", "پراندن", "past", "indicative", 2, "sing"), ("می‌شورد", "شستن", "present", "indicative", 3, "sing"),
+    ("می‌جهد", "جستن", "present", "indicative", 3, "sing"),
+    ("می‌کارد", "کشتن", "present", "indicative", 3, "sing"),
+    ("ام", "بودن", "present", "indicative", 1, "sing"), ("اند", "بودن", "present", "indicative", 3, "plur"),
+])
+def test_forms_of_a_structural_grammar(form, lemma, tense, mood, person, number):
+    assert (lemma, tense, mood, person, number) in {(r.lemma, r.tense, r.mood, r.person, r.number) for r in A.analyze(form).readings}
+
+
+def test_impersonal_and_copula_forms_have_no_other_person():
+    assert {r.mood for r in A.analyze("بتوان").readings} == {"subjunctive"}
+    assert {r.person for t in ("می‌بایستی", "نمی‌بایستی") for r in A.analyze(t).readings} == {3}
+    assert {r.lemma for t in ("ام", "ای", "ایم", "اید", "اند") for r in A.analyze(t).readings} == {"بودن"}
+    assert all("hamza_spelling" in r.rules for r in A.analyze("بگوئی").readings)
