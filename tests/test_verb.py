@@ -3,7 +3,7 @@ import glob
 import pytest
 
 from ghazal_nlp import verb_eval
-from ghazal_nlp.verb import ZWNJ, Analyzer, Stems, Reading, Verb, analyzer, constructions
+from ghazal_nlp.verb import ZWNJ, Analyzer, Stems, Reading, Verb, analyzer, constructions, groups
 
 A = analyzer()
 
@@ -551,3 +551,43 @@ def test_vowel_marks():
 @pytest.mark.parametrize("token,lemma", [("بتمرگ", "تمرگیدن"), ("می‌چزاند", "چزاندن"), ("واترقیده", "واترقیدن"), ("واچرتید", "واچرتیدن")])
 def test_newer_verbs(token, lemma):
     assert {r.lemma for r in A.analyze(token).readings} == {lemma}
+
+
+@pytest.mark.parametrize("text,lemma,parts,tense,aspect,mood,person,voice", [
+    ("باید برود", "رفتن", "modal verb", "present", None, "subjunctive", 3, "active"),
+    ("شاید رفته باشد", "رفتن", "modal verb perfect", "past", "perfect", "subjunctive", 3, "active"),
+    ("می‌خواهد برود", "رفتن", "modal verb", "present", "imperfective", "indicative", 3, "active"),
+    ("داشت می‌رفت", "رفتن", "progressive verb", "past", "imperfective", "indicative", 3, "active"),
+    ("دیدم+ش", "دیدن", "verb object", "past", "perfective", "indicative", 1, "active"),
+    ("باید می‌رفتم", "رفتن", "modal verb", "past", "imperfective", "indicative", 1, "active"),
+    ("نباید شسته شده باشد", "شستن", "modal verb passive perfect", "past", "perfect", "subjunctive", 3, "passive"),
+    ("باید رفته بودی", "رفتن", "modal verb perfect", "past", "perfect", "indicative", 2, "active"),
+    ("نتوانسته است بیاید", "آمدن", "modal perfect verb", "past", "perfect", "indicative", 3, "active"),
+    ("خواهیم توانست برگردیم", "برگشتن", "future modal verb", "future", None, "indicative", 1, "active"),
+    ("شاید بتوان گفت", "گفتن", "modal modal verb", "present", None, "subjunctive", None, "active"),
+    ("می‌خواستم بتوانم بنویسم", "نوشتن", "modal modal verb", "past", "imperfective", "indicative", 1, "active"),
+    ("باید ببینیم+ش", "دیدن", "modal verb object", "present", None, "subjunctive", 1, "active"),
+    ("دیده بودم+شان", "دیدن", "verb perfect object", "past", "perfect", "indicative", 1, "active"),
+    ("باید شست+ش", "شستن", "modal verb object", "present", None, "indicative", None, "active"),
+    ("شسته خواهد شد", "شستن", "verb future passive", "future", None, "indicative", 3, "passive"),
+    ("میخوام برم", "رفتن", "modal verb", "present", "imperfective", "indicative", 1, "active"),
+])
+def test_whole_groups(text, lemma, parts, tense, aspect, mood, person, voice):
+    c = next(c for c in groups(*map(A.analyze, text.replace("+", "").split())) if c.lemma == lemma)
+    assert (c.tense, c.aspect, c.mood, c.person, c.voice) == (tense, aspect, mood, person, voice)
+    assert c.tokens == tuple(text.replace("+", " ").split()) and c.parts == tuple(parts.split())
+    assert c.polarity == ("neg" if text.startswith("ن") else "pos")
+
+
+@pytest.mark.parametrize("text", ["می‌خواهد بروم", "می‌خواهد رفت", "شاید رفت", "باید روند", "باید بررسی", "شاید نیازی", "می‌تواند نمونه", "می‌توانند بیان",
+                                  "باید نوشته‌ای", "باید باد", "می‌شود برود", "رفتش", "شدت", "ساختش", "نزدش", "بدنش", "چشمم", "دیدنش", "خریدهایش", "بارش", "بازگشتش", "برخوردش", "کشتی‌اش"])
+def test_no_whole_group(text):
+    assert not groups(*map(A.analyze, text.split()))
+
+
+def test_groups_keep_the_tenses():
+    for text, parts in (("دیده شده بوده است", "verb passive perfect perfect"), ("رفته ام", "verb perfect")):
+        c, = groups(*map(A.analyze, text.split()))
+        assert (c,) == constructions(*map(A.analyze, text.split())) and c.parts == tuple(parts.split())
+    assert [c.components for c in groups(A.analyze("رفتم"))] == [A.analyze("رفتم").readings]
+    assert not groups(A.analyze("باید"), A.analyze("برود"), separator="، ")

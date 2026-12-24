@@ -3,7 +3,8 @@
 Every valid reading of a token is returned, each naming the rules that built
 it. An unknown stem abstains. Light-verb constructions are syntax and are not
 analysed; tenses of two words or more (رفته بودم، دیده شده است) are read by
-``constructions`` over the analysed tokens.
+``constructions`` over the analysed tokens, and a whole verb group (باید رفته
+باشد، می‌خواهد ببیندش) by ``groups``.
 """
 
 from __future__ import annotations
@@ -456,9 +457,10 @@ class Construction:
     number: str | None
     polarity: str
     voice: str
-    component_polarities: tuple[str, str]
+    component_polarities: tuple[str, ...]
     components: tuple[Reading, ...]
     rules: tuple[str, ...] = ()
+    parts: tuple[str, ...] = ()  # what each token is: verb, perfect, passive, future, progressive, modal, object, preverb
 
 
 def _auxiliaries():
@@ -489,6 +491,10 @@ def _impersonal(token: str, aux: Reading) -> bool:
             or aux.lemma == "شدن" and (aux.aspect == "imperfective" or aux.mood == "subjunctive" and "bare_subjunctive" not in aux.rules))
 
 
+def _named(parts, name):
+    return tuple(name if part == "verb" else part for part in parts)
+
+
 def constructions(*words: Analysis, separator: str = " ") -> tuple[Construction, ...]:
     """Perfects, past perfects, passives, futures, progressives and impersonals
     over adjacent tokens separated by whitespace only: two, or up to four where
@@ -504,9 +510,11 @@ def constructions(*words: Analysis, separator: str = " ") -> tuple[Construction,
     def add(head, aux, kind, tense, aspect, mood, person, number, aux_polarity, voice="active", head_first=True):
         polarities = (head.polarity, aux_polarity) if head_first else (aux_polarity, head.polarity)
         parts = [getattr(x, "components", (x,)) for x in (head, aux) if x]
+        name = "passive" if voice == "passive" else "perfect" if head_first else "modal" if kind == "impersonal" else kind
+        named = [getattr(head, "parts", ("verb",)), _named(getattr(aux, "parts", ("verb",)), name)]
         out.append(Construction(tuple(w.token for w in words), head.lemma, kind, tense, aspect, mood, person, number,
                                 "neg" if "neg" in polarities else "pos", voice, polarities,
-                                sum(parts if head_first else parts[::-1], ())))
+                                sum(parts if head_first else parts[::-1], ()), parts=sum(named if head_first else named[::-1], ())))
 
     plain = [x for x in tail if x.person and getattr(x, "voice", "active") == "active" and getattr(x, "construction", "") != "progressive"]
     simple = [x for x in plain if getattr(x, "construction", "perfect") == "perfect"]
@@ -544,3 +552,66 @@ def constructions(*words: Analysis, separator: str = " ") -> tuple[Construction,
                 else:
                     add(head, aux, "impersonal", aux.tense, aux.aspect, aux.mood, None, None, aux.polarity, head_first=False)
     return tuple(dict.fromkeys(out))
+
+
+# These take no object (رفتش، شدت) and have no passive: ایستاده آمد is "came standing".
+INTRANSITIVE = frozenset("شدن گشتن گردیدن بودن آمدن رفتن گذشتن رسیدن ایستادن افتادن مردن زیستن نشستن خفتن خوابیدن ماندن خاستن افسردن".split())
+# Nouns and particles that would else be a verb after a modal or before a pronoun: باید بررسی شود، می‌تواند نمونه باشد، نزدش.
+NOUNS = frozenset("""بیان بدن بدون بدین نگه نمونه برون دهن آیه آیین باره نرم نگین نشین نگون نسترن گند هسته دهه نبرد نجوم برهم بدرود نزد خرید راند چید
+    بار نیاز بستر نشیب بخار نمک برنج برخورد برنده رستم نشون سرزن واکن سرکش درگیر واگذار نیازی بدهی کشتی بخاری نمکی بستری وارسی نفتی نرمی درمانی سرکشی دریافتی پرداختی شناختی
+    بررسی درگیری بازیابی بازنمایی بازخوانی بازشناسی بازگویی بازداری فراگیری فراخوانی واگذاری""".split())
+OBJECT = re.compile(f"(.+?)(?:{ZWNJ}ا?)?(ش|ت|م|شان|تان|مان)")
+OBJECT_PERSON = {"م": 1, "مان": 1, "ت": 2, "تان": 2}
+
+
+def _takes_object(verb: Construction, pronoun: str) -> bool:
+    """می‌بینمش, ببینش and دیدمش, but not رفتش, ساختش, دیدنش or چشمم (چشیدن)."""
+    from .verb_old import _words
+
+    r = verb.components[-1]
+    if verb.voice == "passive" or {verb.lemma, r.base_lemma} & INTRANSITIVE or verb.person == OBJECT_PERSON.get(pronoun, 0):
+        return False
+    if len(verb.tokens) > 1 or r.aspect == "imperfective" or r.lemma == "داشتن" and r.tense == "present":
+        return True
+    if r.tense == "past":
+        return "zwnj_missing" not in r.rules and "colloquial" not in r.rules and (
+            r.token != (r.preverb or "") + r.stem or not r.preverb and r.token not in _words())
+    return r.mood != "indicative" and "bare_subjunctive" not in r.rules
+
+
+def _governs(modal: Construction, verb: Construction) -> bool:
+    """باید before a subjunctive or می‌رفت, شاید before a subjunctive, خواستن and توانستن before one of their own person."""
+    r = verb.components[0]
+    if (modal.construction == "modal" or modal.voice == "passive" or modal.parts[-1] == "object"
+            or "bare_subjunctive" in modal.components[0].rules or r.token in NOUNS):
+        return False
+    if "bare_subjunctive" in r.rules and r.lemma not in LIGHT - {"داشتن"} or "optative" in r.rules:  # باید باشد, not باید روند
+        return False
+    if modal.lemma in ("بایستن", "شایستن"):
+        return modal.mood == "indicative" and (verb.mood == "subjunctive" or modal.lemma == "بایستن" and (
+            verb.aspect == "imperfective" and verb.tense == "past" or verb.construction == "past_perfect"))
+    return (modal.lemma in ("خواستن", "توانستن") and modal.mood != "imperative" and verb.mood == "subjunctive"
+            and (modal.person, modal.number) == (verb.person, verb.number))
+
+
+def groups(*words: Analysis, separator: str = " ") -> tuple[Construction, ...]:
+    """The readings of adjacent words as one whole verb group: a verb, a tense of ``constructions``, or either after
+    باید، شاید, خواستن or توانستن (نباید گفته شود، می‌خواهد برود). An object pronoun written on the last word is a
+    token of its own (دیدم + ش)."""
+    if len(words) > 1 and not separator.isspace():
+        return ()
+    if made := constructions(*words, separator=separator):
+        return made
+    *before, last = words
+    if not last.readings and (m := OBJECT.fullmatch(last.token)) and m[1] not in NOUNS:
+        return tuple(replace(c, tokens=(*c.tokens, m[2]), parts=(*c.parts, "object"))
+                     for c in groups(*before, analyzer().analyze(m[1]), separator=separator) if _takes_object(c, m[2]))
+    if not before:
+        return tuple(Construction((last.token,), r.lemma, "simple", r.tense, r.aspect, r.mood, r.person, r.number, r.polarity,
+                                  "active", (r.polarity,), (r,), parts=("verb",)) for r in last.readings if r.person)
+    return tuple(dict.fromkeys(
+        Construction(modal.tokens + verb.tokens, verb.lemma, "modal", first.tense, first.aspect, first.mood, verb.person, verb.number,
+                     "neg" if "neg" in (modal.polarity, verb.polarity) else "pos", verb.voice, (modal.polarity, verb.polarity),
+                     modal.components + verb.components, parts=_named(modal.parts, "modal") + verb.parts)
+        for k in range(1, len(words)) for modal in groups(*words[:k], separator=separator) for verb in groups(*words[k:], separator=separator)
+        if _governs(modal, verb) for first in [verb if modal.lemma in ("بایستن", "شایستن") else modal]))

@@ -22,7 +22,7 @@ from functools import lru_cache
 from itertools import product
 
 from .text import fold
-from .verb import AUXILIARIES, BOVAD, DATA, MARKS, ZWNJ, Analysis, Analyzer, Construction, Stems, analyzer, fits, load_preverbs
+from .verb import AUXILIARIES, BOVAD, DATA, INTRANSITIVE, MARKS, ZWNJ, Analysis, Analyzer, Construction, Stems, analyzer, fits, load_preverbs
 from .verb import constructions as todays
 
 CLITICS = ("شان", "مان", "تان", "ش", "م", "ت")
@@ -50,9 +50,6 @@ PRONOUN_I = {"مانی": "یم", "تانی": "ید", "یتان": "ید", "یتی
 DOUBLE_ENDING = {"یمان": "یم", "یتان": "ید", "ندشان": "ند"}
 # می before these may be wine (می خورد), so a reading of می apart names that.
 WINE = frozenset("خوردن نوشیدن دادن ریختن آوردن خواستن کشیدن گرفتن فروختن خریدن".split())
-
-# These have no passive, so ایستاده آمد is "came standing".
-INTRANSITIVE = frozenset("شدن گشتن گردیدن بودن آمدن رفتن گذشتن رسیدن ایستادن افتادن مردن زیستن نشستن خفتن خوابیدن ماندن خاستن افسردن".split())
 
 
 @lru_cache(maxsize=1)
@@ -320,7 +317,7 @@ def constructions(*tokens: str, separator: str = " ") -> tuple[Construction, ...
     if len(tokens) > 2 and tokens[0] in APART:  # فراز رسیده است، فرو نخواهد ایستاد
         k = 2 if re.fullmatch("[بن]*خواه.+", tokens[1]) else 1
         joined = (*tokens[1:k], tokens[0] + ZWNJ + tokens[k], *tokens[k + 1:])
-        out = {c: replace(c, tokens=tuple(tokens)) for c in constructions(*joined, separator=separator) if any(r.preverb == tokens[0] for r in c.components)}
+        out = {c: replace(c, tokens=tuple(tokens), parts=("preverb", *c.parts)) for c in constructions(*joined, separator=separator) if any(r.preverb == tokens[0] for r in c.components)}
     for words in product(*(_others(t, not i) for i, t in enumerate(tokens))):
         rules = [r for more, _ in words for r in more]
         for c in todays(*(w for _, w in words), separator=separator):
