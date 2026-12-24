@@ -1,7 +1,8 @@
 # Metres of Persian verse: one row for each pattern of long and short syllables. u short, - long; the last syllable is written long. No verses.
-# id and order are this list's own: by length, then by pattern. break: the syllables before a break, where a line is known divided there (5+10: two breaks).
+# id and order are this list's own: by length, then by pattern; ids from gm-786 on were added later, each row in its place. break: the syllables before a break, where a line is known divided there (5+10: two breaks).
 # standing: A whole poems known, B a line or a list, C no poem known, as in aruz-rare.tsv; empty where not judged. name: the traditional name in Ganjoor's label.
 # source, page: one place the pattern can be checked. It is not the only one, and not a claim about who first listed it.
+# feet, feet source, feet page: for a row without a name, its traditional feet and a place that gives them; one footing, the book may give others. The last syllable before a break is long.
 # ganjoor: a metre label of ganjoor.net.
 # khanlari-1327: پرویز ناتل خانلری، تحقیق انتقادی در عروض فارسی و چگونگی تحول اوزان غزل، تهران: دانشگاه تهران، ۱۳۲۷.
 # khanlari-1367: همو، وزن شعر فارسی، تهران: توس، چاپ دوم، ۱۳۶۷.
@@ -12,789 +13,792 @@
 # mahdavi-mazdeh-2019: Mohsen Mahdavi Mazdeh, The Rhythmic Structure of Persian Poetic Meters, PhD dissertation, University of Arizona, 2019.
 # hasani-1371: حمید حسنی، موسیقی شعر نیما، تهران: کتاب زمان، ۱۳۷۱.
 # abolhasani-1404: سید نقی ابوالحسنی، فرهنگ دودویی جامع وزن‌های شعر پارسی، نشر الکترونیک، ۱۴۰۴.
-id	pattern	syllables	break	standing	name	source	page
-gm-001	--u-	4				khanlari-1327	109
-gm-002	-u--	4				tabibzadeh-1401	189-190
-gm-003	---u-	5				abolhasani-1404	40
-gm-004	--u--	5				abolhasani-1404	42
-gm-005	--uu-	5				abolhasani-1404	38
-gm-006	-u---	5				abolhasani-1404	44
-gm-007	-u-u-	5				abolhasani-1404	39
-gm-008	-uu--	5				tabibzadeh-1401	229
-gm-009	u----	5				abolhasani-1404	44
-gm-010	u--u-	5				abolhasani-1404	40
-gm-011	u-u--	5				abolhasani-1404	42
-gm-012	uu-u-	5				abolhasani-1404	39
-gm-013	------	6				najafi-1397	72
-gm-014	----u-	6				najafi-1397	359
-gm-015	---u--	6				abolhasani-1404	58
-gm-016	--u---	6				abolhasani-1404	60
-gm-017	--u-u-	6				thiesen-1982	247
-gm-018	--uu--	6				khanlari-1327	112
-gm-019	-u----	6				abolhasani-1404	61
-gm-020	-u--u-	6				abolhasani-1404	52
-gm-021	-u-u--	6				tabibzadeh-1401	268
-gm-022	-u-uu-	6				abolhasani-1404	47
-gm-023	-uu---	6				abolhasani-1404	59
-gm-024	-uu-u-	6				abolhasani-1404	49
-gm-025	u---u-	6				abolhasani-1404	53
-gm-026	u--u--	6				abolhasani-1404	57
-gm-027	u--uu-	6				abolhasani-1404	48
-gm-028	u-u---	6				abolhasani-1404	59
-gm-029	u-u-u-	6				tabibzadeh-1401	256
-gm-030	u-uu--	6				abolhasani-1404	55
-gm-031	uu--u-	6				abolhasani-1404	51
-gm-032	uu-u--	6				tabibzadeh-1401	310
-gm-033	---u---	7				abolhasani-1404	89
-gm-034	--u----	7				thiesen-1982	250
-gm-035	--u--u-	7				khanlari-1367	250
-gm-036	--u-u--	7				thiesen-1982	248
-gm-037	--u-uu-	7				abolhasani-1404	67
-gm-038	--uu---	7				thiesen-1982	247
-gm-039	--uu-u-	7				tabibzadeh-1401	345
-gm-040	-u---u-	7				khanlari-1327	79
-gm-041	-u--u--	7				abolhasani-1404	84
-gm-042	-u--uu-	7				abolhasani-1404	68
-gm-043	-u-u---	7				abolhasani-1404	88
-gm-044	-u-u-u-	7				tabibzadeh-1401	269
-gm-045	-u-uu--	7				thiesen-1982	240
-gm-046	-uu----	7				tabibzadeh-1401	288
-gm-047	-uu--u-	7				thiesen-1982	238
-gm-048	-uu-u--	7				thiesen-1982	237
-gm-049	-uu-uu-	7				abolhasani-1404	65
-gm-050	u----u-	7				najafi-1397	264
-gm-051	u---u--	7				khanlari-1367	225
-gm-052	u--u---	7				abolhasani-1404	88
-gm-053	u--u-u-	7		A		ganjoor	
-gm-054	u--uu--	7				khanlari-1327	114
-gm-055	u-u--u-	7				khanlari-1367	247
-gm-056	u-u-u--	7				abolhasani-1404	82
-gm-057	u-u-uu-	7				abolhasani-1404	66
-gm-058	u-uu---	7				abolhasani-1404	86
-gm-059	u-uu-u-	7				abolhasani-1404	70
-gm-060	uu---u-	7				tabibzadeh-1401	306
-gm-061	uu--u--	7				abolhasani-1404	84
-gm-062	uu--uu-	7				tabibzadeh-1401	239
-gm-063	uu-u-u-	7				abolhasani-1404	71
-gm-064	uu-uu--	7				tabibzadeh-1401	185
-gm-065	--------	8	4	A		ganjoor	
-gm-066	-----uu-	8				najafi-1397	402
-gm-067	---u----	8		C		abolhasani-1404	132
-gm-068	---uu---	8		B		abolhasani-1404	127
-gm-069	--u---u-	8		A		ganjoor	
-gm-070	--u--u--	8		B		thiesen-1982	249
-gm-071	--u--uu-	8		B		tabibzadeh-1401	334
-gm-072	--u-u---	8		B		najafi-1397	299
-gm-073	--u-u-u-	8		B		thiesen-1982	248
-gm-074	--u-uu--	8		B		abolhasani-1404	117
-gm-075	--uu----	8		B		abolhasani-1404	131
-gm-076	--uu--u-	8		B		abolhasani-1404	109
-gm-077	--uu-u--	8		B		thiesen-1982	246
-gm-078	-u----u-	8		C		thiesen-1982	244
-gm-079	-u---u--	8	4	B		hasani-1371	216
-gm-080	-u--u---	8		B		abolhasani-1404	129
-gm-081	-u--uu--	8		B		abolhasani-1404	118
-gm-082	-u-u--u-	8		B		thiesen-1982	241
-gm-083	-u-u-u--	8		B		abolhasani-1404	121
-gm-084	-u-u-uu-	8		B		khanlari-1367	235
-gm-085	-u-uu---	8		B		tabibzadeh-1401	360
-gm-086	-u-uu-u-	8		B		abolhasani-1404	103
-gm-087	-uu---u-	8		C		tabibzadeh-1401	288
-gm-088	-uu--u--	8		B		thiesen-1982	238
-gm-089	-uu--uu-	8		B		thiesen-1982	237
-gm-090	-uu-u-u-	8		B		abolhasani-1404	104
-gm-091	-uu-uu--	8		B		tabibzadeh-1401	188
-gm-092	u----u--	8		C		thiesen-1982	236
-gm-093	u---u---	8		A		ganjoor	
-gm-094	u--u--u-	8		B		khanlari-1327	120
-gm-095	u--u-u--	8		B		abolhasani-1404	121
-gm-096	u--uu---	8		B		abolhasani-1404	126
-gm-097	u--uu-u-	8		B		abolhasani-1404	103
-gm-098	u-u---u-	8		B		tabibzadeh-1404	673
-gm-099	u-u--u--	8		B		abolhasani-1404	122
-gm-100	u-u--uu-	8		B		tabibzadeh-1401	334
-gm-101	u-u-u---	8		B		abolhasani-1404	128
-gm-102	u-u-u-u-	8		B		hasani-1371	216
-gm-103	u-u-uu--	8		B		khanlari-1367	235
-gm-104	u-uu--u-	8		C		abolhasani-1404	109
-gm-105	u-uu-u--	8		B		tabibzadeh-1401	302
-gm-106	u-uu-uu-	8		C		abolhasani-1404	96
-gm-107	uu---uu-	8		B		tabibzadeh-1401	306
-gm-108	uu--u---	8		B		abolhasani-1404	129
-gm-109	uu--u-u-	8		B		khanlari-1367	232
-gm-110	uu--uu--	8		B		hasani-1371	217
-gm-111	uu-u-u--	8		B		abolhasani-1404	120
-gm-112	uu-u-uu-	8		B		abolhasani-1404	97
-gm-113	uu-uu-u-	8		B		tabibzadeh-1401	185
-gm-114	----u-u--	9				najafi-1397	358
-gm-115	--u---u--	9		A		ganjoor	
-gm-116	--u--u---	9		B		abolhasani-1404	168
-gm-117	--u--u-u-	9		B		najafi-1397	58
-gm-118	--u-u----	9				najafi-1397	298
-gm-119	--u-u--u-	9		B		abolhasani-1404	149
-gm-120	--u-u-u--	9		B		abolhasani-1404	158
-gm-121	--u-u-uu-	9		A		ganjoor	
-gm-122	--u-uu---	9		B		abolhasani-1404	163
-gm-123	--uu---u-	9		A		ganjoor	
-gm-124	--uu--uu-	9		B		thiesen-1982	246
-gm-125	--uu-u---	9				najafi-1397	403
-gm-126	--uu-u-u-	9		B		thiesen-1982	245
-gm-127	-u---u---	9		B		khanlari-1327	79
-gm-128	-u--u--u-	9		A		ganjoor	
-gm-129	-u--u-u--	9		B		khanlari-1327	124
-gm-130	-u--uu-u-	9		B		tabibzadeh-1401	340
-gm-131	-u-u--u--	9		B		abolhasani-1404	161
-gm-132	-u-u--uu-	9		B		abolhasani-1404	141
-gm-133	-u-u-u---	9		B		tabibzadeh-1401	323-324
-gm-134	-u-u-u-u-	9		B		abolhasani-1404	145
-gm-135	-u-u-uu--	9		B		najafi-1397	311
-gm-136	-u-uu--u-	9		B		abolhasani-1404	148
-gm-137	-uu------	9				najafi-1397	204
-gm-138	-uu---uu-	9		B		tabibzadeh-1401	288
-gm-139	-uu--u-u-	9		B		abolhasani-1404	146
-gm-140	-uu--uu--	9		B		thiesen-1982	237
-gm-141	-uu-u-u--	9		B		abolhasani-1404	157
-gm-142	-uu-uu-u-	9		B		tabibzadeh-1401	189
-gm-143	u----u---	9		B		abolhasani-1404	170
-gm-144	u---u----	9		C		abolhasani-1404	171
-gm-145	u--u--u--	9		A		ganjoor	
-gm-146	u--u-u---	9		B		najafi-1397	224
-gm-147	u--u-u-u-	9		B		thiesen-1982	235
-gm-148	u--uu--u-	9		B		abolhasani-1404	148
-gm-149	u--uu-u--	9		B		abolhasani-1404	156
-gm-150	u-u---uu-	9		B		tabibzadeh-1401	295-296
-gm-151	u-u--u-u-	9		B		tabibzadeh-1401	294
-gm-152	u-u--uu--	9		B		abolhasani-1404	155
-gm-153	u-u-u----	9		B		tabibzadeh-1404	671
-gm-154	u-u-u--u-	9		C		abolhasani-1404	148
-gm-155	u-u-u-u--	9		B		najafi-1397	165
-gm-156	u-u-uu---	9		B		abolhasani-1404	163
-gm-157	u-u-uu-u-	9		B		abolhasani-1404	143
-gm-158	u-uu-u-u-	9		C		abolhasani-1404	144
-gm-159	u-uu-uu--	9		B		tabibzadeh-1401	187
-gm-160	uu---uu--	9		B		abolhasani-1404	155
-gm-161	uu--u-u--	9		B		khanlari-1327	115
-gm-162	uu--uu---	9	4	B		khanlari-1367	229
-gm-163	uu-u-u---	9		B		abolhasani-1404	166
-gm-164	uu-u-u-u-	9		B		abolhasani-1404	145
-gm-165	uu-u-uu--	9		B		tabibzadeh-1401	311-312
-gm-166	uu-uu-uu-	9		B		khanlari-1327	126
-gm-167	----------	10		A		abolhasani-1404	227
-gm-168	-----u-u--	10				najafi-1397	348
-gm-169	----u-u---	10				najafi-1397	356
-gm-170	---u----u-	10	5	B		abolhasani-1404	197
-gm-171	--u----u--	10	5	A	متقارب مثمن اثلم	ganjoor	
-gm-172	--u---u---	10		B		najafi-1397	109
-gm-173	--u---u-u-	10		B		tabibzadeh-1404	674
-gm-174	--u--u--u-	10		B		thiesen-1982	249
-gm-175	--u--u-u--	10		B		abolhasani-1404	208
-gm-176	--u-u-----	10				najafi-1397	296
-gm-177	--u-u--u--	10		B		abolhasani-1404	210
-gm-178	--u-u-u---	10		A		ganjoor	
-gm-179	--u-u-u-u-	10		B		tabibzadeh-1401	261
-gm-180	--u-u-uu--	10		A		ganjoor	
-gm-181	--u-uu--u-	10				najafi-1397	437
-gm-182	--uu---uu-	10	5	A		ganjoor	
-gm-183	--uu--u-u-	10		A		ganjoor	
-gm-184	--uu--uu--	10		B		khanlari-1367	227
-gm-185	--uu-u-u--	10		A	هزج مسدس اخرب مقبوض محذوف	ganjoor	
-gm-186	--uu-u-uu-	10		B		abolhasani-1404	176
-gm-187	--uu-uu---	10		B		tabibzadeh-1401	348
-gm-188	-u----u---	10	5	A		ganjoor	
-gm-189	-u---u----	10		B		tabibzadeh-1401	219
-gm-190	-u---u--u-	10		B		tabibzadeh-1401	219-220
-gm-191	-u---u-u--	10		B		tabibzadeh-1404	669
-gm-192	-u--u--u--	10		A		ganjoor	
-gm-193	-u--u-u---	10				najafi-1397	275
-gm-194	-u--uu-u--	10		C		abolhasani-1404	202
-gm-195	-u-u--u-u-	10	5	A		ganjoor	
-gm-196	-u-u-u-u--	10		B		abolhasani-1404	205
-gm-197	-u-u-uu---	10		B		abolhasani-1404	215
-gm-198	-u-uu--u--	10		B		najafi-1397	341
-gm-199	-uu---uu--	10	5	A		ganjoor	
-gm-200	-uu--u-u--	10		A		ganjoor	
-gm-201	-uu--uu---	10		B		khanlari-1327	113
-gm-202	-uu-u-u---	10		B		tabibzadeh-1401	318
-gm-203	-uu-u-u-u-	10		B		abolhasani-1404	185
-gm-204	-uu-uu-uu-	10		B		abolhasani-1404	175
-gm-205	u----u----	10	5	B		abolhasani-1404	226
-gm-206	u---u---u-	10		B		abolhasani-1404	197
-gm-207	u--u--u---	10		B		khanlari-1367	240
-gm-208	u--u--u-u-	10		A		ganjoor	
-gm-209	u--u-u--u-	10	5	B		khanlari-1327	120
-gm-210	u--u-u-uu-	10		B		thiesen-1982	235
-gm-211	u--uu--uu-	10		B		tabibzadeh-1401	247
-gm-212	u--uu-u-u-	10		B		tabibzadeh-1401	342
-gm-213	u-u--u-u--	10	5	A		ganjoor	
-gm-214	u-u--uu-u-	10		B		najafi-1397	383
-gm-215	u-u-u--uu-	10		B		abolhasani-1404	180
-gm-216	u-u-u-u---	10		B		abolhasani-1404	218
-gm-217	u-u-u-u-u-	10		B		abolhasani-1404	185
-gm-218	u-u-uu--u-	10		B		tabibzadeh-1401	357
-gm-219	u-u-uu-u--	10		B		abolhasani-1404	202
-gm-220	u-uu--u-u-	10		B		najafi-1397	348
-gm-221	u-uu-u-uu-	10		B		abolhasani-1404	175
-gm-222	u-uu-uu-u-	10		B		tabibzadeh-1401	187
-gm-223	uu---u-uu-	10		B		abolhasani-1404	179
-gm-224	uu---uu---	10	5	B		abolhasani-1404	217
-gm-225	uu--u-u-u-	10		B		abolhasani-1404	186
-gm-226	uu--uu--u-	10		B		najafi-1397	128
-gm-227	uu-u-u--u-	10		B		abolhasani-1404	193
-gm-228	uu-u-uu-u-	10	5	A		ganjoor	
-gm-229	uu-uu-uu--	10		B		tabibzadeh-1401	186
-gm-230	--------uu-	11		A		abolhasani-1404	239
-gm-231	-----uu----	11		A		abolhasani-1404	291
-gm-232	----u-u----	11		A		abolhasani-1404	293
-gm-233	---uu-u-u--	11		B		tabibzadeh-1401	343
-gm-234	--u-----u--	11	6	B		tabibzadeh-1401	202
-gm-235	--u---u----	11		B		khanlari-1367	222
-gm-236	--u---u--u-	11		A		ganjoor	
-gm-237	--u---u-u--	11		A		ganjoor	
-gm-238	--u---u-uu-	11		C		thiesen-1982	249
-gm-239	--u--u---u-	11		B		abolhasani-1404	257
-gm-240	--u--u--u--	11		B		thiesen-1982	249
-gm-241	--u-u----u-	11				najafi-1397	295
-gm-242	--u-u---u--	11		C		najafi-1397	295
-gm-243	--u-u--u---	11		A		ganjoor	
-gm-244	--u-u-u----	11		B		tabibzadeh-1404	675
-gm-245	--u-u-u-u--	11		B		abolhasani-1404	267
-gm-246	--u-u-uu---	11		A	مضارع مسدس اخرب مکفوف	ganjoor	
-gm-247	--u-uu--u--	11		B		abolhasani-1404	272
-gm-248	--u-uu-u-u-	11		B		abolhasani-1404	241
-gm-249	--uu-------	11		A		abolhasani-1404	296
-gm-250	--uu---uu--	11		C		tabibzadeh-1401	278
-gm-251	--uu--u-u--	11		A		ganjoor	
-gm-252	--uu--uu---	11		A		ganjoor	
-gm-253	--uu-u-u---	11		A	هزج مسدس اخرب مقبوض	ganjoor	
-gm-254	--uu-uu-uu-	11		A		ganjoor	
-gm-255	-u----u----	11		C		najafi-1397	260
-gm-256	-u---u---u-	11		A	رمل مسدس محذوف یا وزن مثنوی	ganjoor	
-gm-257	-u---u--u--	11		B		najafi-1397	91
-gm-258	-u--u---u--	11		B		thiesen-1982	243
-gm-259	-u--u--u---	11		B		najafi-1397	49
-gm-260	-u--u--u-u-	11		C		thiesen-1982	243
-gm-261	-u--u-u----	11				najafi-1397	273
-gm-262	-u--u-u--u-	11		B		khanlari-1367	250
-gm-263	-u--u-u-uu-	11		A		ganjoor	
-gm-264	-u--uu-u-u-	11		B		tabibzadeh-1401	340
-gm-265	-u--uu-uu--	11	7	C		najafi-1397	133
-gm-266	-u-u--u--u-	11		B		tabibzadeh-1404	663
-gm-267	-u-u--u-u--	11		B		abolhasani-1404	270
-gm-268	-u-u-u-u-u-	11		B		khanlari-1367	239
-gm-269	-u-u-u-uu--	11		B		abolhasani-1404	261
-gm-270	-u-u-uu--u-	11		B		khanlari-1327	115
-gm-271	-u-uu--u-u-	11		B		thiesen-1982	240
-gm-272	-u-uu--uu--	11		B		khanlari-1367	199
-gm-273	-uu---uu---	11		C		abolhasani-1404	283
-gm-274	-uu--u--uu-	11	7	B		tabibzadeh-1401	232
-gm-275	-uu--u-u-u-	11		B		abolhasani-1404	243
-gm-276	-uu--uu--u-	11		A	سریع مطوی مکشوف	ganjoor	
-gm-277	-uu-u-u----	11		B		najafi-1397	410
-gm-278	-uu-u-u--u-	11		B		thiesen-1982	237
-gm-279	-uu-u-u-u--	11		B		najafi-1397	413
-gm-280	-uu-uu-uu--	11		B		abolhasani-1404	260
-gm-281	u---u---u--	11		A	هزج مسدس محذوف یا وزن دوبیتی	ganjoor	
-gm-282	u--u--u----	11		B		abolhasani-1404	294
-gm-283	u--u--u--u-	11		A	متقارب مثمن محذوف یا وزن شاهنامه	ganjoor	
-gm-284	u--u--u-u--	11		B		thiesen-1982	235
-gm-285	u--u-u-u-u-	11		B		abolhasani-1404	243
-gm-286	u--u-u-uu--	11		B		khanlari-1327	115
-gm-287	u--uu--u-u-	11		A		ganjoor	
-gm-288	u--uu--uu--	11		A		ganjoor	
-gm-289	u--uu-u-u--	11		B		tabibzadeh-1401	342-343
-gm-290	u-u--u-u---	11		B		tabibzadeh-1401	297-298
-gm-291	u-u--uu-u--	11		B		abolhasani-1404	265
-gm-292	u-u-u--uu--	11		B		najafi-1397	371
-gm-293	u-u-u-u--u-	11		A		ganjoor	
-gm-294	u-u-u-u-u--	11		B		abolhasani-1404	267
-gm-295	u-u-uu--u--	11		B		abolhasani-1404	271
-gm-296	u-uu--u-u--	11		C		tabibzadeh-1401	366
-gm-297	u-uu--u-uu-	11	6	B		abolhasani-1404	234
-gm-298	u-uu-u-uu--	11		C		abolhasani-1404	261
-gm-299	u-uu-uu-uu-	11		C		tabibzadeh-1401	188
-gm-300	uu---uu----	11		C		abolhasani-1404	290
-gm-301	uu--u-u-uu-	11		A	خفیف مسدس مخبون	ganjoor	
-gm-302	uu--uu--uu-	11		A	رمل مسدس مخبون محذوف	ganjoor	
-gm-303	uu-u--uu-u-	11		B		tabibzadeh-1404	670
-gm-304	uu-u-u--uu-	11		B		abolhasani-1404	238
-gm-305	uu-u-uu-u--	11		C		abolhasani-1404	264
-gm-306	uu-uu-uu-u-	11		B		najafi-1397	71
-gm-307	------------	12	6	A		ganjoor	
-gm-308	-----uu--uu-	12		A		abolhasani-1404	305
-gm-309	----u-----u-	12	6	B		tabibzadeh-1404	680
-gm-310	----u-u--uu-	12		A		abolhasani-1404	307
-gm-311	---u---u-uu-	12		C		thiesen-1982	250
-gm-312	---uu--uu---	12				najafi-1397	131
-gm-313	--u-----u---	12	6	B		abolhasani-1404	355
-gm-314	--u---u---u-	12		A		ganjoor	
-gm-315	--u---u--u--	12		B		tabibzadeh-1401	214
-gm-316	--u---u--uu-	12		B		tabibzadeh-1404	675
-gm-317	--u--u----u-	12		B		najafi-1397	63
-gm-318	--u--u---u--	12		B		abolhasani-1404	345
-gm-319	--u--u--u---	12		C		abolhasani-1404	353
-gm-320	--u--u-u--u-	12		B		khanlari-1327	101
-gm-321	--u--uu-u-u-	12		B		tabibzadeh-1401	336
-gm-322	--u-u----u--	12		B		najafi-1397	294
-gm-323	--u-u---u-u-	12	6	A		ganjoor	
-gm-324	--u-u-u-u-u-	12		B		tabibzadeh-1401	264
-gm-325	--u-u-uu----	12		B		tabibzadeh-1401	389
-gm-326	--u-u-uu--u-	12		A		ganjoor	
-gm-327	--u-uu---u--	12	7	A		ganjoor	
-gm-328	--u-uu--u-u-	12		B		abolhasani-1404	316
-gm-329	--u-uu--uu--	12		B		najafi-1397	328
-gm-330	--u-uu-u-uu-	12		B		abolhasani-1404	301
-gm-331	--uu-----uu-	12		A		abolhasani-1404	309
-gm-332	--uu----uu--	12	6	B		thiesen-1982	247
-gm-333	--uu---uu---	12		C		abolhasani-1404	349
-gm-334	--uu--uu----	12		A		abolhasani-1404	356
-gm-335	--uu--uu--u-	12		A		ganjoor	
-gm-336	--uu-u-u----	12		A		khanlari-1367	214
-gm-337	--uu-u-u--u-	12		B		tabibzadeh-1401	349
-gm-338	--uu-u-u-u--	12		C		tabibzadeh-1401	147
-gm-339	--uu-u-u-uu-	12		B		najafi-1397	400
-gm-340	-u-----u----	12	6	A		ganjoor	
-gm-341	-u----u--u--	12		B		abolhasani-1404	343
-gm-342	-u---u----u-	12		B		abolhasani-1404	328
-gm-343	-u---u---u--	12		A		ganjoor	
-gm-344	-u---u--u---	12	7	B		abolhasani-1404	353
-gm-345	-u---u--u-u-	12		B		khanlari-1367	210
-gm-346	-u--u--u--u-	12		A		ganjoor	
-gm-347	-u--u-u--u--	12		B		khanlari-1327	101
-gm-348	-u--uu-u-u--	12		C		abolhasani-1404	337
-gm-349	-u-u---u-u--	12	6	B		tabibzadeh-1404	685
-gm-350	-u-u--u-u---	12		C		tabibzadeh-1401	285
-gm-351	-u-u-u-u-u--	12		B		abolhasani-1404	337
-gm-352	-u-u-u-u-uu-	12		B		najafi-1397	171
-gm-353	-u-u-uu--u--	12		B		abolhasani-1404	340
-gm-354	-u-uu--u-u--	12		B		tabibzadeh-1401	362
-gm-355	-u-uu--u-uu-	12	6	B		abolhasani-1404	303
-gm-356	-uu----uu---	12	6	B		thiesen-1982	239
-gm-357	-uu--u--uu--	12	7	B		najafi-1397	192
-gm-358	-uu--u-u-uu-	12		A		ganjoor	
-gm-359	-uu--uu--u--	12		B		abolhasani-1404	340
-gm-360	-uu--uu--uu-	12		A		ganjoor	
-gm-361	-uu-u--uu-u-	12	6	B		abolhasani-1404	310
-gm-362	-uu-u-u--uu-	12		B		tabibzadeh-1401	319
-gm-363	-uu-u-u-u-u-	12		B		najafi-1397	183
-gm-364	-uu-uu-uu-u-	12		C		tabibzadeh-1401	189
-gm-365	u----u--u---	12		B		abolhasani-1404	354
-gm-366	u----u-u----	12		A		ganjoor	
-gm-367	u---u----u--	12		B		abolhasani-1404	347
-gm-368	u---u---u---	12		A		ganjoor	
-gm-369	u---u-u---u-	12	6	B		abolhasani-1404	324
-gm-370	u---u-uu-u--	12		B		najafi-1397	250
-gm-371	u--u--u--u--	12		A	متقارب مثمن سالم	ganjoor	
-gm-372	u--u-u-uu---	12		C		tabibzadeh-1401	383
-gm-373	u--uu--u-u--	12		B		abolhasani-1404	338
-gm-374	u--uu--uu---	12		C		abolhasani-1404	348
-gm-375	u--uu--uu-u-	12		B		najafi-1397	135
-gm-376	u--uu-u--uu-	12	6	B		abolhasani-1404	306
-gm-377	u--uu-u-u---	12		C		abolhasani-1404	351
-gm-378	u-u----u-u--	12		B		najafi-1397	326
-gm-379	u-u---u-u---	12	6	B		tabibzadeh-1401	292
-gm-380	u-u--u--u-u-	12		B		khanlari-1327	123
-gm-381	u-u--u-u--u-	12		B		tabibzadeh-1401	298
-gm-382	u-u--u-u-uu-	12		A		ganjoor	
-gm-383	u-u--uu--uu-	12		B		najafi-1397	183
-gm-384	u-u--uu-u-u-	12		B		khanlari-1367	238
-gm-385	u-u-u--uu-u-	12		B		thiesen-1982	232
-gm-386	u-u-u-u--uu-	12		B		abolhasani-1404	307
-gm-387	u-u-u-u-u-u-	12	6	A		ganjoor	
-gm-388	u-u-u-u-uu--	12		B		abolhasani-1404	329
-gm-389	u-u-uu--u-u-	12		B		khanlari-1327	116
-gm-390	u-u-uu--uu--	12		B		abolhasani-1404	332
-gm-391	u-uu--u-u---	12				najafi-1397	347
-gm-392	u-uu--u-u-u-	12		C		abolhasani-1404	315
-gm-393	u-uu--u-uu--	12	6	B		najafi-1397	252
-gm-394	u-uu-u-uu-u-	12		C		tabibzadeh-1401	304
-gm-395	uu----uu----	12	6			najafi-1397	133
-gm-396	uu---uu---u-	12		C		abolhasani-1404	324
-gm-397	uu--u-u-u-u-	12		B		abolhasani-1404	314
-gm-398	uu--u-u-uu--	12		A		ganjoor	
-gm-399	uu--u-uu--u-	12	6	B		abolhasani-1404	319
-gm-400	uu--uu--u-u-	12		B		khanlari-1367	199
-gm-401	uu--uu--uu--	12		B		khanlari-1327	114
-gm-402	uu--uu-u-u--	12		B		abolhasani-1404	336
-gm-403	uu-u--uu-u--	12	6	A		ganjoor	
-gm-404	uu-u-u--uu--	12		B		najafi-1397	366
-gm-405	uu-u-uu-u-u-	12		C		tabibzadeh-1401	313
-gm-406	uu-uu-uu-uu-	12		A		ganjoor	
-gm-407	uuu-uuu-uuu-	12		C		abolhasani-1404	299
-gm-408	--u------u---	13		A		ganjoor	
-gm-409	--u---u---u--	13		A		ganjoor	
-gm-410	--u--uu--u-u-	13		B		abolhasani-1404	380
-gm-411	--u-u----u-u-	13		A		ganjoor	
-gm-412	--u-u-u-u-u--	13		B		tabibzadeh-1401	265
-gm-413	--u-u-u-uu-u-	13		C		abolhasani-1404	375
-gm-414	--u-u-uu--u--	13		B		najafi-1397	293
-gm-415	--uu-----uu--	13		A		ganjoor	
-gm-416	--uu---uu----	13		B		abolhasani-1404	411
-gm-417	--uu--u-u-uu-	13		B		abolhasani-1404	368
-gm-418	--uu--uu--uu-	13		A	وزن رباعی	ganjoor	
-gm-419	--uu-u-u--uu-	13		A		abolhasani-1404	372
-gm-420	-u---u---u---	13		A	رمل مثمن محجوف مطموس	ganjoor	
-gm-421	-u--u--u--u--	13		B		tabibzadeh-1401	121
-gm-422	-u--uu-u-u---	13		B		abolhasani-1404	407
-gm-423	-u-u--u-u--u-	13		B		tabibzadeh-1401	285
-gm-424	-u-u-u-u-u-u-	13		B		abolhasani-1404	377
-gm-425	-u-u-uu--u-u-	13		B		najafi-1397	310
-gm-426	-u-uu--u-u-u-	13		C		abolhasani-1404	378
-gm-427	-uu---uu---u-	13		C		abolhasani-1404	385
-gm-428	-uu--u--uu---	13	7	B		abolhasani-1404	405
-gm-429	-uu--u-u-uu--	13		A	منسرح مثمن مطوی منحور	ganjoor	
-gm-430	-uu--uu--u-u-	13		A		ganjoor	
-gm-431	-uu--uu--uu--	13		A		ganjoor	
-gm-432	-uu-u-u--uu--	13		B		tabibzadeh-1401	319
-gm-433	-uu-uu-uu-uu-	13		A		ganjoor	
-gm-434	u----u----u--	13		B		tabibzadeh-1401	298
-gm-435	u---u---u----	13		B		abolhasani-1404	412
-gm-436	u--u-u--u-u--	13		B		abolhasani-1404	398
-gm-437	u--u-u-uu--u-	13		C		abolhasani-1404	382
-gm-438	u--uu--uu--u-	13		C		tabibzadeh-1401	249
-gm-439	u--uu-u-u--u-	13		C		abolhasani-1404	383
-gm-440	u-u----u-u---	13				najafi-1397	324
-gm-441	u-u--u-u--u--	13		C		abolhasani-1404	399
-gm-442	u-u--uu-u-u--	13		B		abolhasani-1404	395
-gm-443	u-u-u--uu-u--	13		C		tabibzadeh-1401	328
-gm-444	u-u-u-u-u-u--	13		B		najafi-1397	160
-gm-445	u-u-uu--u-u--	13		B		khanlari-1367	235
-gm-446	u-uu--u-u-uu-	13		B		abolhasani-1404	367
-gm-447	u-uu-u-uu-u--	13		B		khanlari-1367	244
-gm-448	uu---uu---uu-	13		B		tabibzadeh-1401	307-308
-gm-449	uu--u-u-uu---	13		B		najafi-1397	272
-gm-450	uu--uu---u---	13				najafi-1397	130
-gm-451	uu--uu--uu---	13		A		ganjoor	
-gm-452	uu-u---u---u-	13		B		najafi-1397	237
-gm-453	uu-u-u--uu-u-	13		B		abolhasani-1404	376
-gm-454	uu-u-uu-u-uu-	13		B		tabibzadeh-1401	313
-gm-455	----u----u----	14		B		najafi-1397	265
-gm-456	----uu-----uu-	14	7	B		abolhasani-1404	430
-gm-457	---u------u---	14	7			najafi-1397	119
-gm-458	---uu--uu--uu-	14		B		abolhasani-1404	425
-gm-459	--u------u----	14	7	B		tabibzadeh-1404	672
-gm-460	--u---u---u---	14		B		abolhasani-1404	483
-gm-461	--u--u----u---	14	8	B		tabibzadeh-1404	666
-gm-462	--u--u---u--u-	14	7	B		abolhasani-1404	449
-gm-463	--u--u--u--u--	14		B		tabibzadeh-1401	121
-gm-464	--u-u----u-u--	14	7	A	مضارع مثمن اخرب	ganjoor	
-gm-465	--u-u-uu--u-u-	14		A	مضارع مثمن اخرب مکفوف محذوف	ganjoor	
-gm-466	--u-u-uu-u-uu-	14	9	B		tabibzadeh-1404	698
-gm-467	--u-uu---u-uu-	14	7	A	بسیط مخبون	ganjoor	
-gm-468	--uu-----uu---	14	7	A	هزج مثمن اخرب	ganjoor	
-gm-469	--uu---uu---u-	14		C		abolhasani-1404	450
-gm-470	--uu--uu--uu--	14		A	هزج مثمن اخرب مکفوف محذوف	ganjoor	
-gm-471	--uu-u---uu-u-	14	7	A		ganjoor	
-gm-472	--uu-u-u--uu--	14		C		abolhasani-1404	459
-gm-473	-u----u----u--	14	5+10			abolhasani-1404	474
-gm-474	-u---u---u----	14		B		tabibzadeh-1401	222
-gm-475	-u---u---u--u-	14		C		najafi-1397	87
-gm-476	-u---u--u---u-	14	7	A		ganjoor	
-gm-477	-u--u---u--u--	14	7	A		ganjoor	
-gm-478	-u--u--u---u--	14	10	B		tabibzadeh-1404	669
-gm-479	-u--uu--u--uu-	14	7	A		mahdavi-mazdeh-2019	294
-gm-480	-u--uu-u-u--u-	14		C		abolhasani-1404	446
-gm-481	-u-u----u-u---	14	7	A	مقتضب مثمن مطوی مقطوع	ganjoor	
-gm-482	-u-u--u-u--u--	14		B		abolhasani-1404	470
-gm-483	-u-u-u--u-u-u-	14	7	B		abolhasani-1404	436
-gm-484	-u-u-u-u-u-u--	14		B		tabibzadeh-1401	273
-gm-485	-u-u-uu--u-u--	14		C		abolhasani-1404	467
-gm-486	-u-uu---u-uu--	14	7	B		najafi-1397	343
-gm-487	-u-uu--u-u-uu-	14		B		najafi-1397	339
-gm-488	-u-uu-u-uu-u--	14				najafi-1397	253
-gm-489	-u-uuu--u-uuu-	14		A		ganjoor	
-gm-490	-uu-----uu----	14	7	B		tabibzadeh-1401	233
-gm-491	-uu----uu--uu-	14		B		thiesen-1982	239
-gm-492	-uu---uu---uu-	14		B		abolhasani-1404	428
-gm-493	-uu--u--uu--u-	14	7	A	منسرح مطوی مکشوف	ganjoor	
-gm-494	-uu--u-u-u--u-	14	7			najafi-1397	361
-gm-495	-uu--u-u-uu---	14		B		abolhasani-1404	475
-gm-496	-uu--uu--uu---	14		B		abolhasani-1404	476
-gm-497	-uu-u---uu-u--	14	7	A		ganjoor	
-gm-498	-uu-u-u--uu-u-	14		B		tabibzadeh-1401	319-320
-gm-499	u----u----u---	14		B		najafi-1397	263
-gm-500	u---u---u---u-	14		A		ganjoor	
-gm-501	u---u--u---u--	14	7	A		ganjoor	
-gm-502	u--u---u--u---	14	7	A	طویل مثمن سالم	ganjoor	
-gm-503	u--u---u--u-u-	14	7	B		abolhasani-1404	441
-gm-504	u--u-u----u-u-	14		B		najafi-1397	281
-gm-505	u--u-u-u--u-u-	14	7	A		ganjoor	
-gm-506	u--u-u-uu--u--	14		B		najafi-1397	282
-gm-507	u--uu--u--uu--	14	7	A		ganjoor	
-gm-508	u--uu--uu--uu-	14		B		abolhasani-1404	425
-gm-509	u--uu-u-u--uu-	14		B		abolhasani-1404	426
-gm-510	u-u----u-u----	14	7	A		ganjoor	
-gm-511	u-u--u--uu--u-	14	7			najafi-1397	193
-gm-512	u-u--u-u--u-u-	14		C		abolhasani-1404	440
-gm-513	u-u--u-u-u--u-	14	7	A		ganjoor	
-gm-514	u-u--uu-u-u---	14		B		tabibzadeh-1401	336
-gm-515	u-u-u--u-u-u--	14	7	A		ganjoor	
-gm-516	u-u-u--uu-u-u-	14		B		abolhasani-1404	434
-gm-517	u-u-u-u-u-u---	14		B		tabibzadeh-1404	684
-gm-518	u-u-u-u-u-u-u-	14		B		tabibzadeh-1401	266
-gm-519	u-u-uu--u-u---	14				najafi-1397	324
-gm-520	u-u-uu--u-u-u-	14		B		abolhasani-1404	436
-gm-521	u-u-uu-u-u-uu-	14	7	B		tabibzadeh-1401	351
-gm-522	u-uu---u-uu---	14	7	B		abolhasani-1404	475
-gm-523	u-uu--u-u-uu--	14		B		tabibzadeh-1401	367
-gm-524	u-uu-u-u-uu-u-	14	7	B		najafi-1397	252
-gm-525	u-uu-u-uu-u-u-	14		C		abolhasani-1404	434
-gm-526	uu---uu---uu--	14		C		abolhasani-1404	460
-gm-527	uu--u--uu--u--	14	7	B		abolhasani-1404	469
-gm-528	uu--u-u-uu--u-	14		C		abolhasani-1404	443
-gm-529	uu--uu--uu--u-	14		B		khanlari-1367	228
-gm-530	uu--uu-uu--uu-	14	7	A		ganjoor	
-gm-531	uu-u---uu-u---	14	7	B		abolhasani-1404	478
-gm-532	uu-u-u--uu-u--	14		A		ganjoor	
-gm-533	uu-u-u-uu-u-u-	14	7	B		abolhasani-1404	434
-gm-534	uu-u-uu-u-uu--	14		B		abolhasani-1404	454
-gm-535	uu-uu--uu-uu--	14	7	B		tabibzadeh-1404	669
-gm-536	uu-uuu-uu-uuu-	14		A		ganjoor	
-gm-537	uuu-uu-uuu-uu-	14	7	C		tabibzadeh-1401	157
-gm-538	---u---u---u---	15		B		khanlari-1327	111
-gm-539	--u----u----u--	15		B		najafi-1397	258
-gm-540	--u---u---u----	15		B		khanlari-1367	221
-gm-541	--u---u---u-u--	15		B		tabibzadeh-1404	676
-gm-542	--u--u--u--u---	15		B		najafi-1397	56
-gm-543	--u-u-uu--u-u--	15		A		ganjoor	
-gm-544	--u-uu----u-uu-	15	8	B		tabibzadeh-1404	707
-gm-545	--u-uu--u-u-uu-	15		B		tabibzadeh-1401	359
-gm-546	--uu-----uu----	15	7	B		abolhasani-1404	540
-gm-547	--uu---uu---uu-	15		C		abolhasani-1404	507
-gm-548	--uu--uu--uu---	15		A		mahdavi-mazdeh-2019	295
-gm-549	--uu-u-u--uu---	15		B		thiesen-1982	246
-gm-550	--uu-u-u-u-u---	15		C		thiesen-1982	245
-gm-551	-u----u----u---	15	5+10	B		abolhasani-1404	538
-gm-552	-u---u---u---u-	15		A	رمل مثمن محذوف	ganjoor	
-gm-553	-u--uu-u-u--uu-	15		B		abolhasani-1404	505
-gm-554	-u-u----u-u-uu-	15		A		ganjoor	
-gm-555	-u-u--u-u--u-u-	15		B		tabibzadeh-1401	286
-gm-556	-u-u--uu-u-u---	15				najafi-1397	375
-gm-557	-u-u-u-u-u-u-u-	15		B		khanlari-1367	239
-gm-558	-u-u-uu--u-u-u-	15		C		tabibzadeh-1401	397
-gm-559	-u-uu--u-u-uu--	15		B		khanlari-1327	116
-gm-560	-uu---uu---uu--	15		B		abolhasani-1404	525
-gm-561	-uu--u-u-uu--u-	15		A		mahdavi-mazdeh-2019	294
-gm-562	-uu--uu---uu---	15		A		ganjoor	
-gm-563	-uu--uu--uu--u-	15		B		najafi-1397	180
-gm-564	-uu-u-u--uu----	15		B		najafi-1397	409
-gm-565	-uu-u-u--uu-u--	15		B		abolhasani-1404	526
-gm-566	u---u---u---u--	15		B		khanlari-1367	225
-gm-567	u---u---u--uu--	15		A		ganjoor	
-gm-568	u---u-uu-u---u-	15		B		abolhasani-1404	519
-gm-569	u--u--u--u--u--	15		A		ganjoor	
-gm-570	u--u-u-uu--u-u-	15		B		khanlari-1327	115
-gm-571	u--uu--uu--uu--	15		A	هزج مثمن مکفوف محذوف	ganjoor	
-gm-572	u--uu-u-u--uu--	15		C		abolhasani-1404	524
-gm-573	u-u--u-u--u-u--	15		B		tabibzadeh-1401	298
-gm-574	u-u--uu-u-u--u-	15		B		abolhasani-1404	518
-gm-575	u-u-u--uu-u-u--	15		B		khanlari-1367	192
-gm-576	u-u-u-u-u-u-u--	15		B		abolhasani-1404	527
-gm-577	u-u-uu--u-u-uu-	15		A	مجتث مثمن مخبون محذوف	ganjoor	
-gm-578	u-uu-u-uu-u-uu-	15		B		najafi-1397	248
-gm-579	uu---uu---uu---	15		C		tabibzadeh-1401	308
-gm-580	uu--u---uu--u--	15		B		abolhasani-1404	531
-gm-581	uu--u-u-uu--u--	15		C		abolhasani-1404	531
-gm-582	uu--uu---u--uu-	15				najafi-1397	130
-gm-583	uu--uu--u-u-uu-	15		C		thiesen-1982	229
-gm-584	uu--uu--uu--uu-	15		A	رمل مثمن مخبون محذوف	ganjoor	
-gm-585	uu-u-u--uu-u-u-	15		A		ganjoor	
-gm-586	uu-u-uu-u-uu-u-	15		A		ganjoor	
-gm-587	----u-u-----u-u-	16	8	B		abolhasani-1404	567
-gm-588	---u---u---u----	16		B		khanlari-1367	187
-gm-589	---u--u----u--u-	16	8	B		najafi-1397	45
-gm-590	--u---u---u---u-	16	8	A	رجز مثمن سالم	ganjoor	
-gm-591	--u--u----u--u--	16	8	A		ganjoor	
-gm-592	--u--u--u--u--u-	16		B		najafi-1397	56
-gm-593	--u--uu---u--uu-	16	8	B		abolhasani-1404	558
-gm-594	--u-u-----u-u---	16	8	B		tabibzadeh-1401	328
-gm-595	--u-u-u---u-u-u-	16	8	B		tabibzadeh-1401	386
-gm-596	--u-u-uu----u-u-	16	10	B		tabibzadeh-1404	698
-gm-597	--u-uu----u-uu--	16	8	A		ganjoor	
-gm-598	--uu------uu----	16	8	B		abolhasani-1404	598
-gm-599	--uu---uu---uu--	16		B		abolhasani-1404	580
-gm-600	--uu-u----uu-u--	16	8	B		tabibzadeh-1401	346
-gm-601	--uu-uu---uu-uu-	16	8	B		abolhasani-1404	547
-gm-602	-u---u---u---u--	16		A	رمل مثمن سالم	ganjoor	
-gm-603	-u--u----u--u---	16	8	B		tabibzadeh-1401	192
-gm-604	-u--u-u--u--u-u-	16	8	A		ganjoor	
-gm-605	-u-u--u--u-u--u-	16	8	B		abolhasani-1404	568
-gm-606	-u-u--u-u--u-u--	16		C		tabibzadeh-1401	286
-gm-607	-u-u-u---u-u-u--	16	8	A	رمل مثمن مکفوف	ganjoor	
-gm-608	-u-u-u-u-u-u-u--	16		B		khanlari-1327	93
-gm-609	-u-u-uu--u-u-uu-	16	8	A		ganjoor	
-gm-610	-u-uu----u-uu---	16	8	B		najafi-1397	342
-gm-611	-u-uu-u--u-uu-u-	16	8	B		khanlari-1327	100
-gm-612	-uu---uu---uu---	16		B		abolhasani-1404	592
-gm-613	-uu--u---uu--u--	16	8	B		abolhasani-1404	585
-gm-614	-uu--uu--uu--uu-	16	8	A	رجز مثمن مطوی	ganjoor	
-gm-615	-uu--uu--uu-u-u-	16				najafi-1397	408
-gm-616	-uu--uu-u-u--uu-	16		B		tabibzadeh-1401	236
-gm-617	-uu-u-u--uu--uu-	16		B		thiesen-1982	237
-gm-618	-uu-u-u--uu-u-u-	16	8	A	رجز مثمن مطوی مخبون	ganjoor	
-gm-619	-uu-u-u-u-u--uu-	16		C		thiesen-1982	236
-gm-620	-uu-uu---uu-uu--	16	8	B		abolhasani-1404	573
-gm-621	u----u--u----u--	16	8	B		tabibzadeh-1401	294
-gm-622	u---u---u---u---	16		A	هزج مثمن سالم	ganjoor	
-gm-623	u--u--u-u--u--u-	16	8	B		abolhasani-1404	569
-gm-624	u--u-u--u--u-u--	16	8	B		khanlari-1327	100
-gm-625	u--u-uu-u--u-uu-	16	8	B		khanlari-1327	100
-gm-626	u--uu---u--uu---	16	8	B		abolhasani-1404	592
-gm-627	u--uu-u-u--uu-u-	16	8	B		khanlari-1367	238
-gm-628	u-u---u-u-u---u-	16	8	B		tabibzadeh-1401	210
-gm-629	u-u--u--u-u--u--	16	8	B		abolhasani-1404	586
-gm-630	u-u--u-u--u-u---	16		B		abolhasani-1404	594
-gm-631	u-u--uu-u-u--uu-	16	8	B		khanlari-1367	238
-gm-632	u-u-u---u-u-u---	16	8	B		najafi-1397	372
-gm-633	u-u-u--uu-u-u---	16		C		thiesen-1982	232
-gm-634	u-u-u-u--uu-u-u-	16		B		abolhasani-1404	561
-gm-635	u-u-u-u-u-u-u-u-	16		A		ganjoor	
-gm-636	u-u-uu--u-u-uu--	16	8	A	مجتث مثمن مخبون	ganjoor	
-gm-637	u-uu-u--u-uu-u--	16	8	B		khanlari-1327	100
-gm-638	u-uu-u-uu-u-uu--	16		C		tabibzadeh-1401	305
-gm-639	u-uu-uu-u-uu-uu-	16	8	C		abolhasani-1404	546
-gm-640	uu---uu---uu----	16		B		abolhasani-1404	598
-gm-641	uu---uu-uu---uu-	16	8	B		tabibzadeh-1401	306
-gm-642	uu--u-u-uu--u-u-	16	8	A		ganjoor	
-gm-643	uu--uu--uu--uu--	16	8	A	رمل مثمن مخبون	ganjoor	
-gm-644	uu-u--u-uu-u--u-	16	8	B		abolhasani-1404	568
-gm-645	uu-u-u--uu-u-u--	16	8	A	رمل مثمن مشکول	ganjoor	
-gm-646	uu-u-uu-u-uu-u--	16		B		abolhasani-1404	580
-gm-647	uu-u-uu-uu-u-uu-	16	8	A		ganjoor	
-gm-648	uu-uu-u-uu-uu-u-	16	8	B		abolhasani-1404	558
-gm-649	--u---u---u---u--	17		B		tabibzadeh-1401	121
-gm-650	--u--u--u--u--u--	17		B		najafi-1397	55
-gm-651	--uu---uu---uu---	17		C		abolhasani-1404	609
-gm-652	--uu--uu--uu--uu-	17				najafi-1397	142
-gm-653	-u---u---u---u---	17		B		najafi-1397	86
-gm-654	-u-u--u-u--u-u---	17		B		tabibzadeh-1401	286
-gm-655	-u-u-u-u-u-u-u-u-	17		B		najafi-1397	169
-gm-656	-uu---uu---uu----	17		C		abolhasani-1404	611
-gm-657	u--u--u--u--u--u-	17		A		ganjoor	
-gm-658	u-u--u-u--u-u--u-	17		B		abolhasani-1404	606
-gm-659	u-uu--u-uu--u-uu-	17	6+12			tabibzadeh-1401	301
-gm-660	u-uu-u-uu-u-uu-u-	17		C		abolhasani-1404	604
-gm-661	uu---uu---uu---u-	17		C		abolhasani-1404	607
-gm-662	uu-u-uu-u-uu-u-u-	17		C		tabibzadeh-1401	314
-gm-663	--u-----u-----u---	18	6+12			abolhasani-1404	645
-gm-664	--u---u----u---u--	18	9	B		thiesen-1982	250
-gm-665	--u---u---u---u---	18		B		najafi-1397	103
-gm-666	--u--u-----u--u---	18	9	B		abolhasani-1404	643
-gm-667	--u--u-u---u--u-u-	18	9	B		najafi-1397	58
-gm-668	--u-u-u----u-u-u--	18	9	B		abolhasani-1404	635
-gm-669	--u-u-uu---u-u-uu-	18	9	B		abolhasani-1404	615
-gm-670	--u-uu-----u-uu---	18	9	B		tabibzadeh-1401	356
-gm-671	--uu---uu---uu----	18		B		abolhasani-1404	647
-gm-672	--uu--uu---uu--uu-	18	9	B		abolhasani-1404	616
-gm-673	--uu--uu--uu--uu--	18		B		abolhasani-1404	631
-gm-674	--uu-u-----uu-u---	18	9	B		tabibzadeh-1404	708
-gm-675	--uu-u-u---uu-u-u-	18	9	B		najafi-1397	404
-gm-676	-u---u----u---u---	18	9	B		abolhasani-1404	644
-gm-677	-u---u---u--u---u-	18		A		ganjoor	
-gm-678	-u--u--u--u--u--u-	18	9	B		tabibzadeh-1404	668
-gm-679	-u--u-uu--u--u-uu-	18	9	B		tabibzadeh-1404	669
-gm-680	-u-u---u-u---u-u--	18	6+12			tabibzadeh-1401	269
-gm-681	-u-u--u-u--u-u--u-	18		C		abolhasani-1404	625
-gm-682	-u-u-u-u--u-u-u-u-	18	9	B		tabibzadeh-1401	271
-gm-683	-u-u-uu---u-u-uu--	18	9	B		abolhasani-1404	629
-gm-684	-u-uu--u--u-uu--u-	18	9	B		abolhasani-1404	625
-gm-685	-u-uu-u---u-uu-u--	18	9	B		abolhasani-1404	633
-gm-686	-uu----uu----uu---	18	6+12			abolhasani-1404	641
-gm-687	-uu---uu---uu---u-	18		C		tabibzadeh-1401	291
-gm-688	-uu---uu--uu---uu-	18	9	A		ganjoor	
-gm-689	-uu--u-u--uu--u-u-	18	9	B		tabibzadeh-1404	704
-gm-690	-uu--uu---uu--uu--	18	9	A		ganjoor	
-gm-691	-uu-u-uu--uu-u-uu-	18	9	B		najafi-1397	254
-gm-692	u----u---u----u---	18	9	B		abolhasani-1404	645
-gm-693	u--u--u--u--u--u--	18	9	B		tabibzadeh-1401	197
-gm-694	u--u-u-u-u--u-u-u-	18	9			najafi-1397	285
-gm-695	u--u-uu--u--u-uu--	18	9	A		ganjoor	
-gm-696	u-u---u--u-u---u--	18	9	B		tabibzadeh-1401	211
-gm-697	u-u---uu-u-u---uu-	18	9	B		abolhasani-1404	620
-gm-698	u-u--u-u--u-u--u--	18		C		tabibzadeh-1401	299
-gm-699	u-u--u-u-u-u--u-u-	18	9	B		abolhasani-1404	624
-gm-700	u-u--uu--u-u--uu--	18	9	B		abolhasani-1404	631
-gm-701	u-u-u-u--u-u-u-u--	18	9	B		abolhasani-1404	634
-gm-702	u-u-u-uu-u-u-u-uu-	18	9	B		abolhasani-1404	615
-gm-703	u-u-uu---u-u-uu---	18	9	B		tabibzadeh-1401	355
-gm-704	u-u-uu-u-u-u-uu-u-	18	9	B		abolhasani-1404	621
-gm-705	u-uu-u---u-uu-u---	18	9	B		abolhasani-1404	642
-gm-706	u-uu-u-u-u-uu-u-u-	18	9			najafi-1397	432
-gm-707	u-uu-u-uu-u-uu-u--	18		C		abolhasani-1404	633
-gm-708	u-uu-uu--u-uu-uu--	18	9	B		najafi-1397	74
-gm-709	uu---uu---uu---uu-	18		C		abolhasani-1404	619
-gm-710	uu---uu--uu---uu--	18	9	B		tabibzadeh-1401	307
-gm-711	uu--u-u--uu--u-u--	18	9	A		ganjoor	
-gm-712	uu--u-uu-uu--u-uu-	18	9	B		tabibzadeh-1401	377
-gm-713	uu--uu---uu--uu---	18	9	B		abolhasani-1404	640
-gm-714	uu-u---u-uu-u---u-	18	9	B		najafi-1397	242
-gm-715	uu-u--uu-uu-u--uu-	18	9	B		abolhasani-1404	617
-gm-716	uu-u-u---uu-u-u---	18	9	B		abolhasani-1404	642
-gm-717	uu-u-uu--uu-u-uu--	18	9	B		tabibzadeh-1401	312
-gm-718	uu-u-uu-u-uu-u-uu-	18		C		abolhasani-1404	614
-gm-719	uu-uu-uu-uu-uu-uu-	18	9			najafi-1397	72
-gm-720	--uu---uu---uu---u-	19		C		abolhasani-1404	653
-gm-721	-u-u--u-u--u-u--u--	19		C		tabibzadeh-1401	286
-gm-722	-uu---uu---uu---uu-	19		B		abolhasani-1404	649
-gm-723	u----u----u----u---	19		B		tabibzadeh-1401	299
-gm-724	u--u-u--u-u--u-u---	19		B		abolhasani-1404	658
-gm-725	u-u--u-u--u-u--u-u-	19		B		tabibzadeh-1401	299
-gm-726	u-uu-u-uu-u-uu-u-u-	19		C		abolhasani-1404	651
-gm-727	uu---uu---uu---uu--	19		B		abolhasani-1404	654
-gm-728	uu-u-uu-u-uu-u-uu--	19		C		abolhasani-1404	654
-gm-729	--u----u----u----u--	20		B		najafi-1397	258
-gm-730	--u---u-----u---u---	20	10	B		abolhasani-1404	680
-gm-731	--u---u---u---u---u-	20		B		abolhasani-1404	668
-gm-732	--u--u--u--u--u--u--	20				najafi-1397	55
-gm-733	--u-u-uu----u-u-uu--	20	10	B		abolhasani-1404	669
-gm-734	--uu---uu---uu---uu-	20		B		tabibzadeh-1401	280
-gm-735	--uu--u-u---uu--u-u-	20	10	B		abolhasani-1404	665
-gm-736	--uu--uu----uu--uu--	20	10	B		tabibzadeh-1401	253
-gm-737	--uu-u-u----uu-u-u--	20	10	B		abolhasani-1404	672
-gm-738	--uu-u-uu---uu-u-uu-	20	10	B		najafi-1397	251
-gm-739	-u--u--u---u--u--u--	20	10	B		abolhasani-1404	674
-gm-740	-u-u--u-u--u-u--u-u-	20	10	A		ganjoor	
-gm-741	-u-u-uu----u-u-uu---	20	10	B		abolhasani-1404	676
-gm-742	-uu---uu---uu---uu--	20	10	A		ganjoor	
-gm-743	-uu--uu----uu--uu---	20	10	B		abolhasani-1404	676
-gm-744	u----u----u----u----	20		B		tabibzadeh-1401	300
-gm-745	u---u---u---u---u---	20		B		najafi-1397	78
-gm-746	u--u--u---u--u--u---	20	10	B		tabibzadeh-1404	663
-gm-747	u-u---uu--u-u---uu--	20	10	B		tabibzadeh-1401	289-290
-gm-748	u-u--u-u--u-u--u-u--	20	5+10+15 10	A		ganjoor	
-gm-749	u-u-uu--u-u-u-uu--u-	20	10	B		najafi-1397	333
-gm-750	u-uu--u-u-u-uu--u-u-	20	10	B		tabibzadeh-1401	364
-gm-751	u-uu-u-uu-u-uu-u-uu-	20	10	A		ganjoor	
-gm-752	uu---uu---uu---uu---	20		B		tabibzadeh-1401	309
-gm-753	uu-u-u-uu-uu-u-u-uu-	20	10	B		abolhasani-1404	662
-gm-754	uu-u-uu---uu-u-uu---	20	10	B		abolhasani-1404	676
-gm-755	uu-u-uu-u-uu-u-uu-u-	20	10	A		ganjoor	
-gm-756	uu-uu-uu--uu-uu-uu--	20	10	C		tabibzadeh-1401	186
-gm-757	uuuu-uuuu-uuuu-uuuu-	20		B		abolhasani-1404	660
-gm-758	--u-u----u-u----u-u--	21	7+14			abolhasani-1404	684
-gm-759	-u--u---u--u---u--u--	21	7+14			tabibzadeh-1401	192
-gm-760	-u--uu--u--uu--u--uu-	21	7+14			abolhasani-1404	682
-gm-761	u---u--u---u--u---u--	21	7+14			abolhasani-1404	686
-gm-762	--u-u-uu-----u-u-uu---	22	11	B		abolhasani-1404	694
-gm-763	-u---u---u--u---u---u-	22	11			abolhasani-1404	693
-gm-764	-u-u-u-u-u--u-u-u-u-u-	22	11	B		abolhasani-1404	690
-gm-765	-uu--uu--u--uu--uu--u-	22	11			tabibzadeh-1401	235
-gm-766	u---u---u--u---u---u--	22	11			abolhasani-1404	694
-gm-767	u--u--u--u-u--u--u--u-	22	11			abolhasani-1404	692
-gm-768	u--u-uu--u-u--u-uu--u-	22	11			tabibzadeh-1401	199-200
-gm-769	u-u-u-u--u-u-u-u-u--u-	22	11			tabibzadeh-1404	684
-gm-770	uu--u-u-uu-uu--u-u-uu-	22	11			tabibzadeh-1401	378
-gm-771	uu--uu--uu--uu-uu--uu-	22		A		ganjoor	
-gm-772	uu--uu--uu-uu--uu--uu-	22	11			abolhasani-1404	689
-gm-773	u-uu--u-uu--u-uu--u-uu-	23	6+12+18			abolhasani-1404	696
-gm-774	--u---u---u---u---u---u-	24		B		thiesen-1982	249
-gm-775	--uu------uu------uu----	24	8+16			tabibzadeh-1401	278
-gm-776	--uu----uu----uu----uu--	24	6+12+18			abolhasani-1404	703
-gm-777	u---u---u---u---u---u---	24		A		ganjoor	
-gm-778	u-u-u-u-u-u-u-u-u-u-u-u-	24	6+12+18			tabibzadeh-1401	257
-gm-779	uu--u-u-uu--u-u-uu--u-u-	24	8+16			abolhasani-1404	701
-gm-780	uu--u-u-uu--uu--u-u-uu--	24	12			abolhasani-1404	703
-gm-781	uu-uu-uu-uu-uu-uu-uu-uu-	24		A		ganjoor	
-gm-782	-uu--u-u-uu---uu--u-u-uu--	26	13			tabibzadeh-1401	373
-gm-783	u-u-u--u-u-u--u-u-u--u-u-u-	27	7+14+21			abolhasani-1404	709
-gm-784	u--u-u-u--u-u-u--u-u-u--u-u-	28	7+14+21			abolhasani-1404	711
-gm-785	uu--uu--uu--uu--uu--uu--uu--uu--	32				najafi-1397	121
+id	pattern	syllables	break	standing	name	source	page	feet	feet source	feet page
+gm-001	--u-	4				khanlari-1327	109	مفعول مف	tabibzadeh-1401	405
+gm-002	-u--	4				tabibzadeh-1401	189-190	فاعلاتن	tabibzadeh-1401	401
+gm-003	---u-	5				abolhasani-1404	40			
+gm-004	--u--	5				abolhasani-1404	42	مفعول فاعل	tabibzadeh-1401	406
+gm-005	--uu-	5				abolhasani-1404	38	مفعول فعل	tabibzadeh-1401	406
+gm-006	-u---	5				abolhasani-1404	44	فاعلن فاعل	tabibzadeh-1401	400
+gm-007	-u-u-	5				abolhasani-1404	39	فاعلات فا	tabibzadeh-1401	421
+gm-008	-uu--	5				tabibzadeh-1401	229	مفتعلن مف	tabibzadeh-1401	407
+gm-009	u----	5				abolhasani-1404	44			
+gm-010	u--u-	5				abolhasani-1404	40	فعولن فعل	tabibzadeh-1401	421
+gm-011	u-u--	5				abolhasani-1404	42	مفاعلن فع	tabibzadeh-1401	433
+gm-012	uu-u-	5				abolhasani-1404	39	فعلات فا	tabibzadeh-1401	437
+gm-013	------	6				najafi-1397	72			
+gm-014	----u-	6				najafi-1397	359			
+gm-015	---u--	6				abolhasani-1404	58			
+gm-016	--u---	6				abolhasani-1404	60	مستفعلن مستف	tabibzadeh-1401	400
+gm-017	--u-u-	6				thiesen-1982	247	مفعول فاعلن	tabibzadeh-1401	423
+gm-018	--uu--	6				khanlari-1327	112	مستفعلتن مس	tabibzadeh-1401	409
+gm-019	-u----	6				abolhasani-1404	61	فاعلاتن فاعل	tabibzadeh-1401	402
+gm-020	-u--u-	6				abolhasani-1404	52	فاعلاتن فعل	tabibzadeh-1401	435
+gm-021	-u-u--	6				tabibzadeh-1401	268	فاعلات مفتع	tabibzadeh-1401	408
+gm-022	-u-uu-	6				abolhasani-1404	47			
+gm-023	-uu---	6				abolhasani-1404	59	مفتعلن مفتع	tabibzadeh-1401	410
+gm-024	-uu-u-	6				abolhasani-1404	49			
+gm-025	u---u-	6				abolhasani-1404	53	مفاعیلن مفا	tabibzadeh-1401	444
+gm-026	u--u--	6				abolhasani-1404	57	فعولن فعولن	tabibzadeh-1401	415
+gm-027	u--uu-	6				abolhasani-1404	48			
+gm-028	u-u---	6				abolhasani-1404	59	مفاعلاتن مف	tabibzadeh-1401	422
+gm-029	u-u-u-	6				tabibzadeh-1401	256	مفاعلن فعل	tabibzadeh-1401	433
+gm-030	u-uu--	6				abolhasani-1404	55	مفاعل مستف	tabibzadeh-1401	440
+gm-031	uu--u-	6				abolhasani-1404	51	فعلاتن مفا	tabibzadeh-1401	414
+gm-032	uu-u--	6				tabibzadeh-1401	310			
+gm-033	---u---	7				abolhasani-1404	89	مفعولات مفعولن	tabibzadeh-1401	443
+gm-786	---uu--	7				tabibzadeh-1401	240			
+gm-034	--u----	7				thiesen-1982	250	مستفعلن مستفعل	tabibzadeh-1401	405
+gm-035	--u--u-	7				khanlari-1367	250	مفعول مفعول مف	tabibzadeh-1401	403
+gm-036	--u-u--	7				thiesen-1982	248			
+gm-037	--u-uu-	7				abolhasani-1404	67			
+gm-038	--uu---	7				thiesen-1982	247	مفعول مفاعیلن	tabibzadeh-1401	404
+gm-039	--uu-u-	7				tabibzadeh-1401	345	مفعول مفاعلن	tabibzadeh-1401	427
+gm-040	-u---u-	7				khanlari-1327	79	فاعلاتن فاعلن	tabibzadeh-1401	422
+gm-041	-u--u--	7				abolhasani-1404	84	فاعلن فاعلن فا	tabibzadeh-1401	405
+gm-042	-u--uu-	7				abolhasani-1404	68	فاعلاتن فعلن	tabibzadeh-1401	438
+gm-043	-u-u---	7				abolhasani-1404	88	مستفاعلن مستف	tabibzadeh-1401	403
+gm-044	-u-u-u-	7				tabibzadeh-1401	269	فاعلات مفتعل	tabibzadeh-1401	449
+gm-045	-u-uu--	7				thiesen-1982	240	فاعلات مفاعیل	tabibzadeh-1401	409
+gm-046	-uu----	7				tabibzadeh-1401	288			
+gm-047	-uu--u-	7				thiesen-1982	238	مفتعلن مفتعل	tabibzadeh-1401	424
+gm-048	-uu-u--	7				thiesen-1982	237	مفتعلن مفاعل	tabibzadeh-1401	410
+gm-049	-uu-uu-	7				abolhasani-1404	65	فاعل فاعل فا	tabibzadeh-1401	447
+gm-050	u----u-	7				najafi-1397	264			
+gm-051	u---u--	7				khanlari-1367	225	مفاعیلن مفاعیل	tabibzadeh-1401	417
+gm-052	u--u---	7				abolhasani-1404	88	فعولن فعولن فع	tabibzadeh-1401	404
+gm-053	u--u-u-	7		A		ganjoor		مفاعیل فاعلن	tabibzadeh-1401	429
+gm-054	u--uu--	7				khanlari-1327	114	مفاعیل مفاعیل	tabibzadeh-1401	412
+gm-055	u-u--u-	7				khanlari-1367	247	مفاعلاتن مفا	tabibzadeh-1401	430
+gm-056	u-u-u--	7				abolhasani-1404	82	مفاعلن مفاعل	tabibzadeh-1401	418
+gm-057	u-u-uu-	7				abolhasani-1404	66	مفاعلن فعلا	tabibzadeh-1401	420
+gm-058	u-uu---	7				abolhasani-1404	86			
+gm-059	u-uu-u-	7				abolhasani-1404	70			
+gm-060	uu---u-	7				tabibzadeh-1401	306			
+gm-061	uu--u--	7				abolhasani-1404	84			
+gm-062	uu--uu-	7				tabibzadeh-1401	239	فعلاتن فعلن	tabibzadeh-1401	425
+gm-063	uu-u-u-	7				abolhasani-1404	71	فعلات فاعلن	tabibzadeh-1401	415
+gm-064	uu-uu--	7				tabibzadeh-1401	185			
+gm-065	--------	8	4	A		ganjoor				
+gm-066	-----uu-	8				najafi-1397	402			
+gm-067	---u----	8		C		abolhasani-1404	132			
+gm-068	---uu---	8		B		abolhasani-1404	127			
+gm-069	--u---u-	8		A		ganjoor		مستفعلن مستفعلن	tabibzadeh-1401	406
+gm-070	--u--u--	8		B		thiesen-1982	249	مفعول مفعول مفعول	tabibzadeh-1401	401
+gm-071	--u--uu-	8		B		tabibzadeh-1401	334			
+gm-072	--u-u---	8		B		najafi-1397	299			
+gm-073	--u-u-u-	8		B		thiesen-1982	248	مفعول فاعلات مف	tabibzadeh-1401	406
+gm-074	--u-uu--	8		B		abolhasani-1404	117			
+gm-075	--uu----	8		B		abolhasani-1404	131	مستفعلتن مستفعل	tabibzadeh-1401	407
+gm-076	--uu--u-	8		B		abolhasani-1404	109	مفعول مفاعیل مف	tabibzadeh-1401	412
+gm-077	--uu-u--	8		B		thiesen-1982	246	مفعول مفاعلن فع	tabibzadeh-1401	401
+gm-078	-u----u-	8		C		thiesen-1982	244			
+gm-079	-u---u--	8	4	B		hasani-1371	216	فاعلن فا فاعلن فا	tabibzadeh-1401	403
+gm-080	-u--u---	8		B		abolhasani-1404	129	فاعلن فاعلن فاعل	tabibzadeh-1401	440
+gm-081	-u--uu--	8		B		abolhasani-1404	118			
+gm-082	-u-u--u-	8		B		thiesen-1982	241	مستفاعلن مستفا	tabibzadeh-1401	429
+gm-083	-u-u-u--	8		B		abolhasani-1404	121	فاعلات فاعلاتن	tabibzadeh-1401	417
+gm-084	-u-u-uu-	8		B		khanlari-1367	235	فاعلات مفتعلن	tabibzadeh-1401	402
+gm-085	-u-uu---	8		B		tabibzadeh-1401	360	فاعلات مفاعیلن	tabibzadeh-1401	449
+gm-086	-u-uu-u-	8		B		abolhasani-1404	103			
+gm-087	-uu---u-	8		C		tabibzadeh-1401	288			
+gm-088	-uu--u--	8		B		thiesen-1982	238	مفتعلن فاعلاتن	tabibzadeh-1401	440
+gm-089	-uu--uu-	8		B		thiesen-1982	237	مفتعلن مفتعلن	tabibzadeh-1401	406
+gm-090	-uu-u-u-	8		B		abolhasani-1404	104	مفتعلن مفاعلن	tabibzadeh-1401	413
+gm-091	-uu-uu--	8		B		tabibzadeh-1401	188	فاعل فاعل فاعل	tabibzadeh-1401	435
+gm-092	u----u--	8		C		thiesen-1982	236			
+gm-093	u---u---	8		A		ganjoor		مفاعیلن مفاعیلن	tabibzadeh-1401	424
+gm-094	u--u--u-	8		B		khanlari-1327	120	فعولن فعولن فعل	tabibzadeh-1401	402
+gm-095	u--u-u--	8		B		abolhasani-1404	121	مفاعیل فاعلاتن	tabibzadeh-1401	424
+gm-096	u--uu---	8		B		abolhasani-1404	126	مفاعیل مفاعیلن	tabibzadeh-1401	417
+gm-097	u--uu-u-	8		B		abolhasani-1404	103			
+gm-098	u-u---u-	8		B		tabibzadeh-1404	673			
+gm-099	u-u--u--	8		B		abolhasani-1404	122	مفاعلاتن مفاعل	tabibzadeh-1401	434
+gm-100	u-u--uu-	8		B		tabibzadeh-1401	334	مفاعلن مفتعلن	tabibzadeh-1401	441
+gm-101	u-u-u---	8		B		abolhasani-1404	128	مفاعلن مفاعیلن	tabibzadeh-1401	450
+gm-102	u-u-u-u-	8		B		hasani-1371	216	مفاعلن مفاعلن	tabibzadeh-1401	425
+gm-103	u-u-uu--	8		B		khanlari-1367	235	مفاعلن فعلاتن	tabibzadeh-1401	415
+gm-104	u-uu--u-	8		C		abolhasani-1404	109			
+gm-105	u-uu-u--	8		B		tabibzadeh-1401	302	مفاعلتن مفاعل	tabibzadeh-1401	442
+gm-106	u-uu-uu-	8		C		abolhasani-1404	96			
+gm-107	uu---uu-	8		B		tabibzadeh-1401	306	فعلییاتن فعلن	tabibzadeh-1401	451
+gm-108	uu--u---	8		B		abolhasani-1404	129			
+gm-109	uu--u-u-	8		B		khanlari-1367	232	فعلاتن مفاعلن	tabibzadeh-1401	404
+gm-110	uu--uu--	8		B		hasani-1371	217	فعلاتن فعلاتن	tabibzadeh-1401	430
+gm-111	uu-u-u--	8		B		abolhasani-1404	120	فعلات فاعلاتن	tabibzadeh-1401	424
+gm-112	uu-u-uu-	8		B		abolhasani-1404	97	متفاعلن متفا	tabibzadeh-1401	451
+gm-113	uu-uu-u-	8		B		tabibzadeh-1401	185	فعلن فعلن فعل	tabibzadeh-1401	424
+gm-114	----u-u--	9				najafi-1397	358			
+gm-115	--u---u--	9		A		ganjoor		مستفعلن مستفعلن مس	tabibzadeh-1401	401
+gm-116	--u--u---	9		B		abolhasani-1404	168	مفعول مفعول مفعولن	tabibzadeh-1401	408
+gm-117	--u--u-u-	9		B		najafi-1397	58			
+gm-118	--u-u----	9				najafi-1397	298			
+gm-119	--u-u--u-	9		B		abolhasani-1404	149			
+gm-120	--u-u-u--	9		B		abolhasani-1404	158			
+gm-121	--u-u-uu-	9		A		ganjoor		مفعول فاعلات مفا	tabibzadeh-1401	434
+gm-122	--u-uu---	9		B		abolhasani-1404	163			
+gm-123	--uu---u-	9		A		ganjoor		مستفعلتن مستفعلت	tabibzadeh-1401	402
+gm-124	--uu--uu-	9		B		thiesen-1982	246	مفعول مفاعیل مفا	tabibzadeh-1401	409
+gm-125	--uu-u---	9				najafi-1397	403			
+gm-126	--uu-u-u-	9		B		thiesen-1982	245	مفعول مفاعلن مفا	tabibzadeh-1401	421
+gm-127	-u---u---	9		B		khanlari-1327	79	فاعلاتن فاعلاتن فا	tabibzadeh-1401	432
+gm-128	-u--u--u-	9		A		ganjoor		فاعلن فاعلن فاعلن	tabibzadeh-1401	401
+gm-129	-u--u-u--	9		B		khanlari-1327	124			
+gm-130	-u--uu-u-	9		B		tabibzadeh-1401	340	فاعلاتن فعلات فع	tabibzadeh-1401	442
+gm-131	-u-u--u--	9		B		abolhasani-1404	161	مستفاعلن مستفاعل	tabibzadeh-1401	417
+gm-132	-u-u--uu-	9		B		abolhasani-1404	141	فاعلات مستفعل فا	tabibzadeh-1401	418
+gm-133	-u-u-u---	9		B		tabibzadeh-1401	323-324			
+gm-134	-u-u-u-u-	9		B		abolhasani-1404	145	فاعلات فاعلات فع	tabibzadeh-1401	423
+gm-135	-u-u-uu--	9		B		najafi-1397	311	فاعلات مفتعلن فا	tabibzadeh-1401	401
+gm-136	-u-uu--u-	9		B		abolhasani-1404	148	فاعلات مفاعیل فع	tabibzadeh-1401	432
+gm-137	-uu------	9				najafi-1397	204			
+gm-138	-uu---uu-	9		B		tabibzadeh-1401	288	مفتعلاتن مفتعلا	tabibzadeh-1401	421
+gm-139	-uu--u-u-	9		B		abolhasani-1404	146	مفتعلن فاعلات مف	tabibzadeh-1401	406
+gm-140	-uu--uu--	9		B		thiesen-1982	237	مفتعلن مفتعلن مف	tabibzadeh-1401	401
+gm-141	-uu-u-u--	9		B		abolhasani-1404	157	مفتعلن مفاعلن مف	tabibzadeh-1401	425
+gm-142	-uu-uu-u-	9		B		tabibzadeh-1401	189	فاعل فاعل فاعلن	tabibzadeh-1401	442
+gm-143	u----u---	9		B		abolhasani-1404	170			
+gm-144	u---u----	9		C		abolhasani-1404	171			
+gm-145	u--u--u--	9		A		ganjoor		فعولن فعولن فعولن	tabibzadeh-1401	414
+gm-146	u--u-u---	9		B		najafi-1397	224	مفاعیل فاعلاتن مف	tabibzadeh-1401	450
+gm-147	u--u-u-u-	9		B		thiesen-1982	235	مفاعیل فاعلات مف	tabibzadeh-1401	429
+gm-148	u--uu--u-	9		B		abolhasani-1404	148	مفاعیل مفاعیل فع	tabibzadeh-1401	414
+gm-149	u--uu-u--	9		B		abolhasani-1404	156	مفاعیل مفاعلن مف	tabibzadeh-1401	421
+gm-150	u-u---uu-	9		B		tabibzadeh-1401	295-296			
+gm-151	u-u--u-u-	9		B		tabibzadeh-1401	294	مفاعلاتن مفاعلا	tabibzadeh-1401	412
+gm-152	u-u--uu--	9		B		abolhasani-1404	155	مفاعلن مفتعلن مف	tabibzadeh-1401	415
+gm-153	u-u-u----	9		B		tabibzadeh-1404	671			
+gm-154	u-u-u--u-	9		C		abolhasani-1404	148			
+gm-155	u-u-u-u--	9		B		najafi-1397	165	مفاعلن مفاعلن مف	tabibzadeh-1401	419
+gm-156	u-u-uu---	9		B		abolhasani-1404	163	مفاعلن فعلاتن مف	tabibzadeh-1401	434
+gm-157	u-u-uu-u-	9		B		abolhasani-1404	143			
+gm-787	u-uu--u--	9		C		tabibzadeh-1401	364			
+gm-158	u-uu-u-u-	9		C		abolhasani-1404	144			
+gm-159	u-uu-uu--	9		B		tabibzadeh-1401	187	مفاعل مفتعلن مف	tabibzadeh-1401	419
+gm-160	uu---uu--	9		B		abolhasani-1404	155	فعلییاتن فعلیا	tabibzadeh-1401	425
+gm-161	uu--u-u--	9		B		khanlari-1327	115	فعلاتن مفاعلن فع	tabibzadeh-1401	424
+gm-162	uu--uu---	9		B		tabibzadeh-1401	241	فعلاتن فعلاتن فع	tabibzadeh-1401	428
+gm-163	uu-u-u---	9		B		abolhasani-1404	166			
+gm-164	uu-u-u-u-	9		B		abolhasani-1404	145			
+gm-165	uu-u-uu--	9		B		tabibzadeh-1401	311-312	متفاعلن متفاعل	tabibzadeh-1401	451
+gm-166	uu-uu-uu-	9		B		khanlari-1327	126	فعلن فعلن فعلن	tabibzadeh-1401	430
+gm-167	----------	10		A		abolhasani-1404	227			
+gm-168	-----u-u--	10				najafi-1397	348			
+gm-169	----u-u---	10				najafi-1397	356			
+gm-170	---u----u-	10	5	B		abolhasani-1404	197	مفعولات مف مفعولات مف	tabibzadeh-1401	401
+gm-171	--u----u--	10	5	A	متقارب مثمن اثلم	ganjoor				
+gm-172	--u---u---	10		B		najafi-1397	109	مستفعلن مستفعلن مستف	tabibzadeh-1401	438
+gm-173	--u---u-u-	10		B		tabibzadeh-1404	674			
+gm-174	--u--u--u-	10		B		thiesen-1982	249	مفعول مفعول مفعول مف	tabibzadeh-1401	400
+gm-175	--u--u-u--	10		B		abolhasani-1404	208			
+gm-176	--u-u-----	10				najafi-1397	296			
+gm-177	--u-u--u--	10		B		abolhasani-1404	210			
+gm-178	--u-u-u---	10		A		ganjoor				
+gm-179	--u-u-u-u-	10		B		tabibzadeh-1401	261			
+gm-180	--u-u-uu--	10		A		ganjoor		مفعول فاعلات مفاعیل	tabibzadeh-1401	407
+gm-181	--u-uu--u-	10				najafi-1397	437			
+gm-182	--uu---uu-	10	5	A		ganjoor		مفعول مفا مفعول مفا	tabibzadeh-1401	410
+gm-183	--uu--u-u-	10		A		ganjoor				
+gm-184	--uu--uu--	10		B		khanlari-1367	227	مفعول مفاعیل مفاعیل	tabibzadeh-1401	403
+gm-185	--uu-u-u--	10		A	هزج مسدس اخرب مقبوض محذوف	ganjoor				
+gm-186	--uu-u-uu-	10		B		abolhasani-1404	176			
+gm-187	--uu-uu---	10		B		tabibzadeh-1401	348			
+gm-188	-u----u---	10	5	A		ganjoor		فاعلاتن فا فاعلاتن فا	tabibzadeh-1401	400
+gm-189	-u---u----	10		B		tabibzadeh-1401	219	فاعلاتن فاعلاتن فاعل	tabibzadeh-1401	410
+gm-190	-u---u--u-	10		B		tabibzadeh-1401	219-220			
+gm-191	-u---u-u--	10		B		tabibzadeh-1404	669			
+gm-192	-u--u--u--	10		A		ganjoor		فاعلن فاعلن فاعلن فا	tabibzadeh-1401	413
+gm-193	-u--u-u---	10				najafi-1397	275			
+gm-194	-u--uu-u--	10		C		abolhasani-1404	202			
+gm-195	-u-u--u-u-	10	5	A		ganjoor		مستفاعلن مستفاعلن	tabibzadeh-1401	403
+gm-196	-u-u-u-u--	10		B		abolhasani-1404	205	فاعلات فاعلات فاعل	tabibzadeh-1401	430
+gm-197	-u-u-uu---	10		B		abolhasani-1404	215	فاعلات مفتعلن فاعل	tabibzadeh-1401	427
+gm-198	-u-uu--u--	10		B		najafi-1397	341	فاعلات مفاعیل فاعل	tabibzadeh-1401	449
+gm-199	-uu---uu--	10	5	A		ganjoor		مفتعلاتن مفتعلاتن	tabibzadeh-1401	401
+gm-200	-uu--u-u--	10		A		ganjoor		مفتعلن فاعلات مفتع	tabibzadeh-1401	403
+gm-201	-uu--uu---	10		B		khanlari-1327	113	مفتعلن مفتعلن مفتع	tabibzadeh-1401	422
+gm-202	-uu-u-u---	10		B		tabibzadeh-1401	318	مفتعلن مفاعلن مفتع	tabibzadeh-1401	437
+gm-203	-uu-u-u-u-	10		B		abolhasani-1404	185			
+gm-204	-uu-uu-uu-	10		B		abolhasani-1404	175	فاعل فاعل فاعل فا	tabibzadeh-1401	447
+gm-205	u----u----	10	5	B		abolhasani-1404	226	مفاعیلن مف مفاعیلن مف	tabibzadeh-1401	415
+gm-206	u---u---u-	10		B		abolhasani-1404	197	مفاعیلن مفاعیلن مفا	tabibzadeh-1401	450
+gm-207	u--u--u---	10		B		khanlari-1367	240	فعولن فعولن فعولن فع	tabibzadeh-1401	427
+gm-208	u--u--u-u-	10		A		ganjoor				
+gm-209	u--u-u--u-	10	5	B		khanlari-1327	120	فعولن فعل فعولن فعل	tabibzadeh-1401	436
+gm-210	u--u-u-uu-	10		B		thiesen-1982	235	مفاعیل فاعلات مفا	tabibzadeh-1401	429
+gm-211	u--uu--uu-	10		B		tabibzadeh-1401	247	مفاعیل مفاعیل فعل	tabibzadeh-1401	443
+gm-212	u--uu-u-u-	10		B		tabibzadeh-1401	342	مفاعیل مفاعلن مفا	tabibzadeh-1401	416
+gm-213	u-u--u-u--	10	5	A		ganjoor		مفاعلاتن مفاعلاتن	tabibzadeh-1401	402
+gm-214	u-u--uu-u-	10		B		najafi-1397	383	مفاعلن مفتعلن مفا	tabibzadeh-1401	446
+gm-215	u-u-u--uu-	10		B		abolhasani-1404	180			
+gm-216	u-u-u-u---	10		B		abolhasani-1404	218			
+gm-217	u-u-u-u-u-	10		B		abolhasani-1404	185	مفاعلن مفاعلن مفا	tabibzadeh-1401	433
+gm-218	u-u-uu--u-	10		B		tabibzadeh-1401	357	مفاعلن فعلاتن مفا	tabibzadeh-1401	414
+gm-219	u-u-uu-u--	10		B		abolhasani-1404	202			
+gm-220	u-uu--u-u-	10		B		najafi-1397	348			
+gm-221	u-uu-u-uu-	10		B		abolhasani-1404	175	مفاعلتن مفاعلتن	tabibzadeh-1401	412
+gm-222	u-uu-uu-u-	10		B		tabibzadeh-1401	187	فعول فعول فعول فع	tabibzadeh-1401	422
+gm-223	uu---u-uu-	10		B		abolhasani-1404	179			
+gm-224	uu---uu---	10	5	B		khanlari-1367	229	فعلییاتن فعلییاتن	tabibzadeh-1401	451
+gm-225	uu--u-u-u-	10		B		abolhasani-1404	186	فعلاتن مفاعلن فعل	tabibzadeh-1401	444
+gm-226	uu--uu--u-	10		B		najafi-1397	128	فعلاتن فعلاتن فعل	tabibzadeh-1401	415
+gm-227	uu-u-u--u-	10		B		abolhasani-1404	193	فعلات فاعلاتن فعل	tabibzadeh-1401	430
+gm-228	uu-u-uu-u-	10	5	A		ganjoor		متفاعلن متفاعلن	tabibzadeh-1401	437
+gm-229	uu-uu-uu--	10		B		tabibzadeh-1401	186	فعلن فعلن فعلن فع	tabibzadeh-1401	438
+gm-230	--------uu-	11		A		abolhasani-1404	239			
+gm-231	-----uu----	11		A		abolhasani-1404	291			
+gm-232	----u-u----	11		A		abolhasani-1404	293			
+gm-233	---uu-u-u--	11		B		tabibzadeh-1401	343			
+gm-234	--u-----u--	11	6	B		tabibzadeh-1401	202	مستفعلن مستف مستفعلن مس	tabibzadeh-1401	425
+gm-235	--u---u----	11		B		khanlari-1367	222	مستفعلن مستفعلن مستفعل	tabibzadeh-1401	439
+gm-236	--u---u--u-	11		A		ganjoor				
+gm-237	--u---u-u--	11		A		ganjoor				
+gm-238	--u---u-uu-	11		C		thiesen-1982	249			
+gm-239	--u--u---u-	11		B		abolhasani-1404	257			
+gm-240	--u--u--u--	11		B		thiesen-1982	249	مفعول مفعول مفعول مفعول	tabibzadeh-1401	401
+gm-241	--u-u----u-	11				najafi-1397	295			
+gm-242	--u-u---u--	11		C		najafi-1397	295			
+gm-243	--u-u--u---	11		A		ganjoor				
+gm-244	--u-u-u----	11		B		tabibzadeh-1404	675			
+gm-245	--u-u-u-u--	11		B		abolhasani-1404	267			
+gm-246	--u-u-uu---	11		A	مضارع مسدس اخرب مکفوف	ganjoor				
+gm-247	--u-uu--u--	11		B		abolhasani-1404	272			
+gm-248	--u-uu-u-u-	11		B		abolhasani-1404	241			
+gm-249	--uu-------	11		A		abolhasani-1404	296			
+gm-250	--uu---uu--	11		C		tabibzadeh-1401	278			
+gm-251	--uu--u-u--	11		A		ganjoor				
+gm-252	--uu--uu---	11		A		ganjoor		مفعول مفاعیل مفاعیلن	tabibzadeh-1401	406
+gm-253	--uu-u-u---	11		A	هزج مسدس اخرب مقبوض	ganjoor				
+gm-254	--uu-uu-uu-	11		A		ganjoor				
+gm-255	-u----u----	11		C		najafi-1397	260			
+gm-256	-u---u---u-	11		A	رمل مسدس محذوف یا وزن مثنوی	ganjoor				
+gm-257	-u---u--u--	11		B		najafi-1397	91			
+gm-258	-u--u---u--	11		B		thiesen-1982	243			
+gm-259	-u--u--u---	11		B		najafi-1397	49	فاعلن فاعلن فاعلن فاعل	tabibzadeh-1401	448
+gm-260	-u--u--u-u-	11		C		thiesen-1982	243			
+gm-261	-u--u-u----	11				najafi-1397	273			
+gm-262	-u--u-u--u-	11		B		khanlari-1367	250			
+gm-263	-u--u-u-uu-	11		A		ganjoor				
+gm-264	-u--uu-u-u-	11		B		tabibzadeh-1401	340			
+gm-265	-u--uu-uu--	11	7	C		najafi-1397	133			
+gm-266	-u-u--u--u-	11		B		tabibzadeh-1404	663			
+gm-267	-u-u--u-u--	11		B		abolhasani-1404	270	مستفاعلن مستفاعلن مس	tabibzadeh-1401	418
+gm-268	-u-u-u-u-u-	11		B		khanlari-1367	239	فاعلات فاعلات فاعلن	tabibzadeh-1401	401
+gm-269	-u-u-u-uu--	11		B		abolhasani-1404	261			
+gm-270	-u-u-uu--u-	11		B		khanlari-1327	115	فاعلات مفتعلن فاعلن	tabibzadeh-1401	401
+gm-271	-u-uu--u-u-	11		B		thiesen-1982	240	فاعلات مفاعیل فاعلن	tabibzadeh-1401	404
+gm-272	-u-uu--uu--	11		B		khanlari-1367	199			
+gm-273	-uu---uu---	11		C		abolhasani-1404	283			
+gm-274	-uu--u--uu-	11	7	B		tabibzadeh-1401	232	مفتعلن مفتعل مفتعلن	tabibzadeh-1401	430
+gm-275	-uu--u-u-u-	11		B		abolhasani-1404	243	مفتعلن فاعلات مفتعل	tabibzadeh-1401	405
+gm-276	-uu--uu--u-	11		A	سریع مطوی مکشوف	ganjoor				
+gm-277	-uu-u-u----	11		B		najafi-1397	410			
+gm-278	-uu-u-u--u-	11		B		thiesen-1982	237	مفتعلن مفاعلن مفتعل	tabibzadeh-1401	401
+gm-279	-uu-u-u-u--	11		B		najafi-1397	413			
+gm-280	-uu-uu-uu--	11		B		abolhasani-1404	260	فاعل فاعل فاعل فاعل	tabibzadeh-1401	430
+gm-281	u---u---u--	11		A	هزج مسدس محذوف یا وزن دوبیتی	ganjoor				
+gm-282	u--u--u----	11		B		abolhasani-1404	294			
+gm-283	u--u--u--u-	11		A	متقارب مثمن محذوف یا وزن شاهنامه	ganjoor				
+gm-284	u--u--u-u--	11		B		thiesen-1982	235			
+gm-285	u--u-u-u-u-	11		B		abolhasani-1404	243			
+gm-286	u--u-u-uu--	11		B		khanlari-1327	115	مفاعیل فاعلات مفاعیل	tabibzadeh-1401	422
+gm-287	u--uu--u-u-	11		A		ganjoor				
+gm-288	u--uu--uu--	11		A		ganjoor		مفاعیل مفاعیل فعولن	tabibzadeh-1401	420
+gm-289	u--uu-u-u--	11		B		tabibzadeh-1401	342-343	مفاعیل مفاعلن مفاعیل	tabibzadeh-1401	415
+gm-290	u-u--u-u---	11		B		tabibzadeh-1401	297-298	مفاعلاتن مفاعلاتن مف	tabibzadeh-1401	441
+gm-291	u-u--uu-u--	11		B		abolhasani-1404	265	مفاعلن مفتعلن مفاعل	tabibzadeh-1401	415
+gm-292	u-u-u--uu--	11		B		najafi-1397	371	مفاعلن مفاعیل فعولن	tabibzadeh-1401	446
+gm-293	u-u-u-u--u-	11		A		ganjoor				
+gm-294	u-u-u-u-u--	11		B		abolhasani-1404	267	مفاعلن مفاعلن مفاعل	tabibzadeh-1401	427
+gm-295	u-u-uu--u--	11		B		abolhasani-1404	271			
+gm-296	u-uu--u-u--	11		C		tabibzadeh-1401	366			
+gm-297	u-uu--u-uu-	11	6	B		abolhasani-1404	234	مفاعلتن مف مفاعلتن	tabibzadeh-1401	404
+gm-298	u-uu-u-uu--	11		C		abolhasani-1404	261			
+gm-299	u-uu-uu-uu-	11		C		tabibzadeh-1401	188			
+gm-300	uu---uu----	11		C		abolhasani-1404	290			
+gm-301	uu--u-u-uu-	11		A	خفیف مسدس مخبون	ganjoor				
+gm-302	uu--uu--uu-	11		A	رمل مسدس مخبون محذوف	ganjoor				
+gm-303	uu-u--uu-u-	11		B		tabibzadeh-1404	670			
+gm-304	uu-u-u--uu-	11		B		abolhasani-1404	238	فعلات فاعلاتن فعلن	tabibzadeh-1401	420
+gm-305	uu-u-uu-u--	11		B		abolhasani-1404	264	متفاعلن متفاعلن مت	tabibzadeh-1401	416
+gm-306	uu-uu-uu-u-	11		B		najafi-1397	71	فعلن فعلن فعلن فعل	tabibzadeh-1401	415
+gm-307	------------	12	6	A		ganjoor				
+gm-308	-----uu--uu-	12		A		abolhasani-1404	305			
+gm-309	----u-----u-	12	6	B		tabibzadeh-1404	680			
+gm-310	----u-u--uu-	12		A		abolhasani-1404	307			
+gm-311	---u---u-uu-	12		C		thiesen-1982	250			
+gm-312	---uu--uu---	12				najafi-1397	131			
+gm-313	--u-----u---	12	6	B		abolhasani-1404	355	مستفعلن مستف مستفعلن مستف	tabibzadeh-1401	401
+gm-314	--u---u---u-	12		A		ganjoor		مستفعلن مستفعلن مستفعلن	tabibzadeh-1401	402
+gm-315	--u---u--u--	12		B		tabibzadeh-1401	214			
+gm-316	--u---u--uu-	12		B		tabibzadeh-1404	675			
+gm-317	--u--u----u-	12		B		najafi-1397	63			
+gm-318	--u--u---u--	12		B		abolhasani-1404	345			
+gm-319	--u--u--u---	12		C		abolhasani-1404	353			
+gm-320	--u--u-u--u-	12		B		khanlari-1327	101			
+gm-321	--u--uu-u-u-	12		B		tabibzadeh-1401	336			
+gm-322	--u-u----u--	12		B		najafi-1397	294			
+gm-323	--u-u---u-u-	12	6	A		ganjoor		مفعول فاعلن مفعول فاعلن	tabibzadeh-1401	405
+gm-324	--u-u-u-u-u-	12		B		tabibzadeh-1401	264			
+gm-325	--u-u-uu----	12		B		tabibzadeh-1401	389			
+gm-326	--u-u-uu--u-	12		A		ganjoor		مفعول فاعلات مفاعیل فا	tabibzadeh-1401	407
+gm-327	--u-uu---u--	12	7	A		ganjoor				
+gm-328	--u-uu--u-u-	12		B		abolhasani-1404	316			
+gm-329	--u-uu--uu--	12		B		najafi-1397	328			
+gm-330	--u-uu-u-uu-	12		B		abolhasani-1404	301			
+gm-331	--uu-----uu-	12		A		abolhasani-1404	309			
+gm-332	--uu----uu--	12	6	B		thiesen-1982	247	مفعول مفاعیل مفعول مفاعیل	tabibzadeh-1401	427
+gm-333	--uu---uu---	12		C		abolhasani-1404	349			
+gm-334	--uu--uu----	12		A		abolhasani-1404	356			
+gm-335	--uu--uu--u-	12		A		ganjoor		مفعول مفاعیل مفاعیل فع	tabibzadeh-1401	411
+gm-336	--uu-u-u----	12		A		khanlari-1367	214			
+gm-337	--uu-u-u--u-	12		B		tabibzadeh-1401	349	مفعول مفاعلن مفاعیل فع	tabibzadeh-1401	441
+gm-338	--uu-u-u-u--	12		B		tabibzadeh-1401	147			
+gm-339	--uu-u-u-uu-	12		B		najafi-1397	400			
+gm-340	-u-----u----	12	6	A		ganjoor		فاعلاتن فاعل فاعلاتن فاعل	tabibzadeh-1401	400
+gm-341	-u----u--u--	12		B		abolhasani-1404	343			
+gm-342	-u---u----u-	12		B		abolhasani-1404	328			
+gm-343	-u---u---u--	12		A		ganjoor		فاعلاتن فاعلاتن فاعلاتن	tabibzadeh-1401	407
+gm-344	-u---u--u---	12	7	B		abolhasani-1404	353	فاعلاتن فاعلن فاعلاتن فا	tabibzadeh-1401	406
+gm-345	-u---u--u-u-	12		B		khanlari-1367	210			
+gm-346	-u--u--u--u-	12		A		ganjoor		فاعلن فاعلن فاعلن فاعلن	tabibzadeh-1401	406
+gm-347	-u--u-u--u--	12		B		khanlari-1327	101			
+gm-348	-u--uu-u-u--	12		C		abolhasani-1404	337			
+gm-349	-u-u---u-u--	12	6	B		tabibzadeh-1404	685	مستفاعلن مس مستفاعلن مس	tabibzadeh-1401	407
+gm-350	-u-u--u-u---	12		C		tabibzadeh-1401	285			
+gm-351	-u-u-u-u-u--	12		B		abolhasani-1404	337			
+gm-352	-u-u-u-u-uu-	12		B		najafi-1397	171			
+gm-353	-u-u-uu--u--	12		B		abolhasani-1404	340			
+gm-354	-u-uu--u-u--	12		B		tabibzadeh-1401	362	فاعلات مفاعیل فاعلاتن	tabibzadeh-1401	418
+gm-355	-u-uu--u-uu-	12	6	B		abolhasani-1404	303	فاعلات مفا فاعلات مفا	tabibzadeh-1401	407
+gm-356	-uu----uu---	12	6	B		thiesen-1982	239	مفتعلن مفتع مفتعلن مفتع	tabibzadeh-1401	410
+gm-788	-uu---uu----	12		C		tabibzadeh-1401	290			
+gm-357	-uu--u--uu--	12	7	B		najafi-1397	192	مفتعلن مفتعل مفتعلن مف	tabibzadeh-1401	431
+gm-358	-uu--u-u-uu-	12		A		ganjoor		مفتعلن فاعلات مفتعلن	tabibzadeh-1401	407
+gm-359	-uu--uu--u--	12		B		abolhasani-1404	340			
+gm-360	-uu--uu--uu-	12		A		ganjoor		مفتعلن مفتعلن مفتعلن	tabibzadeh-1401	419
+gm-361	-uu-u--uu-u-	12	6	B		abolhasani-1404	310	مفتعلن مفا مفتعلن مفا	tabibzadeh-1401	408
+gm-362	-uu-u-u--uu-	12		B		tabibzadeh-1401	319	مفتعلن مفاعلن مفتعلن	tabibzadeh-1401	402
+gm-363	-uu-u-u-u-u-	12		B		najafi-1397	183			
+gm-364	-uu-uu-uu-u-	12		C		tabibzadeh-1401	189			
+gm-365	u----u--u---	12		B		abolhasani-1404	354			
+gm-366	u----u-u----	12		A		ganjoor				
+gm-367	u---u----u--	12		B		abolhasani-1404	347			
+gm-368	u---u---u---	12		A		ganjoor		مفاعیلن مفاعیلن مفاعیلن	tabibzadeh-1401	404
+gm-369	u---u-u---u-	12	6	B		abolhasani-1404	324	مفاعیلن مفا مفاعیلن مفا	tabibzadeh-1401	422
+gm-370	u---u-uu-u--	12		B		najafi-1397	250			
+gm-371	u--u--u--u--	12		A	متقارب مثمن سالم	ganjoor				
+gm-372	u--u-u-uu---	12		C		tabibzadeh-1401	383			
+gm-373	u--uu--u-u--	12		B		abolhasani-1404	338			
+gm-374	u--uu--uu---	12		C		abolhasani-1404	348			
+gm-375	u--uu--uu-u-	12		B		najafi-1397	135			
+gm-376	u--uu-u--uu-	12	6	B		abolhasani-1404	306	مفاعیل مفا مفاعیل مفا	tabibzadeh-1401	420
+gm-377	u--uu-u-u---	12		C		abolhasani-1404	351			
+gm-378	u-u----u-u--	12		B		najafi-1397	326			
+gm-379	u-u---u-u---	12	6	B		tabibzadeh-1401	292	مفاعلاتن مف مفاعلاتن مف	tabibzadeh-1401	423
+gm-380	u-u--u--u-u-	12		B		khanlari-1327	123			
+gm-381	u-u--u-u--u-	12		B		tabibzadeh-1401	298	مفاعلاتن مفاعلاتن مفا	tabibzadeh-1401	404
+gm-382	u-u--u-u-uu-	12		A		ganjoor				
+gm-383	u-u--uu--uu-	12		B		najafi-1397	183			
+gm-384	u-u--uu-u-u-	12		B		khanlari-1367	238	مفاعلن مفتعلن مفاعلن	tabibzadeh-1401	415
+gm-385	u-u-u--uu-u-	12		B		thiesen-1982	232	مفاعلن مفاعیل مفاعلن	tabibzadeh-1401	422
+gm-386	u-u-u-u--uu-	12		B		abolhasani-1404	307			
+gm-387	u-u-u-u-u-u-	12	6	A		ganjoor		مفاعلن مفاعلن مفاعلن	tabibzadeh-1401	441
+gm-388	u-u-u-u-uu--	12		B		abolhasani-1404	329			
+gm-389	u-u-uu--u-u-	12		B		khanlari-1327	116	مفاعلن فعلاتن مفاعلن	tabibzadeh-1401	414
+gm-390	u-u-uu--uu--	12		B		abolhasani-1404	332			
+gm-391	u-uu--u-u---	12				najafi-1397	347			
+gm-392	u-uu--u-u-u-	12		C		abolhasani-1404	315			
+gm-393	u-uu--u-uu--	12	6	B		najafi-1397	252	مفاعل مستف مفاعل مستف	tabibzadeh-1401	442
+gm-394	u-uu-u-uu-u-	12		C		tabibzadeh-1401	304			
+gm-395	uu----uu----	12	6			najafi-1397	133			
+gm-396	uu---uu---u-	12		C		abolhasani-1404	324			
+gm-397	uu--u-u-u-u-	12		B		abolhasani-1404	314			
+gm-398	uu--u-u-uu--	12		A		ganjoor		فعلاتن مفاعلن فعلاتن	tabibzadeh-1401	435
+gm-399	uu--u-uu--u-	12	6	B		abolhasani-1404	319	فعلاتن مفا فعلاتن مفا	tabibzadeh-1401	437
+gm-400	uu--uu--u-u-	12		B		khanlari-1367	199			
+gm-401	uu--uu--uu--	12		B		khanlari-1327	114	فعلاتن فعلاتن فعلاتن	tabibzadeh-1401	438
+gm-402	uu--uu-u-u--	12		B		abolhasani-1404	336			
+gm-403	uu-u--uu-u--	12	6	A		ganjoor		فعلات فاعل فعلات فاعل	tabibzadeh-1401	423
+gm-404	uu-u-u--uu--	12		B		najafi-1397	366	فعلات فاعلاتن فعلاتن	tabibzadeh-1401	414
+gm-405	uu-u-uu-u-u-	12		C		tabibzadeh-1401	313			
+gm-406	uu-uu-uu-uu-	12		A		ganjoor		فعلن فعلن فعلن فعلن	tabibzadeh-1401	411
+gm-407	uuu-uuu-uuu-	12		B		abolhasani-1404	299			
+gm-408	--u------u---	13		A		ganjoor				
+gm-409	--u---u---u--	13		A		ganjoor		مستفعلن مستفعلن مستفعلن مس	tabibzadeh-1401	419
+gm-410	--u--uu--u-u-	13		B		abolhasani-1404	380			
+gm-411	--u-u----u-u-	13		A		ganjoor				
+gm-412	--u-u-u-u-u--	13		B		tabibzadeh-1401	265			
+gm-413	--u-u-u-uu-u-	13		B		abolhasani-1404	375			
+gm-414	--u-u-uu--u--	13		B		najafi-1397	293	مفعول فاعلات مفاعیل فاعل	tabibzadeh-1401	418
+gm-415	--uu-----uu--	13		A		ganjoor				
+gm-416	--uu---uu----	13		B		abolhasani-1404	411	مستفعلتن مستفعلتن مستفعل	tabibzadeh-1401	409
+gm-417	--uu--u-u-uu-	13		B		abolhasani-1404	368			
+gm-418	--uu--uu--uu-	13		A	وزن رباعی	ganjoor				
+gm-419	--uu-u-u--uu-	13		A		abolhasani-1404	372	مفعول مفاعلن مفاعیل فعل	tabibzadeh-1401	402
+gm-420	-u---u---u---	13		A	رمل مثمن محجوف مطموس	ganjoor				
+gm-421	-u--u--u--u--	13		B		tabibzadeh-1401	121	فاعلن فاعلن فاعلن فاعلن فا	tabibzadeh-1401	422
+gm-422	-u--uu-u-u---	13		B		abolhasani-1404	407	فاعلاتن فعلات فاعلاتن فع	tabibzadeh-1401	422
+gm-423	-u-u--u-u--u-	13		B		tabibzadeh-1401	285	مستفاعلن مستفاعلن مستفا	tabibzadeh-1401	413
+gm-424	-u-u-u-u-u-u-	13		B		abolhasani-1404	377	فاعلات فاعلات فاعلات فا	tabibzadeh-1401	407
+gm-425	-u-u-uu--u-u-	13		B		najafi-1397	310			
+gm-426	-u-uu--u-u-u-	13		C		abolhasani-1404	378			
+gm-427	-uu---uu---u-	13		C		abolhasani-1404	385			
+gm-428	-uu--u--uu---	13	7	B		abolhasani-1404	405	مفتعلن مفتعل مفتعلن مفتع	tabibzadeh-1401	441
+gm-429	-uu--u-u-uu--	13		A	منسرح مثمن مطوی منحور	ganjoor				
+gm-430	-uu--uu--u-u-	13		A		ganjoor				
+gm-431	-uu--uu--uu--	13		A		ganjoor		مفتعلن مفتعلن مفتعلن مف	tabibzadeh-1401	407
+gm-432	-uu-u-u--uu--	13		B		tabibzadeh-1401	319	مفتعلن مفاعلن مفتعلن مف	tabibzadeh-1401	426
+gm-433	-uu-uu-uu-uu-	13		A		ganjoor		فاعل فاعل فاعل فاعل فا	tabibzadeh-1401	449
+gm-434	u----u----u--	13		B		tabibzadeh-1401	298			
+gm-435	u---u---u----	13		B		abolhasani-1404	412	مفاعیلن مفاعیلن مفاعیلن مف	tabibzadeh-1401	417
+gm-436	u--u-u--u-u--	13		B		abolhasani-1404	398			
+gm-437	u--u-u-uu--u-	13		C		abolhasani-1404	382			
+gm-438	u--uu--uu--u-	13		C		tabibzadeh-1401	249			
+gm-439	u--uu-u-u--u-	13		C		abolhasani-1404	383			
+gm-440	u-u----u-u---	13				najafi-1397	324			
+gm-441	u-u--u-u--u--	13		C		abolhasani-1404	399			
+gm-442	u-u--uu-u-u--	13		B		abolhasani-1404	395	مفاعلن مفتعلن مفاعلن مف	tabibzadeh-1401	404
+gm-443	u-u-u--uu-u--	13		C		tabibzadeh-1401	328			
+gm-444	u-u-u-u-u-u--	13		B		najafi-1397	160	مفاعلن مفاعلن مفاعلن مف	tabibzadeh-1401	424
+gm-445	u-u-uu--u-u--	13		B		khanlari-1367	235	مفاعلن فعلاتن مفاعلن فع	tabibzadeh-1401	404
+gm-446	u-uu--u-u-uu-	13		B		abolhasani-1404	367	مفاعل مستفعلن مفاعل فع	tabibzadeh-1401	416
+gm-447	u-uu-u-uu-u--	13		B		khanlari-1367	244	مفاعلتن مفاعلتن مفاعل	tabibzadeh-1401	416
+gm-448	uu---uu---uu-	13		B		tabibzadeh-1401	307-308	فعلییاتن فعلییاتن فعلی	tabibzadeh-1401	413
+gm-449	uu--u-u-uu---	13		B		najafi-1397	272	فعلاتن مفاعلن فعلاتن مف	tabibzadeh-1401	453
+gm-450	uu--uu---u---	13				najafi-1397	130			
+gm-451	uu--uu--uu---	13		A		ganjoor		فعلاتن فعلاتن فعلاتن فع	tabibzadeh-1401	410
+gm-452	uu-u---u---u-	13		B		najafi-1397	237			
+gm-453	uu-u-u--uu-u-	13		B		abolhasani-1404	376			
+gm-454	uu-u-uu-u-uu-	13		B		tabibzadeh-1401	313			
+gm-455	----u----u----	14		B		najafi-1397	265			
+gm-456	----uu-----uu-	14	7	B		abolhasani-1404	430			
+gm-457	---u------u---	14	7			najafi-1397	119	مفعولات مفعولن مفعولات مفعولن	tabibzadeh-1401	443
+gm-458	---uu--uu--uu-	14		B		abolhasani-1404	425			
+gm-459	--u------u----	14	7	B		tabibzadeh-1404	672	مستفعلن مستفعل مستفعلن مستفعل	tabibzadeh-1401	402
+gm-460	--u---u---u---	14		B		abolhasani-1404	483	مستفعلن مستفعلن مستفعلن مستف	tabibzadeh-1401	405
+gm-461	--u--u----u---	14	8	B		tabibzadeh-1404	666			
+gm-462	--u--u---u--u-	14	7	B		abolhasani-1404	449	مفعول مفعول مف مفعول مفعول مف	tabibzadeh-1401	403
+gm-463	--u--u--u--u--	14		B		tabibzadeh-1401	121	مفعول مفعول مفعول مفعول مفعول	tabibzadeh-1401	405
+gm-464	--u-u----u-u--	14	7	A	مضارع مثمن اخرب	ganjoor				
+gm-465	--u-u-uu--u-u-	14		A	مضارع مثمن اخرب مکفوف محذوف	ganjoor				
+gm-466	--u-u-uu-u-uu-	14	9	B		tabibzadeh-1404	698			
+gm-467	--u-uu---u-uu-	14	7	A	بسیط مخبون	ganjoor				
+gm-468	--uu-----uu---	14	7	A	هزج مثمن اخرب	ganjoor				
+gm-469	--uu---uu---u-	14		C		abolhasani-1404	450			
+gm-470	--uu--uu--uu--	14		A	هزج مثمن اخرب مکفوف محذوف	ganjoor				
+gm-471	--uu-u---uu-u-	14	7	A		ganjoor		مفعول مفاعلن مفعول مفاعلن	tabibzadeh-1401	408
+gm-472	--uu-u-u--uu--	14		C		abolhasani-1404	459			
+gm-473	-u----u----u--	14	5+10			abolhasani-1404	474	فاعلاتن فع فاعلاتن فع فاعلاتن	tabibzadeh-1401	419
+gm-474	-u---u---u----	14		B		tabibzadeh-1401	222	فاعلاتن فاعلاتن فاعلاتن فاعل	tabibzadeh-1401	423
+gm-475	-u---u---u--u-	14		B		najafi-1397	87			
+gm-476	-u---u--u---u-	14	7	A		ganjoor		فاعلاتن فاعلن فاعلاتن فاعلن	tabibzadeh-1401	407
+gm-477	-u--u---u--u--	14	7	A		ganjoor		فاعلن فاعلن فا فاعلن فاعلن فا	tabibzadeh-1401	417
+gm-478	-u--u--u---u--	14	10	B		tabibzadeh-1404	669			
+gm-479	-u--uu--u--uu-	14	7	A		mahdavi-mazdeh-2019	294	فاعلاتن فعلن فاعلاتن فعلن	tabibzadeh-1401	438
+gm-480	-u--uu-u-u--u-	14		C		abolhasani-1404	446			
+gm-481	-u-u----u-u---	14	7	A	مقتضب مثمن مطوی مقطوع	ganjoor				
+gm-482	-u-u--u-u--u--	14		B		abolhasani-1404	470	مستفاعلن مستفاعلن مستفاعل	tabibzadeh-1401	406
+gm-483	-u-u-u--u-u-u-	14	7	B		abolhasani-1404	436	فاعلات مفتعل فاعلات مفتعل	tabibzadeh-1401	426
+gm-484	-u-u-u-u-u-u--	14		B		tabibzadeh-1401	273			
+gm-485	-u-u-uu--u-u--	14		C		abolhasani-1404	467			
+gm-486	-u-uu---u-uu--	14	7	B		najafi-1397	343	فاعلات مفاعیل فاعلات مفاعیل	tabibzadeh-1401	427
+gm-487	-u-uu--u-u-uu-	14		B		najafi-1397	339			
+gm-488	-u-uu-u-uu-u--	14				najafi-1397	253			
+gm-489	-u-uuu--u-uuu-	14		A		ganjoor				
+gm-490	-uu-----uu----	14	7	B		tabibzadeh-1401	233			
+gm-491	-uu----uu--uu-	14		B		thiesen-1982	239			
+gm-492	-uu---uu---uu-	14		B		abolhasani-1404	428	مفتعلاتن مفتعلاتن مفتعلا	tabibzadeh-1401	417
+gm-493	-uu--u--uu--u-	14	7	A	منسرح مطوی مکشوف	ganjoor				
+gm-494	-uu--u-u-u--u-	14	7			najafi-1397	361			
+gm-495	-uu--u-u-uu---	14		B		abolhasani-1404	475	مفتعلن فاعلات مفتعلن فاعل	tabibzadeh-1401	417
+gm-496	-uu--uu--uu---	14		B		abolhasani-1404	476	مفتعلن مفتعلن مفتعلن مفتع	tabibzadeh-1401	417
+gm-497	-uu-u---uu-u--	14	7	A		ganjoor		مفتعلن مفاعل مفتعلن مفاعل	tabibzadeh-1401	408
+gm-498	-uu-u-u--uu-u-	14		B		tabibzadeh-1401	319-320	مفتعلن مفاعلن مفتعلن مفا	tabibzadeh-1401	413
+gm-499	u----u----u---	14		B		najafi-1397	263			
+gm-500	u---u---u---u-	14		A		ganjoor		مفاعیلن مفاعیلن مفاعیلن مفا	tabibzadeh-1401	446
+gm-501	u---u--u---u--	14	7	A		ganjoor		مفاعیلن مفاعیل مفاعیلن مفاعیل	tabibzadeh-1401	433
+gm-502	u--u---u--u---	14	7	A	طویل مثمن سالم	ganjoor				
+gm-503	u--u---u--u-u-	14	7	B		abolhasani-1404	441			
+gm-504	u--u-u----u-u-	14		B		najafi-1397	281			
+gm-505	u--u-u-u--u-u-	14	7	A		ganjoor		مفاعیل فاعلن مفاعیل فاعلن	tabibzadeh-1401	412
+gm-506	u--u-u-uu--u--	14		B		najafi-1397	282			
+gm-507	u--uu--u--uu--	14	7	A		ganjoor		مفاعیل مفاعیل مفاعیل مفاعیل	tabibzadeh-1401	414
+gm-508	u--uu--uu--uu-	14		B		abolhasani-1404	425			
+gm-509	u--uu-u-u--uu-	14		B		abolhasani-1404	426	مفاعیل مفاعلن مفاعیل مفا	tabibzadeh-1401	415
+gm-510	u-u----u-u----	14	7	A		ganjoor				
+gm-511	u-u--u--uu--u-	14	7			najafi-1397	193			
+gm-512	u-u--u-u--u-u-	14		C		abolhasani-1404	440			
+gm-513	u-u--u-u-u--u-	14	7	A		ganjoor		مفاعلن مفتعل مفاعلن مفتعل	tabibzadeh-1401	415
+gm-514	u-u--uu-u-u---	14		B		tabibzadeh-1401	336	مفاعلن مفتعلن مفاعلن مفتع	tabibzadeh-1401	452
+gm-515	u-u-u--u-u-u--	14	7	A		ganjoor		مفاعلن مفاعل مفاعلن مفاعل	tabibzadeh-1401	433
+gm-516	u-u-u--uu-u-u-	14		B		abolhasani-1404	434			
+gm-517	u-u-u-u-u-u---	14		B		tabibzadeh-1404	684			
+gm-518	u-u-u-u-u-u-u-	14		B		tabibzadeh-1401	266			
+gm-519	u-u-uu--u-u---	14				najafi-1397	324			
+gm-520	u-u-uu--u-u-u-	14		B		abolhasani-1404	436			
+gm-521	u-u-uu-u-u-uu-	14	7	B		tabibzadeh-1401	351	مفاعلن فعلا مفاعلن فعلا	tabibzadeh-1401	415
+gm-522	u-uu---u-uu---	14	7	B		abolhasani-1404	475	مفاعل مستفعل مفاعل مستفعل	tabibzadeh-1401	416
+gm-523	u-uu--u-u-uu--	14		B		tabibzadeh-1401	367	مفاعل مستفعلن مفاعل مستف	tabibzadeh-1401	423
+gm-524	u-uu-u-u-uu-u-	14	7	B		najafi-1397	252	مفاعلتن مفا مفاعلتن مفا	tabibzadeh-1401	436
+gm-525	u-uu-u-uu-u-u-	14		C		abolhasani-1404	434			
+gm-526	uu---uu---uu--	14		C		abolhasani-1404	460			
+gm-527	uu--u--uu--u--	14	7	B		abolhasani-1404	469	فعلاتن مفاعل فعلاتن مفاعل	tabibzadeh-1401	404
+gm-528	uu--u-u-uu--u-	14		C		abolhasani-1404	443			
+gm-529	uu--uu--uu--u-	14		B		khanlari-1367	228	فعلاتن فعلاتن فعلاتن فعل	tabibzadeh-1401	411
+gm-530	uu--uu-uu--uu-	14	7	A		ganjoor		فعلاتن فعلن فعلاتن فعلن	tabibzadeh-1401	401
+gm-531	uu-u---uu-u---	14	7	B		abolhasani-1404	478			
+gm-532	uu-u-u--uu-u--	14		A		ganjoor		فعلات فاعلاتن فعلات فاعل	tabibzadeh-1401	450
+gm-533	uu-u-u-uu-u-u-	14	7	B		abolhasani-1404	434	فعلات فاعلن فعلات فاعلن	tabibzadeh-1401	424
+gm-534	uu-u-uu-u-uu--	14		B		abolhasani-1404	454	متفاعلن متفاعلن متفاعل	tabibzadeh-1401	425
+gm-535	uu-uu--uu-uu--	14	7	B		tabibzadeh-1404	669	فعلن فعلن فع فعلن فعلن فع	tabibzadeh-1401	414
+gm-536	uu-uuu-uu-uuu-	14		A		ganjoor				
+gm-537	uuu-uu-uuu-uu-	14	7	B		tabibzadeh-1401	157			
+gm-538	---u---u---u---	15		B		khanlari-1327	111	مفعولات مفعولات مفعولات مفعولن	tabibzadeh-1401	413
+gm-539	--u----u----u--	15		B		najafi-1397	258			
+gm-540	--u---u---u----	15		B		khanlari-1367	221	مستفعلن مستفعلن مستفعلن مستفعل	tabibzadeh-1401	419
+gm-541	--u---u---u-u--	15		B		tabibzadeh-1404	676			
+gm-542	--u--u--u--u---	15		B		najafi-1397	56			
+gm-543	--u-u-uu--u-u--	15		A		ganjoor		مفعول فاعلات مفاعیل فاعلاتن	tabibzadeh-1401	405
+gm-544	--u-uu----u-uu-	15	8	B		tabibzadeh-1404	707			
+gm-545	--u-uu--u-u-uu-	15		B		tabibzadeh-1401	359			
+gm-546	--uu-----uu----	15	7	B		abolhasani-1404	540	مستفعلتن مستف مستفعلتن مستفعل	tabibzadeh-1401	444
+gm-547	--uu---uu---uu-	15		B		abolhasani-1404	507			
+gm-548	--uu--uu--uu---	15		A		mahdavi-mazdeh-2019	295	مفعول مفاعیل مفاعیل مفاعیلن	tabibzadeh-1401	405
+gm-549	--uu-u-u--uu---	15		B		thiesen-1982	246			
+gm-550	--uu-u-u-u-u---	15		C		thiesen-1982	245			
+gm-551	-u----u----u---	15	5+10	B		abolhasani-1404	538	فاعلاتن فع فاعلاتن فع فاعلاتن فع	tabibzadeh-1401	452
+gm-552	-u---u---u---u-	15		A	رمل مثمن محذوف	ganjoor				
+gm-553	-u--uu-u-u--uu-	15		B		abolhasani-1404	505	فاعلاتن فعلات فاعلاتن فعلن	tabibzadeh-1401	401
+gm-554	-u-u----u-u-uu-	15		A		ganjoor				
+gm-555	-u-u--u-u--u-u-	15		B		tabibzadeh-1401	286	مستفاعلن مستفاعلن مستفاعلن	tabibzadeh-1401	413
+gm-556	-u-u--uu-u-u---	15				najafi-1397	375			
+gm-557	-u-u-u-u-u-u-u-	15		B		khanlari-1367	239	فاعلات فاعلات فاعلات فاعلن	tabibzadeh-1401	410
+gm-558	-u-u-uu--u-u-u-	15		C		tabibzadeh-1401	397			
+gm-559	-u-uu--u-u-uu--	15		B		khanlari-1327	116	فاعلات مفاعیل فاعلات مفاعیل	tabibzadeh-1401	441
+gm-560	-uu---uu---uu--	15		B		abolhasani-1404	525	مفتعلاتن مفتعلاتن مفتعلاتن	tabibzadeh-1401	426
+gm-561	-uu--u-u-uu--u-	15		A		mahdavi-mazdeh-2019	294	مفتعلن فاعلات مفتعلن فاعلن	tabibzadeh-1401	420
+gm-562	-uu--uu---uu---	15		A		ganjoor				
+gm-563	-uu--uu--uu--u-	15		B		najafi-1397	180	مفتعلن مفتعلن مفتعلن مفتعل	tabibzadeh-1401	426
+gm-564	-uu-u-u--uu----	15		B		najafi-1397	409			
+gm-565	-uu-u-u--uu-u--	15		B		abolhasani-1404	526	مفتعلن مفاعلن مفتعلن مفاعل	tabibzadeh-1401	410
+gm-566	u---u---u---u--	15		B		khanlari-1367	225	مفاعیلن مفاعیلن مفاعیلن مفاعیل	tabibzadeh-1401	425
+gm-567	u---u---u--uu--	15		A		ganjoor				
+gm-568	u---u-uu-u---u-	15		B		abolhasani-1404	519			
+gm-569	u--u--u--u--u--	15		A		ganjoor		فعولن فعولن فعولن فعولن فعولن	tabibzadeh-1401	446
+gm-570	u--u-u-uu--u-u-	15		B		khanlari-1327	115	مفاعیل فاعلات مفاعیل فاعلن	tabibzadeh-1401	415
+gm-571	u--uu--uu--uu--	15		A	هزج مثمن مکفوف محذوف	ganjoor				
+gm-572	u--uu-u-u--uu--	15		C		abolhasani-1404	524			
+gm-573	u-u--u-u--u-u--	15		B		tabibzadeh-1401	298	مفاعلاتن مفاعلاتن مفاعلاتن	tabibzadeh-1401	424
+gm-574	u-u--uu-u-u--u-	15		B		abolhasani-1404	518	مفاعلن مفتعلن مفاعلن مفتعل	tabibzadeh-1401	404
+gm-575	u-u-u--uu-u-u--	15		B		khanlari-1367	192	مفاعلن مفاعیل مفاعلن مفاعیل	tabibzadeh-1401	453
+gm-576	u-u-u-u-u-u-u--	15		B		abolhasani-1404	527	مفاعلن مفاعلن مفاعلن مفاعل	tabibzadeh-1401	412
+gm-577	u-u-uu--u-u-uu-	15		A	مجتث مثمن مخبون محذوف	ganjoor				
+gm-578	u-uu-u-uu-u-uu-	15		B		najafi-1397	248	مفاعلتن مفاعلتن مفاعلتن	tabibzadeh-1401	404
+gm-579	uu---uu---uu---	15		C		tabibzadeh-1401	308			
+gm-580	uu--u---uu--u--	15		B		abolhasani-1404	531			
+gm-581	uu--u-u-uu--u--	15		C		abolhasani-1404	531			
+gm-582	uu--uu---u--uu-	15				najafi-1397	130			
+gm-583	uu--uu--u-u-uu-	15		C		thiesen-1982	229			
+gm-584	uu--uu--uu--uu-	15		A	رمل مثمن مخبون محذوف	ganjoor				
+gm-585	uu-u-u--uu-u-u-	15		A		ganjoor		فعلات فاعلاتن فعلات فاعلن	tabibzadeh-1401	433
+gm-586	uu-u-uu-u-uu-u-	15		A		ganjoor		متفاعلن متفاعلن متفاعلن	tabibzadeh-1401	423
+gm-587	----u-u-----u-u-	16	8	B		abolhasani-1404	567			
+gm-588	---u---u---u----	16		B		khanlari-1367	187			
+gm-589	---u--u----u--u-	16	8	B		najafi-1397	45			
+gm-590	--u---u---u---u-	16	8	A	رجز مثمن سالم	ganjoor				
+gm-591	--u--u----u--u--	16	8	A		ganjoor		مفعول مفعول مفعول مفعول مفعول مفعول	tabibzadeh-1401	419
+gm-592	--u--u--u--u--u-	16		B		najafi-1397	56			
+gm-593	--u--uu---u--uu-	16	8	B		abolhasani-1404	558			
+gm-594	--u-u-----u-u---	16	8	B		tabibzadeh-1401	328			
+gm-595	--u-u-u---u-u-u-	16	8	B		tabibzadeh-1401	386	مفعول فاعلات مف مفعول فاعلات مف	tabibzadeh-1401	420
+gm-596	--u-u-uu----u-u-	16	10	B		tabibzadeh-1404	698			
+gm-597	--u-uu----u-uu--	16	8	A		ganjoor				
+gm-598	--uu------uu----	16	8	B		abolhasani-1404	598	مستفعلتن مستفعل مستفعلتن مستفعل	tabibzadeh-1401	403
+gm-599	--uu---uu---uu--	16		B		abolhasani-1404	580	مستفعلتن مستفعلتن مستفعلتن مس	tabibzadeh-1401	427
+gm-600	--uu-u----uu-u--	16	8	B		tabibzadeh-1401	346	مفعول مفاعلن فع مفعول مفاعلن فع	tabibzadeh-1401	400
+gm-601	--uu-uu---uu-uu-	16	8	B		abolhasani-1404	547			
+gm-602	-u---u---u---u--	16		A	رمل مثمن سالم	ganjoor				
+gm-603	-u--u----u--u---	16	8	B		tabibzadeh-1401	192	فاعلن فاعلن فاعل فاعلن فاعلن فاعل	tabibzadeh-1401	408
+gm-604	-u--u-u--u--u-u-	16	8	A		ganjoor				
+gm-605	-u-u--u--u-u--u-	16	8	B		abolhasani-1404	568	فاعلات مستفعلن فاعلات مستفعلن	tabibzadeh-1401	428
+gm-606	-u-u--u-u--u-u--	16		C		tabibzadeh-1401	286			
+gm-607	-u-u-u---u-u-u--	16	8	A	رمل مثمن مکفوف	ganjoor				
+gm-608	-u-u-u-u-u-u-u--	16		B		khanlari-1327	93			
+gm-609	-u-u-uu--u-u-uu-	16	8	A		ganjoor		فاعلات مفتعلن فاعلات مفتعلن	tabibzadeh-1401	411
+gm-610	-u-uu----u-uu---	16	8	B		najafi-1397	342	فاعلات مفاعیلن فاعلات مفاعیلن	tabibzadeh-1401	409
+gm-611	-u-uu-u--u-uu-u-	16	8	B		khanlari-1327	100			
+gm-612	-uu---uu---uu---	16		B		abolhasani-1404	592	مفتعلاتن مفتعلاتن مفتعلاتن مف	tabibzadeh-1401	436
+gm-613	-uu--u---uu--u--	16	8	B		abolhasani-1404	585	مفتعلن فاعلاتن مفتعلن فاعلاتن	tabibzadeh-1401	427
+gm-614	-uu--uu--uu--uu-	16	8	A	رجز مثمن مطوی	ganjoor				
+gm-615	-uu--uu--uu-u-u-	16				najafi-1397	408			
+gm-616	-uu--uu-u-u--uu-	16		B		tabibzadeh-1401	236			
+gm-617	-uu-u-u--uu--uu-	16		B		thiesen-1982	237			
+gm-618	-uu-u-u--uu-u-u-	16	8	A	رجز مثمن مطوی مخبون	ganjoor				
+gm-619	-uu-u-u-u-u--uu-	16		C		thiesen-1982	236			
+gm-620	-uu-uu---uu-uu--	16	8	B		abolhasani-1404	573	فاعل فاعل فاعل فاعل فاعل فاعل	tabibzadeh-1401	401
+gm-621	u----u--u----u--	16	8	B		tabibzadeh-1401	294	مفاعیلاتن مفاعیل مفاعیلاتن مفاعیل	tabibzadeh-1401	434
+gm-622	u---u---u---u---	16		A	هزج مثمن سالم	ganjoor				
+gm-623	u--u--u-u--u--u-	16	8	B		abolhasani-1404	569	فعولن فعولن فعل فعولن فعولن فعل	tabibzadeh-1401	433
+gm-624	u--u-u--u--u-u--	16	8	B		khanlari-1327	100	مفاعیل فاعلاتن مفاعیل فاعلاتن	tabibzadeh-1401	429
+gm-625	u--u-uu-u--u-uu-	16	8	B		khanlari-1327	100			
+gm-626	u--uu---u--uu---	16	8	B		abolhasani-1404	592			
+gm-627	u--uu-u-u--uu-u-	16	8	B		khanlari-1367	238			
+gm-628	u-u---u-u-u---u-	16	8	B		tabibzadeh-1401	210			
+gm-629	u-u--u--u-u--u--	16	8	B		abolhasani-1404	586	مفاعلاتن مفاعل مفاعلاتن مفاعل	tabibzadeh-1401	436
+gm-630	u-u--u-u--u-u---	16		B		abolhasani-1404	594	مفاعلاتن مفاعلاتن مفاعلاتن مف	tabibzadeh-1401	416
+gm-631	u-u--uu-u-u--uu-	16	8	B		khanlari-1367	238	مفاعلن مفتعلن مفاعلن مفتعلن	tabibzadeh-1401	424
+gm-632	u-u-u---u-u-u---	16	8	B		najafi-1397	372	مفاعلن مفاعیلن مفاعلن مفاعیلن	tabibzadeh-1401	411
+gm-633	u-u-u--uu-u-u---	16		C		thiesen-1982	232			
+gm-634	u-u-u-u--uu-u-u-	16		B		abolhasani-1404	561			
+gm-635	u-u-u-u-u-u-u-u-	16		A		ganjoor		مفاعلن مفاعلن مفاعلن مفاعلن	tabibzadeh-1401	414
+gm-636	u-u-uu--u-u-uu--	16	8	A	مجتث مثمن مخبون	ganjoor				
+gm-637	u-uu-u--u-uu-u--	16	8	B		khanlari-1327	100	مفاعلتن مفاعل مفاعلتن مفاعل	tabibzadeh-1401	411
+gm-638	u-uu-u-uu-u-uu--	16		C		tabibzadeh-1401	305			
+gm-639	u-uu-uu-u-uu-uu-	16	8	C		abolhasani-1404	546			
+gm-640	uu---uu---uu----	16		B		abolhasani-1404	598	فعلییاتن فعلییاتن فعلییاتن فع	tabibzadeh-1401	447
+gm-641	uu---uu-uu---uu-	16	8	B		tabibzadeh-1401	306	فعلییاتن فعلی فعلییاتن فعلی	tabibzadeh-1401	416
+gm-642	uu--u-u-uu--u-u-	16	8	A		ganjoor		فعلاتن مفاعلن فعلاتن مفاعلن	tabibzadeh-1401	405
+gm-643	uu--uu--uu--uu--	16	8	A	رمل مثمن مخبون	ganjoor				
+gm-644	uu-u--u-uu-u--u-	16	8	B		abolhasani-1404	568			
+gm-645	uu-u-u--uu-u-u--	16	8	A	رمل مثمن مشکول	ganjoor				
+gm-646	uu-u-uu-u-uu-u--	16		B		abolhasani-1404	580	متفاعلن متفاعلن متفاعلن مت	tabibzadeh-1401	433
+gm-647	uu-u-uu-uu-u-uu-	16	8	A		ganjoor		متفاعلن متفا متفاعلن متفا	tabibzadeh-1401	423
+gm-648	uu-uu-u-uu-uu-u-	16	8	B		abolhasani-1404	558	فعلن فعلن فعل فعلن فعلن فعل	tabibzadeh-1401	443
+gm-649	--u---u---u---u--	17		B		tabibzadeh-1401	121	مستفعلن مستفعلن مستفعلن مستفعلن مس	tabibzadeh-1401	428
+gm-650	--u--u--u--u--u--	17		B		najafi-1397	55			
+gm-651	--uu---uu---uu---	17		C		abolhasani-1404	609			
+gm-652	--uu--uu--uu--uu-	17				najafi-1397	142			
+gm-653	-u---u---u---u---	17		B		najafi-1397	86	فاعلاتن فاعلاتن فاعلاتن فاعلاتن فاع	tabibzadeh-1401	429
+gm-654	-u-u--u-u--u-u---	17		B		tabibzadeh-1401	286	مستفاعلن مستفاعلن مستفاعلن مستف	tabibzadeh-1401	441
+gm-655	-u-u-u-u-u-u-u-u-	17		B		najafi-1397	169			
+gm-656	-uu---uu---uu----	17		C		abolhasani-1404	611			
+gm-657	u--u--u--u--u--u-	17		A		ganjoor				
+gm-658	u-u--u-u--u-u--u-	17		B		abolhasani-1404	606	مفاعلاتن مفاعلاتن مفاعلاتن مفا	tabibzadeh-1401	452
+gm-659	u-uu--u-uu--u-uu-	17	6+12			tabibzadeh-1401	301	مفاعل مستف مفاعل مستف مفاعل مس	tabibzadeh-1401	423
+gm-660	u-uu-u-uu-u-uu-u-	17		C		abolhasani-1404	604			
+gm-661	uu---uu---uu---u-	17		C		abolhasani-1404	607			
+gm-662	uu-u-uu-u-uu-u-u-	17		C		tabibzadeh-1401	314			
+gm-663	--u-----u-----u---	18	6+12			abolhasani-1404	645	مستفعلن مستف مستفعلن مستف مستفعلن مستف	tabibzadeh-1401	402
+gm-664	--u---u----u---u--	18	9	B		thiesen-1982	250	مستفعلن مستفعلن مس مستفعلن مستفعلن مس	tabibzadeh-1401	407
+gm-665	--u---u---u---u---	18		B		najafi-1397	103			
+gm-666	--u--u-----u--u---	18	9	B		abolhasani-1404	643	مفعول مفعول مفعولن مفعول مفعول مفعولن	tabibzadeh-1401	433
+gm-667	--u--u-u---u--u-u-	18	9	B		najafi-1397	58			
+gm-668	--u-u-u----u-u-u--	18	9	B		abolhasani-1404	635			
+gm-669	--u-u-uu---u-u-uu-	18	9	B		abolhasani-1404	615	مفعول فاعلات مفا مفعول فاعلات مفا	tabibzadeh-1401	401
+gm-670	--u-uu-----u-uu---	18	9	B		tabibzadeh-1401	356			
+gm-671	--uu---uu---uu----	18		B		abolhasani-1404	647	مستفعلتن مستفعلتن مستفعلتن مستفعل	tabibzadeh-1401	424
+gm-672	--uu--uu---uu--uu-	18	9	B		abolhasani-1404	616	مفعول مفاعیل فعل مفعول مفاعیل فعل	tabibzadeh-1401	412
+gm-673	--uu--uu--uu--uu--	18		B		abolhasani-1404	631	مفعول مفاعیل مفاعیل مفاعیل مفاعیل	tabibzadeh-1401	444
+gm-674	--uu-u-----uu-u---	18	9	B		tabibzadeh-1404	708			
+gm-675	--uu-u-u---uu-u-u-	18	9	B		najafi-1397	404	مفعول مفاعلن فعل مفعول مفاعلن فعل	tabibzadeh-1401	410
+gm-676	-u---u----u---u---	18	9	B		abolhasani-1404	644	فاعلاتن فاعلاتن فا فاعلاتن فاعلاتن فا	tabibzadeh-1401	400
+gm-677	-u---u---u--u---u-	18		A		ganjoor				
+gm-678	-u--u--u--u--u--u-	18	9	B		tabibzadeh-1404	668	فاعلن فاعلن فاعلن فاعلن فاعلن فاعلن	tabibzadeh-1401	401
+gm-679	-u--u-uu--u--u-uu-	18	9	B		tabibzadeh-1404	669			
+gm-680	-u-u---u-u---u-u--	18	6+12			tabibzadeh-1401	269	فاعلات مفتع فاعلات مفتع فاعلات مفتع	tabibzadeh-1401	440
+gm-681	-u-u--u-u--u-u--u-	18		C		abolhasani-1404	625			
+gm-682	-u-u-u-u--u-u-u-u-	18	9	B		tabibzadeh-1401	271	فاعلات فاعلات فع فاعلات فاعلات فع	tabibzadeh-1401	420
+gm-683	-u-u-uu---u-u-uu--	18	9	B		abolhasani-1404	629	فاعلات مفتعلن فا فاعلات مفتعلن فا	tabibzadeh-1401	420
+gm-684	-u-uu--u--u-uu--u-	18	9	B		abolhasani-1404	625	فاعلات مفاعیل فع فاعلات مفاعیل فع	tabibzadeh-1401	449
+gm-685	-u-uu-u---u-uu-u--	18	9	B		abolhasani-1404	633			
+gm-686	-uu----uu----uu---	18	6+12			abolhasani-1404	641	مفتعلن مفتع مفتعلن مفتع مفتعلن مفتع	tabibzadeh-1401	403
+gm-687	-uu---uu---uu---u-	18		C		tabibzadeh-1401	291			
+gm-688	-uu---uu--uu---uu-	18	9	A		ganjoor		مفتعلاتن مفتعلا مفتعلاتن مفتعلا	tabibzadeh-1401	408
+gm-689	-uu--u-u--uu--u-u-	18	9	B		tabibzadeh-1404	704	مفتعلن فاعلات مف مفتعلن فاعلات مف	tabibzadeh-1401	403
+gm-690	-uu--uu---uu--uu--	18	9	A		ganjoor		مفتعلن مفتعلن مف مفتعلن مفتعلن مف	tabibzadeh-1401	451
+gm-691	-uu-u-uu--uu-u-uu-	18	9	B		najafi-1397	254			
+gm-692	u----u---u----u---	18	9	B		abolhasani-1404	645			
+gm-693	u--u--u--u--u--u--	18	9	B		tabibzadeh-1401	197	فعولن فعولن فعولن فعولن فعولن فعولن	tabibzadeh-1401	414
+gm-694	u--u-u-u-u--u-u-u-	18	9			najafi-1397	285			
+gm-695	u--u-uu--u--u-uu--	18	9	A		ganjoor				
+gm-696	u-u---u--u-u---u--	18	9	B		tabibzadeh-1401	211			
+gm-697	u-u---uu-u-u---uu-	18	9	B		abolhasani-1404	620			
+gm-698	u-u--u-u--u-u--u--	18		C		tabibzadeh-1401	299			
+gm-699	u-u--u-u-u-u--u-u-	18	9	B		abolhasani-1404	624	مفاعلاتن مفاعلا مفاعلاتن مفاعلا	tabibzadeh-1401	415
+gm-700	u-u--uu--u-u--uu--	18	9	B		abolhasani-1404	631	مفاعلن مفتعلن مف مفاعلن مفتعلن مف	tabibzadeh-1401	415
+gm-701	u-u-u-u--u-u-u-u--	18	9	B		abolhasani-1404	634	مفاعلن مفاعلن مف مفاعلن مفاعلن مف	tabibzadeh-1401	411
+gm-702	u-u-u-uu-u-u-u-uu-	18	9	B		abolhasani-1404	615			
+gm-703	u-u-uu---u-u-uu---	18	9	B		tabibzadeh-1401	355	مفاعلن فعلاتن مف مفاعلن فعلاتن مف	tabibzadeh-1401	426
+gm-704	u-u-uu-u-u-u-uu-u-	18	9	B		abolhasani-1404	621			
+gm-705	u-uu-u---u-uu-u---	18	9	B		abolhasani-1404	642			
+gm-706	u-uu-u-u-u-uu-u-u-	18	9			najafi-1397	432			
+gm-707	u-uu-u-uu-u-uu-u--	18		C		abolhasani-1404	633			
+gm-708	u-uu-uu--u-uu-uu--	18	9	B		najafi-1397	74	فعول فعول فعولن فعول فعول فعولن	tabibzadeh-1401	412
+gm-709	uu---uu---uu---uu-	18		C		abolhasani-1404	619			
+gm-710	uu---uu--uu---uu--	18	9	B		tabibzadeh-1401	307	فعلییاتن فعلیا فعلییاتن فعلیا	tabibzadeh-1401	412
+gm-711	uu--u-u--uu--u-u--	18	9	A		ganjoor		فعلاتن مفاعلن فع فعلاتن مفاعلن فع	tabibzadeh-1401	407
+gm-712	uu--u-uu-uu--u-uu-	18	9	B		tabibzadeh-1401	377			
+gm-713	uu--uu---uu--uu---	18	9	B		abolhasani-1404	640	فعلاتن فعلاتن فع فعلاتن فعلاتن فع	tabibzadeh-1401	449
+gm-714	uu-u---u-uu-u---u-	18	9	B		najafi-1397	242			
+gm-715	uu-u--uu-uu-u--uu-	18	9	B		abolhasani-1404	617			
+gm-716	uu-u-u---uu-u-u---	18	9	B		abolhasani-1404	642	فعلات فاعلاتن فع فعلات فاعلاتن فع	tabibzadeh-1401	421
+gm-717	uu-u-uu--uu-u-uu--	18	9	B		tabibzadeh-1401	312	متفاعلن متفاعل متفاعلن متفاعل	tabibzadeh-1401	424
+gm-718	uu-u-uu-u-uu-u-uu-	18		C		abolhasani-1404	614			
+gm-719	uu-uu-uu-uu-uu-uu-	18	9			najafi-1397	72			
+gm-720	--uu---uu---uu---u-	19		C		abolhasani-1404	653			
+gm-721	-u-u--u-u--u-u--u--	19		C		tabibzadeh-1401	286			
+gm-722	-uu---uu---uu---uu-	19		B		abolhasani-1404	649	مفتعلاتن مفتعلاتن مفتعلاتن مفتعلا	tabibzadeh-1401	427
+gm-723	u----u----u----u---	19		B		tabibzadeh-1401	299			
+gm-724	u--u-u--u-u--u-u---	19		B		abolhasani-1404	658			
+gm-725	u-u--u-u--u-u--u-u-	19		B		tabibzadeh-1401	299	مفاعلاتن مفاعلاتن مفاعلاتن مفاعلا	tabibzadeh-1401	416
+gm-726	u-uu-u-uu-u-uu-u-u-	19		C		abolhasani-1404	651			
+gm-727	uu---uu---uu---uu--	19		B		abolhasani-1404	654	فعلییاتن فعلییاتن فعلییاتن فعلییا	tabibzadeh-1401	444
+gm-728	uu-u-uu-u-uu-u-uu--	19		C		abolhasani-1404	654			
+gm-729	--u----u----u----u--	20		B		najafi-1397	258			
+gm-730	--u---u-----u---u---	20	10	B		abolhasani-1404	680	مستفعلن مستفعلن مستف مستفعلن مستفعلن مستف	tabibzadeh-1401	411
+gm-731	--u---u---u---u---u-	20		B		abolhasani-1404	668			
+gm-732	--u--u--u--u--u--u--	20				najafi-1397	55			
+gm-733	--u-u-uu----u-u-uu--	20	10	B		abolhasani-1404	669	مفعول فاعلات مفاعیل مفعول فاعلات مفاعیل	tabibzadeh-1401	410
+gm-734	--uu---uu---uu---uu-	20		B		tabibzadeh-1401	280	مستفعلتن مستفعلتن مستفعلتن مستفعلتن	tabibzadeh-1401	409
+gm-735	--uu--u-u---uu--u-u-	20	10	B		abolhasani-1404	665			
+gm-736	--uu--uu----uu--uu--	20	10	B		tabibzadeh-1401	253	مفعول مفاعیل مفاعیل مفعول مفاعیل مفاعیل	tabibzadeh-1401	452
+gm-737	--uu-u-u----uu-u-u--	20	10	B		abolhasani-1404	672	مفعول مفاعلن فعولن مفعول مفاعلن فعولن	tabibzadeh-1401	403
+gm-738	--uu-u-uu---uu-u-uu-	20	10	B		najafi-1397	251			
+gm-739	-u--u--u---u--u--u--	20	10	B		abolhasani-1404	674	فاعلن فاعلن فاعلن فا فاعلن فاعلن فاعلن فا	tabibzadeh-1401	438
+gm-740	-u-u--u-u--u-u--u-u-	20	10	A		ganjoor		مستفاعلن مستفاعلن مستفاعلن مستفاعلن	tabibzadeh-1401	401
+gm-741	-u-u-uu----u-u-uu---	20	10	B		abolhasani-1404	676	فاعلات مفتعلن فاعل فاعلات مفتعلن فاعل	tabibzadeh-1401	409
+gm-742	-uu---uu---uu---uu--	20	10	A		ganjoor		مفتعلاتن مفتعلاتن مفتعلاتن مفتعلاتن	tabibzadeh-1401	402
+gm-743	-uu--uu----uu--uu---	20	10	B		abolhasani-1404	676	مفتعلن مفتعلن مفتع مفتعلن مفتعلن مفتع	tabibzadeh-1401	410
+gm-744	u----u----u----u----	20		B		tabibzadeh-1401	300			
+gm-745	u---u---u---u---u---	20		B		najafi-1397	78			
+gm-746	u--u--u---u--u--u---	20	10	B		tabibzadeh-1404	663	فعولن فعولن فعولن فع فعولن فعولن فعولن فع	tabibzadeh-1401	425
+gm-747	u-u---uu--u-u---uu--	20	10	B		tabibzadeh-1401	289-290			
+gm-748	u-u--u-u--u-u--u-u--	20	5+10+15 10	A		ganjoor		مفاعلاتن مفاعلاتن مفاعلاتن مفاعلاتن	tabibzadeh-1401	416
+gm-749	u-u-uu--u-u-u-uu--u-	20	10	B		najafi-1397	333	مفاعلن فعلاتن مفا مفاعلن فعلاتن مفا	tabibzadeh-1401	437
+gm-750	u-uu--u-u-u-uu--u-u-	20	10	B		tabibzadeh-1401	364	مفاعل مستفعلن مفا مفاعل مستفعلن مفا	tabibzadeh-1401	420
+gm-751	u-uu-u-uu-u-uu-u-uu-	20	10	A		ganjoor		مفاعلتن مفاعلتن مفاعلتن مفاعلتن	tabibzadeh-1401	420
+gm-752	uu---uu---uu---uu---	20		B		tabibzadeh-1401	309	فعلییاتن فعلییاتن فعلییاتن فعلییاتن	tabibzadeh-1401	415
+gm-753	uu-u-u-uu-uu-u-u-uu-	20	10	B		abolhasani-1404	662			
+gm-754	uu-u-uu---uu-u-uu---	20	10	B		abolhasani-1404	676			
+gm-755	uu-u-uu-u-uu-u-uu-u-	20	10	A		ganjoor		متفاعلن متفاعلن متفاعلن متفاعلن	tabibzadeh-1401	415
+gm-756	uu-uu-uu--uu-uu-uu--	20	10	B		tabibzadeh-1401	186	فعلن فعلن فعلن فع فعلن فعلن فعلن فع	tabibzadeh-1401	421
+gm-757	uuuu-uuuu-uuuu-uuuu-	20		B		abolhasani-1404	660			
+gm-758	--u-u----u-u----u-u--	21	7+14			abolhasani-1404	684	مفعول فاعلاتن مفعول فاعلاتن مفعول فاعلاتن	tabibzadeh-1401	447
+gm-759	-u--u---u--u---u--u--	21	7+14			tabibzadeh-1401	192	فاعلن فاعلن فا فاعلن فاعلن فا فاعلن فاعلن فا	tabibzadeh-1401	426
+gm-760	-u--uu--u--uu--u--uu-	21	7+14			abolhasani-1404	682	فاعلاتن فعلن فاعلاتن فعلن فاعلاتن فعلن	tabibzadeh-1401	406
+gm-761	u---u--u---u--u---u--	21	7+14			abolhasani-1404	686	مفاعیلن مفاعیل مفاعیلن مفاعیل مفاعیلن مفاعیل	tabibzadeh-1401	422
+gm-762	--u-u-uu-----u-u-uu---	22	11	B		abolhasani-1404	694	مفعول فاعلات مفاعیلن مفعول فاعلات مفاعیلن	tabibzadeh-1401	403
+gm-763	-u---u---u--u---u---u-	22	11			abolhasani-1404	693	فاعلاتن فاعلاتن فاعلن فاعلاتن فاعلاتن فاعلن	tabibzadeh-1401	401
+gm-764	-u-u-u-u-u--u-u-u-u-u-	22	11	B		abolhasani-1404	690	فاعلات فاعلات فاعلن فاعلات فاعلات فاعلن	tabibzadeh-1401	402
+gm-765	-uu--uu--u--uu--uu--u-	22	11			tabibzadeh-1401	235	مفتعلن مفتعلن مفتعل مفتعلن مفتعلن مفتعل	tabibzadeh-1401	407
+gm-766	u---u---u--u---u---u--	22	11			abolhasani-1404	694	مفاعیلن مفاعیلن مفاعیل مفاعیلن مفاعیلن مفاعیل	tabibzadeh-1401	430
+gm-767	u--u--u--u-u--u--u--u-	22	11			abolhasani-1404	692	فعولن فعولن فعولن فعل فعولن فعولن فعولن فعل	tabibzadeh-1401	430
+gm-768	u--u-uu--u-u--u-uu--u-	22	11			tabibzadeh-1401	199-200			
+gm-769	u-u-u-u--u-u-u-u-u--u-	22	11			tabibzadeh-1404	684			
+gm-770	uu--u-u-uu-uu--u-u-uu-	22	11			tabibzadeh-1401	378	فعلاتن مفاعلن فعلا فعلاتن مفاعلن فعلا	tabibzadeh-1401	422
+gm-771	uu--uu--uu--uu-uu--uu-	22		A		ganjoor				
+gm-772	uu--uu--uu-uu--uu--uu-	22	11			abolhasani-1404	689	فعلاتن فعلاتن فعلن فعلاتن فعلاتن فعلن	tabibzadeh-1401	406
+gm-773	u-uu--u-uu--u-uu--u-uu-	23	6+12+18			abolhasani-1404	696	مفاعلتن مف مفاعلتن مف مفاعلتن مف مفاعلتن	tabibzadeh-1401	404
+gm-774	--u---u---u---u---u---u-	24		B		thiesen-1982	249			
+gm-775	--uu------uu------uu----	24	8+16			tabibzadeh-1401	278	مفعول مفاعیلن فع مفعول مفاعیلن فع مفعول مفاعیلن فع	tabibzadeh-1401	434
+gm-776	--uu----uu----uu----uu--	24	6+12+18			abolhasani-1404	703	مفعول مفاعیل مفعول مفاعیل مفعول مفاعیل مفعول مفاعیل	tabibzadeh-1401	427
+gm-777	u---u---u---u---u---u---	24		A		ganjoor				
+gm-778	u-u-u-u-u-u-u-u-u-u-u-u-	24	6+12+18			tabibzadeh-1401	257	مفاعلن مفا مفاعلن مفا مفاعلن مفا مفاعلن مفا	tabibzadeh-1401	422
+gm-779	uu--u-u-uu--u-u-uu--u-u-	24	8+16			abolhasani-1404	701	فعلاتن مفاعلن فعلاتن مفاعلن فعلاتن مفاعلن	tabibzadeh-1401	421
+gm-780	uu--u-u-uu--uu--u-u-uu--	24	12			abolhasani-1404	703	فعلاتن مفاعلن فعلاتن فعلاتن مفاعلن فعلاتن	tabibzadeh-1401	407
+gm-781	uu-uu-uu-uu-uu-uu-uu-uu-	24		A		ganjoor		فعلن فعلن فعلن فعلن فعلن فعلن فعلن فعلن	tabibzadeh-1401	412
+gm-782	-uu--u-u-uu---uu--u-u-uu--	26	13			tabibzadeh-1401	373	مفتعلن فاعلات مفتعلن فع مفتعلن فاعلات مفتعلن فع	tabibzadeh-1401	440
+gm-783	u-u-u--u-u-u--u-u-u--u-u-u-	27	7+14+21			abolhasani-1404	709	مفاعلن مفاعل مفاعلن مفاعل مفاعلن مفاعل مفاعلن مفا	tabibzadeh-1401	416
+gm-784	u--u-u-u--u-u-u--u-u-u--u-u-	28	7+14+21			abolhasani-1404	711	مفاعیل فاعلن مفاعیل فاعلن مفاعیل فاعلن مفاعیل فاعلن	tabibzadeh-1401	435
+gm-785	uu--uu--uu--uu--uu--uu--uu--uu--	32				najafi-1397	121			

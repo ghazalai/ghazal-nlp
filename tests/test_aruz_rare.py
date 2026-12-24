@@ -13,7 +13,7 @@ SITE = json.loads((HERE / "aruz-rare-site.json").read_text(encoding="utf-8"))
 
 def test_the_list_is_the_sites():
     rows = [x for x in (aruz_rare.DATA / "aruz-rare.tsv").read_bytes().splitlines(keepends=True) if not x.startswith(b"#")]
-    assert hashlib.sha256(b"".join(rows)).hexdigest() == "58d7f221bafef2b9648be9f080f55220e0d612479d75ef1fb440e15cdbca5f6d"
+    assert hashlib.sha256(b"".join(rows)).hexdigest() == "4a322cfd40f5abab3d3abf376506ac2c1be25bc90baea73aec854ecf138af329"
     assert len(metres()) == 586 and not set(metres()) & set(aruz.scanner().inventory.pattern_labels)
     assert metres()["-u--u--u--"].standing == "A"  # «افسانه»
 
@@ -46,7 +46,7 @@ def test_metre_list():
     lines = (aruz_rare.DATA / "metre-list.tsv").read_text(encoding="utf-8").splitlines()
     rows = [x.split("\t") for x in lines if not x.startswith("#")]
     head, rows = rows[0], rows[1:]
-    assert head == ["id", "pattern", "syllables", "break", "standing", "name", "source", "page"]
-    assert len(rows) == 785 and len({r[1] for r in rows}) == 785
+    assert head == ["id", "pattern", "syllables", "break", "standing", "name", "source", "page", "feet", "feet source", "feet page"]
+    assert len(rows) == 788 and len({r[1] for r in rows}) == 788
     assert all(set(r[1]) <= {"u", "-"} and int(r[2]) == len(r[1]) and r[6] for r in rows)
     assert set(metres()) <= {r[1] for r in rows}
