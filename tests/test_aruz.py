@@ -189,6 +189,9 @@ def test_the_lexicon_round_trips(tmp_path):
 def test_the_shipped_lexicon_keeps_the_plain_reading():
     allowed = WeightLexicon.load().allowed
     assert "--" in allowed["یارم"] and "--" in allowed["دوری"]
+    assert "u-" in allowed["الا"] and "-u" in allowed["ماه"]
+    s = aruz.scanner().scan("الا ای آهوی وحشی کجایی")
+    assert (s.metres, s.licences) == (("مفاعیلن مفاعیلن فعولن (هزج مسدس محذوف یا وزن دوبیتی)",), 0)
 
 
 def test_votes_and_winners(monkeypatch):
@@ -359,7 +362,7 @@ def test_nun_after_a_long_vowel_does_not_count():
     assert best.licences == 0 and "nun_after_long_vowel" in best.devices
     assert "overlong_as_long" not in best.devices
     off = Scanner(lexicon=scan.lexicon, devices=Devices(nun_after_long_vowel=False)).readings(line)
-    assert next(r for r in off if "فاعلاتن فاعلاتن فاعلن" in r.metres[0]).licences == 2
+    assert next(r for r in off if "فاعلاتن فاعلاتن فاعلن" in r.metres[0]).licences == 3
 
 
 def test_a_common_metre_wins_among_equals():
@@ -440,6 +443,12 @@ def test_a_vav_or_ye_after_a_written_fatha_is_long():
     assert "u" in moves("نو") and "u" not in moves("نَو") | moves("پَی")
 
 
+def test_the_vav_of_tui_is_short_by_nature():
+    moves = lambda word: {(w, aruz.device_names(d)) for w, k, d in aruz._scanner_moves(prepare(word), 0, Devices()) if k == 2}
+    assert ("u", ()) in moves("تویی") & moves("دویی") & moves("توئی")
+    assert ("u", ()) not in moves("گویی") and ("u", ("long_vowel_shortening",)) in moves("گویی")
+
+
 def test_a_vav_after_a_vowel_is_no_ezafe():
     moves = lambda line, at: {(w, aruz.device_names(d)) for w, k, d in aruz._scanner_moves(prepare(line), at, Devices()) if k == at + 1}
     assert ("u", ()) in moves("غمی و", 2) | moves("غمی و دلی", 3)
@@ -460,3 +469,19 @@ def test_old_licences_are_marked_and_come_last():
     assert best.pattern == pattern_for_label(SHAHNAMEH) and best.devices == ("old_short_added",)
     assert best.licences < plain[0].licences and best.metres[0] not in scan.scan(line).metres
     assert len({r.pattern for r in both}) == len(both)
+
+
+def test_a_long_opens_the_line_for_a_short_only_in_failatun():
+    """Vahidian Kamyar, «بررسی منشأ وزن شعر فارسی», pp. 50, 52, 62 and 115."""
+    khafif = Scanner(inventory=inventory("فعلاتن مفاعلن فعلن (خفیف مسدس مخبون)"))
+    assert "initial_long" in khafif.scan("هر که در بند زلف یار بود").devices
+    dobeyti, long = Scanner(inventory=inventory(DOBEYTI)), "ما را با توست چندین آشنایی"
+    assert dobeyti.scan("مرا با توست چندین آشنایی").metres and not dobeyti.scan(long).metres
+    first = dobeyti.nearest(long, pattern_for_label(DOBEYTI)).syllables[0]
+    assert (first.weights, first.fault) == ("u", "long_for_short")
+
+
+def test_an_overlong_as_one_long_counts_twice_inside_the_line():
+    """Usual only up to Daqiqi: the same book, p. 152."""
+    s = Scanner(inventory=inventory("مفعولن")).scan("دست من را")
+    assert s.licences == 2 and s.devices == ("overlong_as_long",)

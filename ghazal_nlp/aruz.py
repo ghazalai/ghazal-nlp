@@ -85,6 +85,12 @@ def rank_cost(mask: int) -> float:
     return sum(cost for bit, cost in RANK_COST.items() if mask & bit)
 
 
+def line_cost(mask: int) -> int:
+    """``COST``, but an overlong as one long inside the line counts twice: it was usual only up to Daqiqi
+    (Vahidian Kamyar, «بررسی منشأ وزن شعر فارسی», p. 152)."""
+    return COST[mask] + bool(mask & OVERLONG)
+
+
 def device_names(mask: int) -> tuple[str, ...]:
     return tuple(name for i, name in enumerate(DEVICES) if mask >> i & 1)
 
@@ -392,12 +398,16 @@ def _moves(skel: Skeleton, i: int, devices: Devices):
 
 
 def _scanner_moves(skel: Skeleton, i: int, devices: Devices):
-    """``_moves`` less what ``aruz_model`` has counted otherwise: after a vowel the و of «غمگنی و» is no ezāfe, and a
-    و or ی after a written fatha (نَو، پَی) is never short."""
-    vav = skel.words[skel.word[i]] == "و" and i and skel.chars[i - 1] in "اآویه"
+    """``_moves`` less what ``aruz_model`` has counted otherwise: after a vowel the و of «غمگنی و» is no ezāfe, a
+    و or ی after a written fatha (نَو، پَی) is never short, and the و of تویی and دویی is short as in تو and دو."""
+    word = skel.words[skel.word[i]]
+    vav = word == "و" and i and skel.chars[i - 1] in "اآویه"
+    to = skel.initial[i] and word.startswith(("تویی", "دویی", "توءی", "دوءی"))
     for weights, nxt, dev in _moves(skel, i, devices):
         if dev & SHORTEN and skel.marks and any(skel.chars[j] in "وی" and FATHA in skel.marks[j - 1] for j in range(i + 1, nxt)):
             continue
+        if to and nxt == i + 2:
+            dev &= ~SHORTEN
         yield weights, nxt, dev & ~EZAFE if vav else dev
 
 
@@ -516,7 +526,7 @@ def dowri_half(label: str) -> int | None:
 class Trie:
     """Prefix trie over weight patterns, with a zero-width caesura edge in دوری metres."""
 
-    __slots__ = ("children", "terminal", "depth", "patterns", "caesura")
+    __slots__ = ("children", "terminal", "depth", "patterns", "caesura", "opened")
 
     def __init__(self, patterns, caesuras=None):
         self.children: list[dict[str, int]] = [{}]
@@ -539,6 +549,18 @@ class Trie:
                     self.children[node][ch] = nxt
                 node = nxt
             self.terminal[node] = index
+        # A long may open the line for a short only where فاعلاتن stands for فعلاتن, so it has its own way to the node
+        # after uu-- (Vahidian Kamyar, «بررسی منشأ وزن شعر فارسی», pp. 50, 52, 62 and 115).
+        self.opened = len(self.children)
+        end = self.walk(0, "uu--")
+        for depth, ch in enumerate("u--", 1):
+            nxt = end if depth == 3 else len(self.children) + 1
+            self.children.append({} if nxt is None else {ch: nxt})
+            self.terminal.append(None)
+            self.depth.append(depth)
+
+    def land(self, node: int, realized: str, licence: int) -> int | None:
+        return self.walk(self.opened, realized[1:]) if licence == INITIAL else self.walk(node, realized)
 
     def walk(self, node: int, weights: str) -> int | None:
         for ch in weights:
@@ -945,7 +967,7 @@ class Scanner:
                     offer((nxt, j), cost + BREAK + COST[dev] + strange, (trail, i, nxt, weights, dev, "extra_syllable"))
                     for realized, licence in _pattern_slots(weights, i, devices):
                         end = j + len(realized)
-                        if end > m:
+                        if end > m or licence == INITIAL and pattern[:4] != "uu--":
                             continue
                         want = pattern[j:end]
                         used = dev | licence
@@ -1033,13 +1055,13 @@ class Scanner:
                 if allowed is not None and (weights, nxt) not in allowed:
                     continue
                 for realized, licence in _pattern_slots(weights, i, devices):
-                    extra = COST[dev] + COST[licence]
+                    extra = line_cost(dev) + COST[licence]
                     for node, (cost, sofar, mask, trail, rank) in nodes.items():
                         if licence and _slot_blocked(licence, trie.depth[node], devices):
                             continue
                         path = (cost + extra, sofar + realized, mask | dev | licence,
                                 (trail, i, nxt, realized, dev | licence) if trace else None, rank + rank_cost(dev | licence))
-                        landed = trie.walk(node, realized)
+                        landed = trie.land(node, realized, licence)
                         if landed is not None:
                             offer(frontier[nxt], landed, path)
                         if nxt != n:
@@ -1048,10 +1070,11 @@ class Scanner:
                                 if spilled is not None:
                                     offer(frontier[nxt], spilled, path)
                                 clipped = None if licence else trie.clip(node, realized)
-                                if clipped in open_halves:
-                                    offer(frontier[nxt], clipped, (path[0], sofar + LONG, path[2] | FINAL,
-                                                                   (trail, i, nxt, LONG, dev | FINAL) if trace else None,
-                                                                   rank + rank_cost(dev | FINAL)))
+                                if clipped is not None:
+                                    end = FINAL if clipped in open_halves else OVERLONG
+                                    offer(frontier[nxt], clipped, (path[0] + COST[end], sofar + LONG, path[2] | end,
+                                                                   (trail, i, nxt, LONG, dev | end) if trace else None,
+                                                                   rank + rank_cost(dev | end)))
                             continue
                         # The last syllable of a hemistich counts long whatever it is.
                         for ch, child in trie.children[node].items():

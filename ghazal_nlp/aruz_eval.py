@@ -16,7 +16,7 @@ from .aruz import (
     CAESURA, CONFLICT, COST, DATA, LONG, MAX_LINES, NASAL, OVERLONG, PINNED, RUBAI, SHORT, UNDERDETERMINED, VARIABLE,
     Devices, Inventory, MetreEntry, Scanner, ScriptError, Trie, WeightEntry, _constrainable_words,
     _glide, _glide_weights, _moves, _pattern_slots, _slot_blocked, _word_spans, hemistichs,
-    pattern_for_label, prepare, scan_poem, votes, winners,
+    line_cost, pattern_for_label, prepare, scan_poem, votes, winners,
 )
 
 SNAPSHOT = "Ganjoor editorial metre labels, snapshot api-2026-08-03"
@@ -153,11 +153,11 @@ def _live_graph(skel, trie: Trie, devices: Devices):
 
         for weights, nxt, dev in _moves(skel, i, devices):
             for realized, licence in _pattern_slots(weights, i, devices):
-                extra = COST[dev] + COST[licence]
+                extra = line_cost(dev) + COST[licence]
                 for node in nodes:
                     if licence and _slot_blocked(licence, trie.depth[node], devices):
                         continue
-                    landed = trie.walk(node, realized)
+                    landed = trie.land(node, realized, licence)
                     if landed is not None:
                         forward[nxt].add(landed)
                         relax(fcost[nxt], landed, fc[node] + extra)
