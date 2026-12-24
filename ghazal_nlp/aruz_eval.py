@@ -274,6 +274,18 @@ def classify(counter: dict[frozenset[str], int], max_weights: int, coverage: flo
     return VARIABLE, tuple(sorted(cover)), occurrences, support
 
 
+def with_two_shorts(weights, support, share: float = 0.5) -> tuple[str, ...]:
+    """The weights, and beside each the likeliest one with two shorts for one of its longs, where that fits at least
+    ``share`` as many places. One long may always stand for two shorts, so نکند (uu-) also fits wherever -- does."""
+    fits, kept = dict(support), set(weights)
+    for w in weights:
+        twins = {w[:i] + SHORT + SHORT + w[i + 1:] for i, ch in enumerate(w) if ch == LONG} & fits.keys() - set(weights)
+        best = max(twins, key=lambda t: (fits[t], t), default=None)
+        if best and fits[best] >= share * fits[w]:
+            kept.add(best)
+    return tuple(sorted(kept))
+
+
 def derive_weights(poems, inventory: Inventory, devices: Devices = Devices(), *, max_lines: int = 24,
                    record_min: int = 2, max_weights: int = 6, coverage: float = 0.99):
     """The weight lexicon from the development split only: the label fixes the
@@ -306,7 +318,10 @@ def derive_weights(poems, inventory: Inventory, devices: Devices = Devices(), *,
                 seen.setdefault(skel.words[wid], Counter())[weights] += 1
     entries, outcomes = [], Counter()
     for word, counter in seen.items():
-        status, weights, occurrences, support = classify(counter, max_weights, coverage)
+        status, found, occurrences, support = classify(counter, max_weights, coverage)
+        weights = with_two_shorts(found, support)
+        if weights != found:
+            status = VARIABLE
         outcomes[status] += 1
         outcomes[f"{status}_occurrences"] += occurrences
         if occurrences >= record_min:
@@ -325,6 +340,7 @@ def write_weights(entries, report: dict, path: Path = DATA / "weights.tsv") -> N
         "# pinned: one string fits ~every occurrence. underdetermined: several do (empty",
         "# when too many to prune). variable: a small set covers them. conflict: none does;",
         "# kept with counts and never used. agreement: share the row's weights explain.",
+        "# A weight with two shorts for a long is kept too if it fits half as many places.",
         "# supervision: derived from gold metre labels; results using it are supervised",
         f"# snapshot: {SNAPSHOT}",
         "# split: development only (aruz_eval.held_out is false)",

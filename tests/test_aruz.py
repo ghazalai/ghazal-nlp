@@ -416,3 +416,47 @@ def test_sakta_marks_shamisas_examples():
 
 def test_a_zero_width_space_is_no_grapheme():
     assert aruz.scanner().scan("نام\u200bهای خدا بر او خواندی").abstention is None
+
+
+def test_the_lexicon_keeps_two_shorts_beside_a_long():
+    assert aruz_eval.with_two_shorts(("--",), [("--", 100), ("uu-", 60), ("-uu", 55)]) == ("--", "uu-")
+    assert aruz_eval.with_two_shorts(("--",), [("--", 100), ("uu-", 40)]) == ("--",)
+    scan = aruz.scanner()
+    assert scan.lexicon.allowed["نکند"] == {"--", "uu-"}
+    best = scan.readings("چون تفاخر نکند این همه زیور دارد")[0]
+    assert [(s.letters, s.weights) for s in best.syllables if s.word == 2] == [("ن", "u"), ("ک", "u"), ("ند", "-")]
+
+
+def test_an_overlong_ends_the_half_of_a_common_metre_free():
+    """Shamisa, «عروض و قافیه», pp. 42 and 49–50."""
+    line, feet = "شمع بخواهد نشست بازنشین ای غلام", "مفتعلن فاعلن مفتعلن فاعلن"
+    common, rare = (Scanner(inventory=inventory(feet, poems=n)).readings(line)[0] for n in (aruz.COMMON, 5))
+    assert (common.licences, rare.licences) == (0, 1) and common.weights == common.pattern
+    assert [s.letters for s in common.syllables if "final_syllable_free" in s.devices] == ["شست", "لام"]
+
+
+def test_a_vav_or_ye_after_a_written_fatha_is_long():
+    moves = lambda word: {w for w, k, _ in aruz._scanner_moves(prepare(word, marks=Marks()), 0, Devices()) if k == 2}
+    assert "u" in moves("نو") and "u" not in moves("نَو") | moves("پَی")
+
+
+def test_a_vav_after_a_vowel_is_no_ezafe():
+    moves = lambda line, at: {(w, aruz.device_names(d)) for w, k, d in aruz._scanner_moves(prepare(line), at, Devices()) if k == at + 1}
+    assert ("u", ()) in moves("غمی و", 2) | moves("غمی و دلی", 3)
+    assert ("u", ()) not in moves("کتاب و دلی", 4)
+
+
+def test_old_licences_are_marked_and_come_last():
+    assert {licence: form for form, _, licence in aruz.old_forms("u--u--u--u-")} == {
+        "old_short_added": "uu--u--u--u-", "old_short_dropped": "--u--u--u-", "old_long_dropped": "u--u--u--u"}
+    assert ("-uu--uu-", 0, "old_foot_exchanged") in aruz.old_forms("-uu-u-u-")
+    line = "که توانا بود هر که دانا بود"  # Ferdowsi's hemistich with a short before it
+    found = Scanner(inventory=inventory(SHAHNAMEH)).scan(line)
+    assert found.abstention and not found.metres and found.old == (SHAHNAMEH,)
+    scan = aruz.scanner()
+    plain, both = scan.readings(line), scan.readings(line, old=True)
+    assert both[:len(plain)] == plain and not any(r.old for r in plain) and all(r.old for r in both[len(plain):])
+    best = both[len(plain)]
+    assert best.pattern == pattern_for_label(SHAHNAMEH) and best.devices == ("old_short_added",)
+    assert best.licences < plain[0].licences and best.metres[0] not in scan.scan(line).metres
+    assert len({r.pattern for r in both}) == len(both)

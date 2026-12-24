@@ -12,14 +12,15 @@ from __future__ import annotations
 import math
 import re
 from collections import Counter
-from dataclasses import asdict, dataclass, field
-from functools import lru_cache
+from dataclasses import asdict, dataclass, field, replace
+from functools import cached_property, lru_cache
 from pathlib import Path
 
 from .text import fold
 
 SHORT, LONG = "u", "-"
 MIN_POEMS = 5
+COMMON = 300  # poems a دوری metre needs for an overlong to end its half free; in rarer ones it stays a licence
 DATA = Path(__file__).parent / "data"
 
 # Each foot scans as its own pronunciation. Ganjoor drops the final damma of the
@@ -390,6 +391,16 @@ def _moves(skel: Skeleton, i: int, devices: Devices):
                 yield weights, nxt, dev
 
 
+def _scanner_moves(skel: Skeleton, i: int, devices: Devices):
+    """``_moves`` less what ``aruz_model`` has counted otherwise: after a vowel the و of «غمگنی و» is no ezāfe, and a
+    و or ی after a written fatha (نَو، پَی) is never short."""
+    vav = skel.words[skel.word[i]] == "و" and i and skel.chars[i - 1] in "اآویه"
+    for weights, nxt, dev in _moves(skel, i, devices):
+        if dev & SHORTEN and skel.marks and any(skel.chars[j] in "وی" and FATHA in skel.marks[j - 1] for j in range(i + 1, nxt)):
+            continue
+        yield weights, nxt, dev & ~EZAFE if vav else dev
+
+
 def _glide_weights(devices: Devices) -> tuple[tuple[str, int], ...]:
     if devices.ezafe_long:
         return (SHORT, GLIDE), (LONG, GLIDE | EZAFE_LONG)
@@ -669,7 +680,7 @@ class WeightLexicon:
     result that uses it is never unsupervised scansion.
     """
 
-    def __init__(self, entries, provenance=None, *, min_occurrences: int = 2, max_weights: int = 3):
+    def __init__(self, entries, provenance=None, *, min_occurrences: int = 2, max_weights: int = 4):
         self.entries = tuple(entries)
         self.provenance = dict(provenance or {})
         self.allowed = {
@@ -707,7 +718,8 @@ class WeightLexicon:
 class Scansion:
     """One hemistich: the cheapest metres, or an abstention. ``candidates`` holds
     every admitted metre with its licence cost, ``costs`` the same with its ranking
-    cost (``RANK_COST``); ``gated`` says the lexicon was used."""
+    cost (``RANK_COST``); ``gated`` says the lexicon was used; ``old``, in an abstention,
+    holds the metres the line fits by a licence only the earliest poets had."""
 
     line: str
     metres: tuple[str, ...] = ()
@@ -719,6 +731,7 @@ class Scansion:
     abstention: str | None = None
     gated: bool = False
     costs: tuple[tuple[str, float], ...] = ()
+    old: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -739,7 +752,7 @@ BREAK, UNUSUAL = 4, 2  # what a break in the metre and a word read against the l
 
 @dataclass(frozen=True, slots=True)
 class Reading:
-    """A hemistich read in one weight pattern, at its cheapest."""
+    """A hemistich read in one weight pattern, at its cheapest; ``old`` if it needs one of ``old_forms``."""
 
     metres: tuple[str, ...]
     pattern: str
@@ -747,6 +760,7 @@ class Reading:
     licences: int
     devices: tuple[str, ...]
     syllables: tuple[Syllable, ...]
+    old: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -755,6 +769,21 @@ class MetreEntry:
     pattern: str
     provenance: str
     poems: int
+
+
+def old_forms(pattern: str):
+    """(string, how far it moves the break, licence) for each licence that only the earliest poets had, after Khanlari,
+    «وزن شعر فارسی», pp. 266–272; Khaqani too exchanges مفتعلن and مفاعلن."""
+    yield SHORT + pattern, 1, "old_short_added"
+    if pattern[0] == SHORT:
+        yield pattern[1:], -1, "old_short_dropped"
+    if pattern[-1] == LONG:
+        yield pattern[:-1], 0, "old_long_dropped"
+    feet = [pattern[k:k + 4] for k in range(0, len(pattern), 4)]
+    exchange = {"-uu-": "u-u-", "u-u-": "-uu-"}
+    if exchange.keys() >= set(feet):
+        for k, foot in enumerate(feet):
+            yield "".join(feet[:k] + [exchange[foot]] + feet[k + 1:]), 0, "old_foot_exchanged"
 
 
 class Inventory:
@@ -786,9 +815,23 @@ class Inventory:
         halves = {e.pattern: dowri_half(e.label) for e in self.entries}
         self.caesuras = {p: h for p, h in halves.items() if h is not None}
         self.caesura_trie = Trie(self.patterns, self.caesuras)
+        self.open_halves = {self.caesura_trie.walk(0, p[:h] + CAESURA) for p, h in self.caesuras.items()
+                            if any(self.poems[label] >= COMMON for label in self.pattern_labels[p])}
 
     def __len__(self) -> int:
         return len(self.label_patterns)
+
+    @cached_property
+    def old(self) -> tuple[Trie, dict[str, list[tuple[str, str]]]]:
+        """The strings that only an old licence gives, and the pattern and licence behind each."""
+        forms, halves, known = {}, {}, {p[:-1] for p in self.patterns}  # the last syllable is free
+        for pattern in self.patterns:
+            for form, shift, licence in old_forms(pattern):
+                if form[:-1] not in known:
+                    forms.setdefault(form, []).append((pattern, licence))
+                    if pattern in self.caesuras:
+                        halves[form] = self.caesuras[pattern] + shift
+        return Trie(sorted(forms), halves), forms
 
     @classmethod
     def load(cls, path: Path = DATA / "metres.tsv", min_poems: int = MIN_POEMS) -> Inventory:
@@ -819,7 +862,8 @@ class Scanner:
             return Scansion(line, abstention=e.reason)
         hits, gate = self._hits(skel)
         if not hits:
-            return Scansion(line, abstention=self._why_not(skel))
+            old = tuple(dict.fromkeys(m for r in self._old(skel) for m in r.metres))
+            return Scansion(line, abstention=self._why_not(skel), old=old)
         cheapest = min(hit[0] for hit in hits.values())
         labels, weights, patterns, candidates, costs, mask = [], [], [], {}, {}, 0
         for index in sorted(hits, key=lambda k: (hits[k][0], self.trie.patterns[k])):
@@ -838,9 +882,9 @@ class Scanner:
                         device_names(mask), cheapest, tuple(candidates.items()), gated=gate is not None,
                         costs=tuple(costs.items()))
 
-    def readings(self, line: str) -> tuple[Reading, ...]:
-        """Every admitted pattern read syllable by syllable, cheapest first; empty
-        where ``scan`` abstains."""
+    def readings(self, line: str, old: bool = False) -> tuple[Reading, ...]:
+        """Every admitted pattern read syllable by syllable, cheapest first; empty where ``scan``
+        abstains. With ``old``, the patterns only an old licence admits come after them (``Reading.old``)."""
         try:
             skel = prepare(line, marks=self.marks)
         except ScriptError:
@@ -852,7 +896,20 @@ class Scanner:
             pattern = self.trie.patterns[index]
             found.append(Reading(tuple(self.inventory.pattern_labels[pattern]), pattern, realized, cost,
                                  device_names(used), _syllables_of(skel, trail)))
+        if old:
+            admitted = {r.pattern for r in found}
+            found += [r for r in self._old(skel) if r.pattern not in admitted]
         return tuple(found)
+
+    def _old(self, skel: Skeleton) -> list[Reading]:
+        trie, forms = self.inventory.old
+        found = {}
+        for index, (cost, realized, used, trail, _) in self._search(skel, self._gate(skel), True, trie).items():
+            for pattern, licence in forms[trie.patterns[index]]:
+                if pattern not in found or cost + 1 < found[pattern].licences:
+                    found[pattern] = Reading(tuple(self.inventory.pattern_labels[pattern]), pattern, realized, cost + 1,
+                                             (*device_names(used), licence), _syllables_of(skel, trail), old=True)
+        return sorted(found.values(), key=lambda r: (r.licences, r.pattern))
 
     def nearest(self, line: str, pattern: str) -> Reading | None:
         """``line`` read in ``pattern`` with the fewest breaks, each one a syllable marked
@@ -883,7 +940,7 @@ class Scanner:
                         if pattern[j] == weight:
                             offer((i, j + 1), cost + COST[dev], (trail, i, i, weight, dev, None))
                 allowed = gate[i] if gate is not None else None
-                for weights, nxt, dev in _moves(skel, i, devices):
+                for weights, nxt, dev in _scanner_moves(skel, i, devices):
                     strange = UNUSUAL if allowed is not None and (weights, nxt) not in allowed else 0
                     offer((nxt, j), cost + BREAK + COST[dev] + strange, (trail, i, nxt, weights, dev, "extra_syllable"))
                     for realized, licence in _pattern_slots(weights, i, devices):
@@ -939,10 +996,13 @@ class Scanner:
             covered = True
         return gate if covered else None
 
-    def _search(self, skel: Skeleton, gate, trace: bool = False) -> dict[int, tuple]:
+    def _search(self, skel: Skeleton, gate, trace: bool = False, old: Trie | None = None) -> dict[int, tuple]:
         """Pattern index → (licences, weights, devices, trail, ranking cost) of its cheapest
-        reading; the trail, kept only when ``trace``, is what ``readings`` lays out."""
-        trie, devices, n = self.trie, self.devices, len(skel)
+        reading; the trail, kept only when ``trace``, is what ``readings`` lays out.
+        ``old`` is searched in place of the scanner's own patterns."""
+        trie, devices, open_halves, n = self.trie, self.devices, self.inventory.open_halves, len(skel)
+        if old:
+            trie, devices, open_halves = old, replace(devices, initial_long=False), ()
         frontier: list[dict[int, tuple]] = [{} for _ in range(n + 1)]
         frontier[0][0] = (0, "", 0, None, 0)
         hits: dict[int, tuple] = {}
@@ -969,7 +1029,7 @@ class Scanner:
                     if half is not None:
                         offer(nodes, half, path)
             allowed = gate[i] if gate is not None else None
-            for weights, nxt, dev in _moves(skel, i, devices):
+            for weights, nxt, dev in _scanner_moves(skel, i, devices):
                 if allowed is not None and (weights, nxt) not in allowed:
                     continue
                 for realized, licence in _pattern_slots(weights, i, devices):
@@ -987,6 +1047,11 @@ class Scanner:
                                 spilled = trie.spill(node, realized)
                                 if spilled is not None:
                                     offer(frontier[nxt], spilled, path)
+                                clipped = None if licence else trie.clip(node, realized)
+                                if clipped in open_halves:
+                                    offer(frontier[nxt], clipped, (path[0], sofar + LONG, path[2] | FINAL,
+                                                                   (trail, i, nxt, LONG, dev | FINAL) if trace else None,
+                                                                   rank + rank_cost(dev | FINAL)))
                             continue
                         # The last syllable of a hemistich counts long whatever it is.
                         for ch, child in trie.children[node].items():
