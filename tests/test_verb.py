@@ -255,7 +255,7 @@ def test_construction_limits():
 
 
 def test_inventory():
-    assert len(A.stems) == 320 and "برداشتن" not in A.stems.by_infinitive
+    assert len(A.stems) == 327 and "برداشتن" not in A.stems.by_infinitive
     r = Reading("رفت", "رفتن", "رفت", "past", "past", "perfective", "indicative", 3, "sing", "pos")
     assert r.features() == "Tense=Past|Aspect=Perf|Mood=Indicative|Person=3|Number=Sing|Polarity=Pos"
 
@@ -336,7 +336,7 @@ SPOKEN_PRESENT = {
 def test_every_person_of_a_spoken_present(lemma):
     for form in SPOKEN_PRESENT[lemma].split():
         for prefix in ("می", "نمی", "می‌", "نمی‌", "ب", "ن"):
-            if (prefix + form) not in ("می‌دید", "نمی‌دید", "بخوان", "نخوان"):
+            if (prefix + form) not in ("بخوان", "نخوان"):
                 assert lemma in lemmas(prefix + form), prefix + form
 
 
@@ -354,7 +354,7 @@ def test_everyday_spoken_forms(lemma, forms):
 def test_a_spoken_reading_stands_beside_the_formal_ones():
     assert {"بردن", "بریدن", "رفتن"} <= lemmas("بریم") and lemmas("بدم") == {"دمیدن", "دادن"} and lemmas("ندید") == {"دیدن", "دادن"}
     assert any(r.mood == "imperative" and r.lemma == "رفتن" for r in A.analyze("برین").readings)
-    for form, lemma in (("می‌شد", "شدن"), ("می‌دید", "دیدن"), ("می‌بردند", "بردن"), ("بخوان", "خواندن"), ("پسندید", "پسندیدن"), ("می‌خواند", "خواندن"), ("درمی‌آید", "درآمدن")):
+    for form, lemma in (("می‌شد", "شدن"), ("می‌بردند", "بردن"), ("بخوان", "خواندن"), ("پسندید", "پسندیدن"), ("می‌خواند", "خواندن"), ("درمی‌آید", "درآمدن")):
         assert lemmas(form) == {lemma} and not any("colloquial" in r.rules for r in A.analyze(form).readings)
     for token in ("وارد", "بازار", "درباره", "دربار", "وایس", "ناورد"):
         assert not A.analyze(token).readings
@@ -374,6 +374,7 @@ COVERAGE_VERBS = """
 رشتن مانستن شیفتن تاباندن روفتن گریاندن جهاندن فرهیختن انباشتن برشتن
 برافراشتن برآشفتن فرونشستن بازشناختن بازنشستن وابستن وارستن فروماندن برساختن برنوشتن
 بازستاندن فروفرستادن برفکندن فروبردن فراستاندن بازآوردن فروخفتن درافکندن فروافتادن دربردن
+چراندن خیساندن خاراندن ترکاندن خشکاندن غلتاندن
 """.split()
 
 
@@ -580,7 +581,7 @@ def test_whole_groups(text, lemma, parts, tense, aspect, mood, person, voice):
 
 
 @pytest.mark.parametrize("text", ["می‌خواهد بروم", "می‌خواهد رفت", "شاید رفت", "باید روند", "باید بررسی", "شاید نیازی", "می‌تواند نمونه", "می‌توانند بیان",
-                                  "باید نوشته‌ای", "باید باد", "می‌شود برود", "رفتش", "شدت", "ساختش", "نزدش", "بدنش", "چشمم", "دیدنش", "خریدهایش", "بارش", "بازگشتش", "برخوردش", "کشتی‌اش"])
+                                  "باید نوشته‌ای", "باید باد", "می‌شود برود", "شدت", "ساختش", "نزدش", "بدنش", "چشمم", "دیدنش", "خریدهایش", "بارش", "بازگشتش", "برخوردش", "کشتی‌اش"])
 def test_no_whole_group(text):
     assert not groups(*map(A.analyze, text.split()))
 
@@ -591,3 +592,79 @@ def test_groups_keep_the_tenses():
         assert (c,) == constructions(*map(A.analyze, text.split())) and c.parts == tuple(parts.split())
     assert [c.components for c in groups(A.analyze("رفتم"))] == [A.analyze("رفتم").readings]
     assert not groups(A.analyze("باید"), A.analyze("برود"), separator="، ")
+
+
+PERSONS = [(p, n) for n in ("sing", "plur") for p in (1, 2, 3)]
+
+
+@pytest.mark.parametrize("forms,lemma,polarity", [("هسم هسی هس هسیم هسین هسن", "بودن", "pos"), ("نیسم نیسی نیس نیسیم نیسین نیسن", "بودن", "neg")])
+def test_the_spoken_copula(forms, lemma, polarity):
+    for form, person in zip(forms.split(), PERSONS):
+        r, = A.analyze(form).readings
+        assert (r.lemma, r.mood, (r.person, r.number), r.polarity) == (lemma, "indicative", person, polarity) and "colloquial" in r.rules
+    assert {(r.mood, r.person) for f in ("نیستین", "هستین") for r in A.analyze(f).readings if r.mood == "indicative"} == {("indicative", 2)}
+    assert A.analyze("هستن").readings[0].mood == "indicative" and not A.analyze("هسند").readings
+
+
+@pytest.mark.parametrize("form,lemma,aspect,person,number,polarity", [
+    ("رفته‌م", "رفتن", "perfect", 1, "sing", "pos"), ("دیده‌یم", "دیدن", "perfect", 1, "plur", "pos"),
+    ("گفته‌ین", "گفتن", "perfect", 2, "plur", "pos"), ("خورده‌ید", "خوردن", "perfect", 2, "plur", "pos"), ("نیومده‌ن", "آمدن", "perfect", 3, "plur", "neg"),
+    ("برگشته‌م", "برگشتن", "perfect", 1, "sing", "pos"), ("می‌گفته‌ی", "گفتن", "imperfective_perfect", 2, "sing", "pos"),
+    ("میرفته‌م", "رفتن", "imperfective_perfect", 1, "sing", "pos"), ("نمیدیده‌ن", "دیدن", "imperfective_perfect", 3, "plur", "neg"),
+    ("میرفته‌ام", "رفتن", "imperfective_perfect", 1, "sing", "pos"),
+])
+def test_the_spoken_perfect(form, lemma, aspect, person, number, polarity):
+    assert (lemma, aspect, person, number, polarity) in {(r.lemma, r.aspect, r.person, r.number, r.polarity) for r in A.analyze(form).readings}
+
+
+def test_the_simple_past_is_not_also_the_perfect():
+    assert {r.aspect for f in ("رفتم", "رفتین", "دیدن") for r in A.analyze(f).readings} == {"perfective"}
+
+
+@pytest.mark.parametrize("token", ["رفته‌ی", "گفته‌ی", "شده‌ی", "نگفته‌ی", "برگشته‌ی", "خانه‌م", "برفهای", "گندم", "بگندم", "ترکانی", "غلتانی", "چرانی",
+                                   "داش", "داشی", "داشم", "رف", "نرفم", "نداشه", "خواهه", "آمدش", "نبودش", "مردش", "نشستش", "شستش", "آتش", "ارتش", "خدمتش", "کشتش", "خورش"])
+def test_what_is_no_spoken_verb(token):
+    assert not A.analyze(token).readings
+
+
+@pytest.mark.parametrize("form,lemma,aspect", [("رفتش", "رفتن", "perfective"), ("اومدش", "آمدن", "perfective"), ("نیومدش", "آمدن", "perfective"),
+                                               ("می‌رفتش", "رفتن", "imperfective"), ("نمیومدش", "آمدن", "imperfective")])
+def test_sh_for_the_subject(form, lemma, aspect):
+    r, = A.analyze(form).readings
+    assert (r.lemma, r.tense, r.aspect, r.person, r.number) == (lemma, "past", aspect, 3, "sing") and "subject_sh" in r.rules
+    assert [c.parts for c in groups(A.analyze(form))] == [("verb",)]
+
+
+def test_sh_on_a_verb_with_an_object_stays_the_object():
+    assert not A.analyze("می‌بردش").readings and {c.parts for c in groups(A.analyze("می‌بردش"))} == {("verb", "object")}
+
+
+def test_mi_did_is_seeing_then_giving():
+    for form in ("می‌دید", "نمی‌دید", "میدید"):
+        assert [(r.lemma, r.person, r.number) for r in A.analyze(form).readings] == [("دیدن", 3, "sing"), ("دادن", 2, "plur")]
+
+
+@pytest.mark.parametrize("text,lemma,kind,person,number", [
+    ("دیده باشه", "دیدن", "perfect_subjunctive", 3, "sing"), ("نرفته باشین", "رفتن", "perfect_subjunctive", 2, "plur"), ("گفته باشن", "گفتن", "perfect_subjunctive", 3, "plur"),
+    ("خورده بودین", "خوردن", "past_perfect", 2, "plur"), ("خریده بودن", "خریدن", "past_perfect", 3, "plur"), ("گفته نبودن", "گفتن", "past_perfect", 3, "plur"),
+    ("شنیده بوده‌م", "شنیدن", "remote_past_perfect", 1, "sing"), ("اومده بوده", "آمدن", "remote_past_perfect", 3, "sing"), ("دیده بوده‌ی", "دیدن", "remote_past_perfect", 2, "sing"),
+    ("خواهین رفت", "رفتن", "future", 2, "plur"), ("نخواهن گفت", "گفتن", "future", 3, "plur"), ("دیده شده‌م", "دیدن", "passive", 1, "sing"),
+    ("داشم می‌رفتم", "رفتن", "progressive", 1, "sing"), ("داش می‌گفت", "گفتن", "progressive", 3, "sing"), ("داشن می‌اومدن", "آمدن", "progressive", 3, "plur"),
+    ("داشتش میومد", "آمدن", "progressive", 3, "sing"), ("داشت میرف", "رفتن", "progressive", 3, "sing"),
+])
+def test_spoken_tenses_of_two_words(text, lemma, kind, person, number):
+    assert (lemma, kind, person, number) in {(c.lemma, c.construction, c.person, c.number) for c in constructions(*map(A.analyze, text.split()))}
+
+
+@pytest.mark.parametrize("text", ["بسته بودن", "وابسته نبودن", "داشم می‌رفتی", "خانه باشه"])
+def test_what_is_no_spoken_tense(text):
+    assert not constructions(*map(A.analyze, text.split()))
+
+
+def test_a_spoken_perfect_after_bayad():
+    assert {c.parts for c in groups(*map(A.analyze, "باید رفته باشه".split()))} == {("modal", "verb", "perfect")}
+
+
+@pytest.mark.parametrize("form", "می‌گندد گندید گندیده می‌گنده بگندد".split())
+def test_gandidan(form):
+    assert lemmas(form) == {"گندیدن"} and lemmas("بگند") == {"گفتن"}

@@ -25,9 +25,12 @@ PAST_ENDINGS = {"م": (1, "sing"), "ی": (2, "sing"), "": (3, "sing"), "یم": (
 COPULA = {"ام": (1, "sing"), "ای": (2, "sing"), "است": (3, "sing"), "ایم": (1, "plur"), "اید": (2, "plur"), "اند": (3, "plur")}
 SPOKEN_PRESENT = {**PRESENT_ENDINGS, "ه": (3, "sing"), "ین": (2, "plur"), "ن": (3, "plur")}
 SPOKEN_PAST = {**PAST_ENDINGS, "ین": (2, "plur"), "ن": (3, "plur")}
+SPOKEN_PERFECT = {**COPULA, **{e: v for e, v in SPOKEN_PAST.items() if e not in ("", "ند")}}  # رفته‌م، رفته‌ین
 # The copula and its negative; هست + ending is the present of بودن.
 COPULAS = {"است": (3, "sing", "pos"), "هست": (3, "sing", "pos"), "نیست": (3, "sing", "neg"),
            **{"نیست" + e: (*v, "neg") for e, v in PRESENT_ENDINGS.items() if e != "د"}}
+SPOKEN_COPULAS = {stem + e: (*v, polarity) for stem, polarity in (("هس", "pos"), ("نیس", "neg"), ("نیست", "neg"))
+                  for e, v in SPOKEN_PAST.items() if e != "ند" and stem + e not in COPULAS}
 
 # A bare present stem is an imperative or a noun, never a finite verb, except
 # the impersonal می‌توان, بتوان, نتوان, which has no personal subject.
@@ -35,6 +38,10 @@ IMPERSONAL = frozenset({"توان"})
 # The verbs a bare spoken present in ه، ن or ین is read for (کار کنه، دارن، باشین); after any other stem it is
 # likely another word (نامه، درون، پایین).
 LIGHT = frozenset("کردن شدن داشتن بودن دادن زدن گرفتن خوردن آمدن".split())
+# After these ـش stands for the subject (رفتش); آمدش, نبودش and مردش are likelier nouns.
+SUBJECT_SH = frozenset("رفت نرفت اومد نیومد شد نشد افتاد نیفتاد بود".split())
+# Forms of a verb that are other words, or بگویند as it is said.
+HOMOGRAPHS = {**dict.fromkeys("گندم گندی بگندم بگند نگند".split(), "گندیدن"), "ترکانی": "ترکاندن", "غلتانی": "غلتاندن", "چرانی": "چراندن"}
 # The prefix inside spoken ایستادن: وایمیسه، واینسا.
 STAND = re.compile(rf"وا(?:ی{ZWNJ}?)?(ن?می{ZWNJ}?|ن)(?=ست?)")
 STAND_IMPERATIVES = {"وایسا": "وایس", "وایستا": "وایست"}
@@ -221,10 +228,9 @@ class Analyzer:
             found = self.analyze(plain)
             readings = tuple(r for r in found.readings if fits(token, r))
             return replace(found, readings=readings, abstention=None if readings else "unknown_stem")
-        if token in COPULAS:
-            person, number, polarity = COPULAS[token]
-            return Analysis(token, (Reading(token, "بودن", "هست", "present", "present", None, "indicative", person, number,
-                                            polarity, rules=("copula",)),))
+        for copulas, rules in ((COPULAS, ("copula",)), (SPOKEN_COPULAS, ("copula", "colloquial"))):
+            if token in copulas:
+                return Analysis(token, (Reading(token, "بودن", "هست", "present", "present", None, "indicative", *copulas[token], rules=rules),))
         if token == "باد":  # زنده باد
             return Analysis(token, (Reading(token, "بودن", "باش", "present", "present", None, "subjunctive", 3, "sing", "pos",
                                             rules=("optative",)),))
@@ -244,14 +250,19 @@ class Analyzer:
                         for r in self._analyze(form, spoken).readings]
             if readings:
                 return self._with_homographs(token, readings)
+        if token.endswith("ش"):
+            readings = tuple(replace(r, token=token, rules=tuple(dict.fromkeys((*r.rules, "colloquial", "subject_sh"))))
+                             for r in self.analyze(token[:-1]).readings if r.lemma in INTRANSITIVE and (r.tense, r.person, r.number) == ("past", 3, "sing")
+                             and (r.aspect == "imperfective" or token[:-1] in SUBJECT_SH))
+            return Analysis(token, readings, None if readings else found.abstention)
         return found
 
     def _with_homographs(self, token: str, readings) -> Analysis:
         """With the readings a form has from the colloquial stem of another verb: بریم is ببریم and برویم.
-        The spoken verb comes first (بریم، بدم، پاشم), but after a formal past (ندید، برید); می‌دید is only the past."""
+        The spoken verb comes first (بریم، بدم، پاشم), but after a formal past (ندید، برید، می‌دید)."""
         lemmas = {r.lemma for r in readings}
         past = any(r.tense == "past" and r.lemma != "ریدن" for r in readings)
-        more = () if past and ZWNJ in token or token.endswith("ند") else [
+        more = () if token.endswith("ند") else [
             replace(r, token=token, rules=(*r.rules, *(("zwnj_missing",) if form != token else ()), "colloquial"))
             for form in (token, *self._unjoined(token)) for r in self._analyze(form, True).readings
             if r.lemma not in lemmas and r.tense == "present" and (r.base_lemma or r.lemma) in ("رفتن", "دادن", "شدن")
@@ -260,12 +271,12 @@ class Analyzer:
 
     @staticmethod
     def _unjoined(token: str):
-        if ZWNJ in token:
-            return
         for prefix in (NEG_MI, MI):
-            if token.startswith(prefix) and len(token) > len(prefix) + 1:
+            if token.startswith(prefix) and token[len(prefix):][:1] != ZWNJ and len(token) > len(prefix) + 1:
                 yield prefix + ZWNJ + token[len(prefix):]
                 break
+        if ZWNJ in token:
+            return
         for copula in sorted(COPULA, key=len, reverse=True):
             head = token[:-len(copula)]
             if token.endswith(copula) and copula != "است" and head.endswith("ه") and len(head) > 2:
@@ -275,7 +286,8 @@ class Analyzer:
         if spoken and (stand := STAND.match(token)):
             token = stand[1] + (ZWNJ if stand[1].endswith("می") else "") + "وای" + token[stand.end():]
         readings = [r for polarity, aspect, mood, body in self._prefixes(token)
-                    for r in self._body(token, body, polarity, aspect, mood, prefixed=body != token, spoken=spoken)]
+                    for r in self._body(token, body, polarity, aspect, mood, prefixed=body != token, spoken=spoken)
+                    if r.lemma != HOMOGRAPHS.get(token)]
         readings += self._compounds(token, spoken)
         if readings:
             readings = list(dict.fromkeys(readings))
@@ -338,14 +350,15 @@ class Analyzer:
         lookup = _epenthetic if prefixed and aspect is None and not spoken else plain
         if ZWNJ in body:  # the perfect: رفته‌ام
             head, _, tail = body.rpartition(ZWNJ)
-            if tail in COPULA and head.endswith("ه"):
+            persons = SPOKEN_PERFECT if spoken else COPULA
+            if tail in persons and head.endswith(("ته", "ده")) and (tail != "ی" or aspect):  # رفته‌ی alone is likelier the ezafe
                 for stem, verb in lookup(past, head[:-1]):
                     yield Reading(token, verb.infinitive, stem, "past", "past",
                                   "imperfective_perfect" if aspect == "imperfective" else "perfect",
-                                  mood, *COPULA[tail], polarity, "finite" if aspect == "imperfective" else None,
+                                  mood, *persons[tail], polarity, "finite" if aspect == "imperfective" else None,
                                   rules=("perfect",))
             return
-        if body.endswith("ه") and (aspect == "imperfective" or (aspect is None and mood == "indicative")):
+        if body.endswith(("ته", "ده")) and (aspect == "imperfective" or (aspect is None and mood == "indicative")):
             for stem, verb in lookup(past, body[:-1]):
                 yield Reading(token, verb.infinitive, stem, "past", "past",
                               "imperfective_perfect" if aspect else "perfect", mood, None, None, polarity,
@@ -353,6 +366,8 @@ class Analyzer:
         if mood != "subjunctive":  # ب does not attach to a past stem
             for written, ending in _split_ending(body, past_endings):
                 for stem, verb in lookup(past, written):
+                    if stem == "رف" and ending:  # the ت comes back before a vowel
+                        continue
                     yield Reading(token, verb.infinitive, stem, "past", "past", aspect or "perfective",
                                   "indicative", *past_endings[ending], polarity)
         for written, ending in _split_ending(body, present_endings):
@@ -361,13 +376,14 @@ class Analyzer:
                     continue
                 if (verb.infinitive, stem) in self.colloquial and ending == ("ند" if stem[-1] == "ا" else "د" if len(stem) == 1 else None):
                     continue  # می‌خواند and می‌شد are other forms: they say میخوان and میشه
-                if spoken and ending in ("ه", "ن", "ین") and not prefixed and not bare_imperative and verb.infinitive not in LIGHT:
+                full = stem in ("خواه", "هست") and ending in ("ن", "ین")  # خواهن دید and هستن are indicative
+                if spoken and ending in ("ه", "ن", "ین") and not prefixed and not bare_imperative and verb.infinitive not in LIGHT and not full:
                     continue
                 # A stem with a glide alternate takes it before ی: می‌گوید is گوی+د, not گو+ید.
                 if not _stem_allowed(stem, verb.present, prefixed=prefixed) or (
                         ending.startswith("ی") and stem + "ی" in verb.present):
                     continue
-                if not (spoken and aspect is None and mood == "indicative" and verb.infinitive != "داشتن"):  # spoken: کنه is only a subjunctive
+                if not (spoken and aspect is None and mood == "indicative" and verb.infinitive != "داشتن" and not full):  # spoken: کنه is only a subjunctive
                     yield Reading(token, verb.infinitive, stem, "present", "present", aspect, mood,
                                   *present_endings[ending], polarity)
                 if aspect is None and mood == "indicative" and polarity == "pos" and not prefixed:
@@ -465,19 +481,26 @@ class Construction:
 
 def _auxiliaries():
     forms = {form: ("perfect", "indicative", p, n, "pos") for form, (p, n) in COPULA.items()}
-    for ending, (p, n) in PAST_ENDINGS.items():
+    for ending, (p, n) in SPOKEN_PAST.items():
         forms["نیست" + ending] = ("perfect", "indicative", p, n, "neg")
         for prefix, polarity in (("", "pos"), ("ن", "neg")):
             forms[prefix + "بود" + ending] = ("past_perfect", "indicative", p, n, polarity)
     for prefix, polarity in (("", "pos"), ("ن", "neg")):
+        forms[prefix + "بوده"] = ("remote_past_perfect", "indicative", 3, "sing", polarity)
+        forms[prefix + "بوده" + ZWNJ + "ی"] = ("remote_past_perfect", "indicative", 2, "sing", polarity)
         forms[prefix + "باش"] = ("perfect_imperative", "imperative", 2, "sing", polarity)
-        for ending, (p, n) in PRESENT_ENDINGS.items():
+        for ending, (p, n) in SPOKEN_PRESENT.items():
             forms[prefix + "باش" + ending] = ("perfect_subjunctive", "subjunctive", p, n, polarity)
     return forms
 
 
 AUXILIARIES = _auxiliaries()
-
+# Before بودن these make an infinitive (بسته بودن), not "they had".
+ADJECTIVES = frozenset("""آغشته بایسته آلوده کوفته پیراسته برساخته گسسته شایسته فشرده فرسوده آسوده پیچیده آشفته بازنشسته افسرده بسته پسندیده گسترده نهفته خمیده
+    آراسته برافراشته آفریده زاده مرده پوشیده بریده برآمده شکسته شناخته آزموده وابسته آمیخته چسبیده گذشته پیوسته برگزیده آویخته ریخته پراکنده""".split())
+# داشم می‌رفتم; alone these are داش, "brother".
+SPOKEN_PROGRESSIVE = {form: (Reading(form, "داشتن", "داش", "past", "past", "perfective", "indicative", *v, "pos", rules=("colloquial",)),)
+                      for form, v in (*(("داش" + e, v) for e, v in SPOKEN_PAST.items() if e != "ند"), ("داشتش", (3, "sing")))}
 
 # داشتن before a verb of the same person, by its own tense and aspect: the aspect of that verb.
 PROGRESSIVE = {("present", None): "imperfective", ("past", "perfective"): "imperfective", ("past", "perfect"): "imperfective_perfect"}
@@ -521,10 +544,10 @@ def constructions(*words: Analysis, separator: str = " ") -> tuple[Construction,
     for head in left.readings:
         if head.verb_form != "participle":
             continue
-        if aux := AUXILIARIES.get(right.token):
+        if (aux := AUXILIARIES.get(right.token)) and not (right.token in ("بودن", "نبودن") and left.token in ADJECTIVES):
             kind, mood, person, number, polarity = aux
             add(head, None, kind, "past", head.aspect, mood, person, number, polarity)
-            if right.token in ("باشید", "نباشید"):
+            if right.token in ("باشید", "نباشید", "باشین", "نباشین"):
                 add(head, None, "perfect_imperative", "past", head.aspect, "imperative", 2, "plur", polarity)
         for aux in plain:
             if head.aspect == "perfect" and (aux.lemma in ("شدن", "گردیدن") or aux.lemma == "گشتن" and aux.tense != "present"):
@@ -533,7 +556,7 @@ def constructions(*words: Analysis, separator: str = " ") -> tuple[Construction,
         for aux in simple:
             if aux.lemma == "بودن" and aux.aspect == "perfect":
                 add(head, aux, "remote_past_perfect", "past", head.aspect, "indicative", aux.person, aux.number, aux.polarity)
-    for aux in left.readings:
+    for aux in left.readings or SPOKEN_PROGRESSIVE.get(left.token, ()):
         if aux.lemma == "داشتن" and aux.mood == "indicative" and aux.polarity == "pos":
             for head in simple:
                 if (head.tense == aux.tense and head.aspect == PROGRESSIVE.get((aux.tense, aux.aspect), "") and head.mood == "indicative"

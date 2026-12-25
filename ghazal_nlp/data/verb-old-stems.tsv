@@ -1,5 +1,5 @@
 # Verbs and stems that verb-stems.tsv lacks, read by verb_old only: infinitive, past stem, present stem ("-" where today's verb has it or the form is another word's, می‌زارم), flags.
-# "living" marks a verb still in use; it is here because its stem is also a common word (گندم، ترشی). "word": the past itself is a common adjective (سخت).
+# "living" marks a verb still in use; it is here because its stem is also a common word (ترشی). "word": the past itself is a common adjective (سخت).
 # A verb of today's has here its other old past (آورید for آورد) or present (زیو).
 # Checked against Khanlari, Tarikh-e zaban-e farsi, vol. 2, and Sadeghi, Masael-e tarikhi-ye zaban-e farsi and Takvin-e zaban-e farsi.
 آشوفتن	آشوفت	-
@@ -96,7 +96,6 @@
 چلاندن	چلاند	چلان	living
 چلانیدن	چلانید	چلان	living
 چپیدن	چپید	چپ	living
-گندیدن	گندید	گند	living
 گواردن	گوارد	گوار	living
 گواریدن	گوارید	گوار	living
 گوزیدن	گوزید	گوز	living

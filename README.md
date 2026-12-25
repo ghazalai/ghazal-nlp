@@ -330,13 +330,14 @@ ghazal-nlp rhyme-eval poems.jsonl [--misses 20]
 ### `verb`: verb analysis and generation
 
 Every reading of a verb token: tense, aspect, mood, person, number, polarity,
-participles and perfects. It knows 320 verbs and 124 separable preverb pairs
+participles and perfects. It knows 327 verbs and 124 separable preverb pairs
 (بر، در، باز، وا، فرو، سر، فرا، ور، پیش، پس، پا), the copula, and spoken forms (میشه، کنه،
-اومدم، نمیدونم). It abstains on a stem it doesn't know.
+اومدم، نمیدونم، هسم، رفته‌م، رفتش). It abstains on a stem it doesn't know, and on
+رفته‌ی: it could be "you've gone", but it's nearly always the ezāfe.
 Vowel marks are fine, and have to fit the verb: کُنَم is read, کُردی isn't کردن.
 `constructions` reads tenses of two to four words (رفته بود، خواهد رفت، گفته شد،
-دارم می‌روم، رفته بوده‌ام، باید گفت، دیده شده بوده است), and
-`conjugate` builds any form.
+دارم می‌روم، رفته بوده‌ام، باید گفت، دیده شده بوده است), spoken ones too
+(رفته باشه، داشم می‌رفتم), and `conjugate` builds any form.
 
 ```python
 from ghazal_nlp import verb
@@ -349,11 +350,11 @@ Tested on every VERB and AUX word in the UD Persian treebanks:
 | | Seraji | PerDT | iPerUDT (informal) |
 |---|---:|---:|---:|
 | verbs | 17,680 | 72,817 | 8,911 |
-| analysed | 97.4% | 97.5% | 89.2% |
+| analysed | 97.4% | 97.6% | 89.2% |
 | features agree, when analysed | 99.5% | 98.9% | 97.9% |
 | features and mood agree, where mood is marked | 98.6% | 90.5% | 95.1% |
 | readings per analysed verb | 1.46 | 1.57 | 1.40 |
-| می‌ and نمی‌ forms analysed | 99.9% | 99.5% | 99.6% |
+| می‌ and نمی‌ forms analysed | 99.9% | 99.6% | 99.6% |
 
 Most of what's left are pieces the treebanks split off a word (ست، ند، کن)
 and, in iPerUDT, a spoken ه written apart. None of the treebanks marks aspect.
