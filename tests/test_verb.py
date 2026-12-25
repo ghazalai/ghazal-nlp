@@ -635,6 +635,21 @@ def test_sh_for_the_subject(form, lemma, aspect):
     assert [c.parts for c in groups(A.analyze(form))] == [("verb",)]
 
 
+@pytest.mark.parametrize("text,polarity", [("کلیدت توی کیف هستش", "pos"), ("برادرم امروز اینجا نیستش", "neg")])
+def test_sh_after_the_copula(text, polarity):
+    *_, last = map(A.analyze, text.split())
+    r, = last.readings
+    assert (r.lemma, r.tense, r.mood, r.person, r.number, r.polarity) == ("بودن", "present", "indicative", 3, "sing", polarity)
+    assert {"colloquial", "subject_sh"} <= set(r.rules)
+    assert [(c.lemma, c.polarity, c.parts) for c in groups(last)] == [("بودن", polarity, ("verb",))]
+    assert not groups(A.analyze("رفته"), last) and not groups(A.analyze("باید"), last)
+
+
+@pytest.mark.parametrize("token", "دستش پشتش گفتش استش هستمش نیستمش هستشم".split())
+def test_what_only_looks_like_the_copula_with_sh(token):
+    assert not A.analyze(token).readings
+
+
 def test_sh_on_a_verb_with_an_object_stays_the_object():
     assert not A.analyze("می‌بردش").readings and {c.parts for c in groups(A.analyze("می‌بردش"))} == {("verb", "object")}
 

@@ -38,8 +38,8 @@ IMPERSONAL = frozenset({"توان"})
 # The verbs a bare spoken present in ه، ن or ین is read for (کار کنه، دارن، باشین); after any other stem it is
 # likely another word (نامه، درون، پایین).
 LIGHT = frozenset("کردن شدن داشتن بودن دادن زدن گرفتن خوردن آمدن".split())
-# After these ـش stands for the subject (رفتش); آمدش, نبودش and مردش are likelier nouns.
-SUBJECT_SH = frozenset("رفت نرفت اومد نیومد شد نشد افتاد نیفتاد بود".split())
+# After these ـش stands for the subject (رفتش، هستش); آمدش, نبودش and مردش are likelier nouns.
+SUBJECT_SH = frozenset("رفت نرفت اومد نیومد شد نشد افتاد نیفتاد بود هست نیست".split())
 # Forms of a verb that are other words, or بگویند as it is said.
 HOMOGRAPHS = {**dict.fromkeys("گندم گندی بگندم بگند نگند".split(), "گندیدن"), "ترکانی": "ترکاندن", "غلتانی": "غلتاندن", "چرانی": "چراندن"}
 # The prefix inside spoken ایستادن: وایمیسه، واینسا.
@@ -252,8 +252,8 @@ class Analyzer:
                 return self._with_homographs(token, readings)
         if token.endswith("ش"):
             readings = tuple(replace(r, token=token, rules=tuple(dict.fromkeys((*r.rules, "colloquial", "subject_sh"))))
-                             for r in self.analyze(token[:-1]).readings if r.lemma in INTRANSITIVE and (r.tense, r.person, r.number) == ("past", 3, "sing")
-                             and (r.aspect == "imperfective" or token[:-1] in SUBJECT_SH))
+                             for r in self.analyze(token[:-1]).readings if r.lemma in INTRANSITIVE and (r.person, r.number) == (3, "sing")
+                             and ((r.tense, r.aspect) == ("past", "imperfective") or token[:-1] in SUBJECT_SH))
             return Analysis(token, readings, None if readings else found.abstention)
         return found
 
