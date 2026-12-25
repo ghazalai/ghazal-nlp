@@ -50,3 +50,5 @@ def test_metre_list():
     assert len(rows) == 788 and len({r[1] for r in rows}) == 788
     assert all(set(r[1]) <= {"u", "-"} and int(r[2]) == len(r[1]) and r[6] for r in rows)
     assert set(metres()) <= {r[1] for r in rows}
+    at = {r[1]: (r[3], r[6], r[7]) for r in rows}
+    assert at["uu---uu---"] == ("5", "khanlari-1367", "229") and at["uu--uu---"] == ("", "tabibzadeh-1401", "241")
