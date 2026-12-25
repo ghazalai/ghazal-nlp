@@ -168,6 +168,8 @@ def _participle(form: str) -> bool:
 
 
 def _word(bare: str) -> bool:
+    if any(r.person == 1 and r.preverb and _key(r) in _listed() for r in _finite(bare)):  # فراکردم, though فراکرد is a word
+        return False
     words, by_past = _words(), analyzer().stems.by_past
     stem = re.sub("(یمی?|ید|ندی?)$", "", bare)
     if not {bare, stem} & words and (by_past.get(stem) and stem != bare or any(by_past.get(stem.removeprefix(p)) for p in ("ب", *_old().preverbs) if stem.startswith(p))):  # برفت is not برف + ت
