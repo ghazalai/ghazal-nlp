@@ -56,6 +56,7 @@ ZWNJ = "‌"
 VOWELS = FATHA + DAMMA + KASRA
 TANWIN = re.compile("ا?([ًٌٍ])(ّ?)ا?")
 HE_YE = re.compile("ه\u200cی\u0650?(?![\\w\u200c\u064b-\u0652\u0670])")  # ه‌ی, the same written ezāfe as هٔ
+ALLAH = re.compile("لل[\u064b-\u0652\u0670]+ه(?![\\w\u200c\u064b-\u0652\u0670])")  # اللّه, its shadda is in the reading
 YE = "\u06e7"  # its ی, kept as a mark on the ه
 READABLE = frozenset(VOWELS + SUKUN + SHADDA + HAMZA + YE)
 
@@ -165,7 +166,7 @@ def prepare(line: str, *, marks: Marks | None = None) -> Skeleton:
     if marks is not None:
         text = text.replace("ۀ", "ه" + HAMZA)
         text = TANWIN.sub(lambda m: m[2] + VOWELS["ًٌٍ".index(m[1])] + "ن", text)
-    text = text.translate(FOLD)
+    text = ALLAH.sub("لله", text.translate(FOLD))
     kept: list[str] = []
     on: list[str] = []
     for ch in text:
@@ -404,17 +405,40 @@ def _moves(skel: Skeleton, i: int, devices: Devices):
                 yield weights, nxt, dev
 
 
+CLOSED = frozenset("سعی نهی نفی وحی بغی رمی مشی نعی سبی هدی جدی ظبی محو نحو لغو عفو سهو حشو جزو عضو هجو دلو صحو حذو بدو غزو کفو سرو مرو نشو حلو ذرو رءی لهو صفو سقی وعی".split())
+
+
 def _scanner_moves(skel: Skeleton, i: int, devices: Devices):
     """``_moves`` less what ``aruz_model`` has counted otherwise: after a vowel the و of «غمگنی و» is no ezāfe, a
     و or ی after a written fatha (نَو، پَی) is never short, and the و of تویی and دویی is short as in تو and دو."""
     word = skel.words[skel.word[i]]
     vav = word == "و" and i and skel.chars[i - 1] in "اآویه"
     to = skel.initial[i] and word.startswith(("تویی", "دویی", "توءی", "دوءی"))
+    if word.endswith("لله"):  # al-lāh or al-lah, the alef not written
+        end = i
+        while end + 1 < len(skel) and skel.word[end + 1] == skel.word[i]:
+            end += 1
+        join = end - 4 if end > 3 and skel.chars[end - 3] == "ا" and skel.word[end - 4] == skel.word[end] else end - 3
+        if i == end:
+            yield from ((SHORT, end + 1, EZAFE), (LONG, end + 1, EZAFE | EZAFE_LONG), *(m for m in _moves(skel, i, devices) if m[1] > end + 1))
+        elif i == end - 1:
+            yield from ((LONG + SHORT, end + 1, 0), (LONG, end + 1, 0), (LONG, end, 0), (SHORT, end, 0))
+        elif i == join or word == "لله":  # al, bel, dol, rel
+            yield LONG, end - 1, 0
+        elif i < join:
+            yield from (m for m in _moves(skel, i, devices) if m[1] <= join)
+        return
     for weights, nxt, dev in _moves(skel, i, devices):
         if dev & SHORTEN and skel.marks and any(skel.chars[j] in "وی" and FATHA in skel.marks[j - 1] for j in range(i + 1, nxt)):
             continue
         if to and nxt == i + 2:
             dev &= ~SHORTEN
+        if nxt - i > 2 and skel.chars[nxt - 1] in "وی" and skel.word[nxt - 1] == skel.word[nxt - 3] and skel.chars[nxt - 3] in "اآوی" and skel.chars[nxt - 2] not in "اآ":
+            continue  # «دار» and ی are two syllables
+        if nxt - i > 2 and skel.chars[nxt - 1] in "وی" and skel.word[nxt - 1] == skel.word[nxt - 3] and skel.chars[nxt - 2] not in "اآوی" and skel.chars[nxt - 3] not in "اآوی" and "".join(skel.chars[nxt - 3:nxt]) not in CLOSED:
+            continue  # رسی is two syllables, سعی one
+        if dev & FINAL_E and word in ("مده", "بده", "نده", "منه", "بنه"):  # their ه is a consonant
+            dev &= ~FINAL_E
         yield weights, nxt, dev & ~EZAFE if vav else dev
 
 
@@ -1023,7 +1047,7 @@ class Scanner:
             # An editor's mark on the word outranks the lexicon.
             if not eligible[wid] or (skel.marks and any(skel.marks[start:end])):
                 continue
-            allowed = self.lexicon.allowed.get(skel.words[wid])
+            allowed = None if skel.words[wid].endswith("لله") else self.lexicon.allowed.get(skel.words[wid])
             cuts = allowed and _word_cuts(skel.words[wid], allowed, self.devices)
             if not cuts:
                 continue
@@ -1075,10 +1099,14 @@ class Scanner:
                     continue
                 for realized, licence in _pattern_slots(weights, i, devices):
                     extra = line_cost(dev) + COST[licence]
+                    if dev & SHORTEN and nxt < n and skel.word[nxt] == skel.word[nxt - 1] and skel.chars[nxt] not in "اآوی":
+                        extra += 1  # a long vowel is short before a vowel (Najafi)
                     for node, (cost, sofar, mask, trail, rank) in nodes.items():
                         if licence and _slot_blocked(licence, trie.depth[node], devices):
                             continue
-                        path = (cost + extra, sofar + realized, mask | dev | licence,
+                        if licence == EBDAL and mask >> 25 and node not in trie.closing:  # two already
+                            continue
+                        path = (cost + extra, sofar + realized, (mask | dev | licence) + ((licence == EBDAL and node not in trie.closing) << 24),
                                 (trail, i, nxt, realized, dev | licence) if trace else None, rank + rank_cost(dev | licence))
                         landed = trie.land(node, realized, licence)
                         if landed is not None:

@@ -94,7 +94,8 @@ def test_costs_rank_readings(small):
     s = Scanner(inventory=small).scan("الا ای آهوی وحشی کجایی")
     costs = dict(s.candidates)
     assert len(costs) > len(s.metres) and s.licences == min(costs[m] for m in s.metres)
-    assert costs[DOBEYTI] == 0 < costs[SHAHNAMEH] and s.metres == (DOBEYTI,)
+    assert costs[DOBEYTI] == 0 < min(c for m, c in costs.items() if m != DOBEYTI) and s.metres == (DOBEYTI,)
+    assert SHAHNAMEH not in costs  # «وحشی» is two syllables, so the line no longer fits it at any cost
     assert aruz.COST[aruz.FINAL] == 0 and aruz.COST[aruz.EBDAL] == 1
 
 
