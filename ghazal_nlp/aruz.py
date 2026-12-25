@@ -55,7 +55,7 @@ FATHA, DAMMA, KASRA, SUKUN, SHADDA, HAMZA = "َ", "ُ", "ِ", "ْ", "ّ", "ٔ"
 ZWNJ = "‌"
 VOWELS = FATHA + DAMMA + KASRA
 TANWIN = re.compile("ا?([ًٌٍ])(ّ?)ا?")
-HE_YE = re.compile("ه\u200cی\u0650?(?![\\w\u200c])")  # ه‌ی, the same written ezāfe as هٔ
+HE_YE = re.compile("ه\u200cی\u0650?(?![\\w\u200c\u064b-\u0652\u0670])")  # ه‌ی, the same written ezāfe as هٔ
 YE = "\u06e7"  # its ی, kept as a mark on the ه
 READABLE = frozenset(VOWELS + SUKUN + SHADDA + HAMZA + YE)
 

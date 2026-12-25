@@ -407,6 +407,7 @@ def test_he_ye_is_the_written_ezafe():
     assert (s.candidates, s.costs) == (hamze.candidates, hamze.costs)
     assert {"".join(y.letters for y in r.syllables) for r in scan.readings(line)} == {"سلسلهیمویدوستحلقهیدامبلاست"}
     assert prepare("خانه‌ای").chars == tuple("خانهای")
+    assert prepare("بِه‌یَک", marks=aruz.Marks()).chars == tuple("بهیک")  # a ی with its own vowel is a letter
 
 
 def test_a_closing_falan_ranks_as_a_usual_form():
