@@ -373,6 +373,22 @@ def test_a_common_metre_wins_among_equals():
     assert aruz.winners({rare: 2, common: 1}, costs, 2, {rare: 8, common: 5503}) == [rare]
 
 
+def test_a_line_alone_names_the_commoner_metre_first():
+    line, rare = "به نام خداوند جان و خرد", "مفعول مفاعیل فاعلن"
+    entry = lambda label, poems: MetreEntry(label, pattern_for_label(label), "arkan", poems)
+    first = lambda *poems: Scanner(inventory=Inventory(map(entry, (SHAHNAMEH, rare), poems))).scan(line)
+    common, turned = first(4000, 10), first(10, 4000)
+    assert common.metres == (SHAHNAMEH, rare) and common.prior and common.patterns[0] == pattern_for_label(SHAHNAMEH)
+    assert turned.metres == (rare,) and not turned.prior
+    assert common.licences == turned.licences == 0 < dict(common.candidates)[SHAHNAMEH]
+    assert common.candidates == turned.candidates and common.costs == turned.costs
+
+
+def test_a_rare_metre_that_fits_better_stays_first():
+    s = aruz.scanner().scan("گر تیغ بارد در کوی آن ماه")
+    assert s.metres == ("مستفعلن فع مستفعلن فع (متقارب مثمن اثلم)",) and not s.prior
+
+
 def test_short_by_nature_and_the_final_e():
     scan = aruz.scanner(lexicon=False)
     costs = lambda line: {m: c for m, c in scan.scan(line).candidates}
@@ -382,6 +398,30 @@ def test_short_by_nature_and_the_final_e():
     assert ("u", ()) in moves("چو") and ("-", ("cho_lengthening",)) in moves("چو")
     assert ("u", ()) in moves("تو") and ("-", ()) in moves("تو")
     assert ("-", ("final_e_lengthening",)) in moves("که") and ("-", ()) in moves("ده")
+
+
+def test_he_ye_is_the_written_ezafe():
+    scan, line = aruz.scanner(), "سلسله‌ی موی دوست حلقه‌ی دام بلاست"
+    s, hamze = scan.scan(line), scan.scan(line.replace("‌ی", "ٔ"))
+    assert s.metres[0] == "مفتعلن فاعلن مفتعلن فاعلن (منسرح مطوی مکشوف)"
+    assert (s.candidates, s.costs) == (hamze.candidates, hamze.costs)
+    assert {"".join(y.letters for y in r.syllables) for r in scan.readings(line)} == {"سلسلهیمویدوستحلقهیدامبلاست"}
+    assert prepare("خانه‌ای").chars == tuple("خانهای")
+
+
+def test_a_closing_falan_ranks_as_a_usual_form():
+    scan, metre, cost = aruz.scanner(), "فعلاتن فعلاتن فعلاتن فعلن (رمل مثمن مخبون محذوف)", aruz.RANK_COST
+    closing, inside = scan.scan("مژده‌ای دل که مسیحا نفسی می‌آید"), scan.scan("دوش دیدم که ملایک در میخانه زدند")
+    assert closing.metres[0] == inside.metres[0] == metre
+    assert dict(closing.costs)[metre] == round(cost[aruz.INITIAL] + cost[aruz.ELIDE] + aruz.CLOSING, 1)
+    assert dict(inside.costs)[metre] == round(cost[aruz.INITIAL] + cost[aruz.FINAL] + cost[aruz.EBDAL], 1)
+    assert dict(closing.candidates)[metre] == dict(inside.candidates)[metre] == 2
+
+
+def test_a_metre_ranks_by_the_most_usual_of_its_cheapest_readings():
+    scan, line = Scanner(inventory=inventory(SHAHNAMEH)), "میازار موری که دانه‌کش است"
+    assert dict(scan.scan(line).costs) == {SHAHNAMEH: aruz.RANK_COST[aruz.ELIDE]}
+    assert [y.letters for y in scan.readings(line)[0].syllables][-3:] == ["دا", "نهک", "شاست"]
 
 
 def test_a_shortened_az_is_no_ezafe():

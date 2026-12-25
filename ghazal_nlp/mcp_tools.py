@@ -68,7 +68,7 @@ def scanned(text, compact=False):
         {"label": m, "pattern": next((p for s in scans for label, p in zip(s.metres, s.patterns) if label == m), None),
          "support": sum(m in s.metres for s in scans),
          "licences": sum(dict(s.candidates).get(m, 0) for s in scans)} for m in poem.metres],
-        "lines": [{"text": s.line, "metres": list(s.metres), "abstention": s.abstention, "old": list(s.old), "language": note} for s, note in zip(scans, notes)]}
+        "lines": [{"text": s.line, "metres": list(s.metres), "prior": s.prior, "abstention": s.abstention, "old": list(s.old), "language": note} for s, note in zip(scans, notes)]}
 
 
 def conjugated(text):

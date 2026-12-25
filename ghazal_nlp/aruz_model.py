@@ -315,7 +315,7 @@ class Reader:
                     if half is not None:
                         offer(here, half, a, trail)
             for weights, nxt, dev, p in self._offered(skel, i, start):
-                letters = "".join(skel.chars[i:nxt])
+                letters = skel.letters(i, nxt)
                 for realized, licence in _pattern_slots(weights, i, DEVICES):
                     for node, (a, trail) in here.items():
                         f = p * self._ebdal(pre[node] + "uu") if licence == EBDAL else p * self.initial if licence else p

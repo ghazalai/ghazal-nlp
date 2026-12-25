@@ -42,6 +42,8 @@ def scan(a):
         print(line, "\n  ", " | ".join(s.metres) or f"abstains: {s.abstention}")
         if s.metres:
             print("  ", " ".join(s.weights), "·", ", ".join(s.devices) or "no licences")
+        if s.prior:
+            print("  ", "the first is probable, put there for being commoner")
         if s.old:
             print("  ", "by a licence of the earliest poets:", " | ".join(s.old))
         if note != "fa":

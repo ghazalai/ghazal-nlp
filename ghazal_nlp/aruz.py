@@ -55,7 +55,9 @@ FATHA, DAMMA, KASRA, SUKUN, SHADDA, HAMZA = "َ", "ُ", "ِ", "ْ", "ّ", "ٔ"
 ZWNJ = "‌"
 VOWELS = FATHA + DAMMA + KASRA
 TANWIN = re.compile("ا?([ًٌٍ])(ّ?)ا?")
-READABLE = frozenset(VOWELS + SUKUN + SHADDA + HAMZA)
+HE_YE = re.compile("ه\u200cی\u0650?(?![\\w\u200c])")  # ه‌ی, the same written ezāfe as هٔ
+YE = "\u06e7"  # its ی, kept as a mark on the ه
+READABLE = frozenset(VOWELS + SUKUN + SHADDA + HAMZA + YE)
 
 DEVICES = (
     "long_vowel_shortening", "hamze_elision", "ezafe_glide", "tashdid",
@@ -73,11 +75,13 @@ DEVICES = (
 FREE = FINAL | ELIDE | VAV | XVA | WRITTEN_GEMINATION | WRITTEN_EZAFE | NASAL
 COST = [(mask & ~FREE).bit_count() for mask in range(1 << 23)]
 # What a licence costs when metres are ranked, fitted on held-out Ganjoor poems no
-# published number uses; below zero, the reading that takes it is more often the poet's.
+# published number uses (EBDAL, INITIAL and CLOSING on the lexicon's own poems);
+# below zero, the reading that takes it is more often the poet's.
 RANK_COST = {SHORTEN: 1.6, ELIDE: -0.4, GLIDE: 1.2, TASHDID: 1.5, XVA: -0.6, FINAL: 0.2, OVERLONG: 2.4,
-             VAV: -0.5, EBDAL: 0.9, INITIAL: 1.7, EZAFE: 0.6, WRITTEN_GEMINATION: -0.2, EZAFE_LONG: 0.9,
+             VAV: -0.5, EBDAL: 1.2, INITIAL: 0.8, EZAFE: 0.6, WRITTEN_GEMINATION: -0.2, EZAFE_LONG: 0.9,
              WRITTEN_EZAFE: -0.3, AST: 0.5, NASAL: -0.4, NUN_COUNTED: 0.6, FINAL_E: 2.0, CHO_LONG: 1.3,
              ALEF_SHORT: 1.1, FUSED: 1.0, JOINED_VAV: 1.1, R_DOUBLED: 1.5}
+CLOSING = 0.6  # what ebdal costs in a closing فعلن: half the lines of such a metre end in فع‌لن
 
 
 @lru_cache(maxsize=None)
@@ -108,6 +112,9 @@ class Skeleton:
 
     def __len__(self) -> int:
         return len(self.chars)
+
+    def letters(self, start: int, end: int) -> str:
+        return "".join(self.chars[k] + "ی" * (bool(self.marks) and YE in self.marks[k]) for k in range(start, end))
 
 
 class ScriptError(ValueError):
@@ -140,7 +147,7 @@ def _kept_marks(raw: str, ch: str, initial: bool, final: bool, word: str, sel: M
     out = ""
     vowels = "".join(m for m in raw if m in VOWELS)
     if ch == "ه" and final and HAMZA in raw and sel.ezafe_he:
-        out += HAMZA
+        out += HAMZA + YE * (YE in raw)
     if word == "و":
         vowels = vowels.replace(DAMMA, "")  # و with a damma is /o/, which has no onset
     if sel.vowels and vowels:
@@ -154,7 +161,7 @@ def _kept_marks(raw: str, ch: str, initial: bool, final: bool, word: str, sel: M
 
 def prepare(line: str, *, marks: Marks | None = None) -> Skeleton:
     """Fold, strip and split a line; with ``marks``, keep them beside the letters."""
-    text = HONORIFIC.sub(" ", fold(line))
+    text = HE_YE.sub("ه" + HAMZA + YE, HONORIFIC.sub(" ", fold(line)))
     if marks is not None:
         text = text.replace("ۀ", "ه" + HAMZA)
         text = TANWIN.sub(lambda m: m[2] + VOWELS["ًٌٍ".index(m[1])] + "ن", text)
@@ -526,20 +533,22 @@ def dowri_half(label: str) -> int | None:
 class Trie:
     """Prefix trie over weight patterns, with a zero-width caesura edge in دوری metres."""
 
-    __slots__ = ("children", "terminal", "depth", "patterns", "caesura", "opened")
+    __slots__ = ("children", "terminal", "depth", "patterns", "caesura", "opened", "closing")
 
-    def __init__(self, patterns, caesuras=None):
+    def __init__(self, patterns, caesuras=None, falan=()):
         self.children: list[dict[str, int]] = [{}]
         self.terminal: list[int | None] = [None]
         self.depth = [0]
         self.patterns = list(patterns)
         self.caesura = bool(caesuras)
+        self.closing: dict[int, int] = {}
         for index, pattern in enumerate(self.patterns):
             half = caesuras.get(pattern) if caesuras else None
             if half is not None:
                 pattern = pattern[:half] + CAESURA + pattern[half:]
-            node = 0
+            node, path = 0, []
             for ch in pattern:
+                path.append(node)
                 nxt = self.children[node].get(ch)
                 if nxt is None:
                     nxt = len(self.children)
@@ -549,6 +558,11 @@ class Trie:
                     self.children[node][ch] = nxt
                 node = nxt
             self.terminal[node] = index
+            if self.patterns[index] in falan:  # a closing فع‌لن has its own way to the end, at its own cost
+                self.closing[path[-3]] = len(self.children)
+                self.children += {LONG: len(self.children) + 1}, {}
+                self.terminal += None, index
+                self.depth += self.depth[node] - 1, self.depth[node]
         # A long may open the line for a short only where فاعلاتن stands for فعلاتن, so it has its own way to the node
         # after uu-- (Vahidian Kamyar, «بررسی منشأ وزن شعر فارسی», pp. 50, 52, 62 and 115).
         self.opened = len(self.children)
@@ -583,7 +597,7 @@ def _syllables_of(skel: Skeleton, trail) -> tuple[Syllable, ...]:
     out = []
     while trail is not None:
         trail, i, nxt, weights, used, *fault = trail
-        out.append(Syllable("".join(skel.chars[i:nxt]), skel.word[min(i, len(skel) - 1)], weights, device_names(used),
+        out.append(Syllable(skel.letters(i, nxt), skel.word[min(i, len(skel) - 1)], weights, device_names(used),
                             fault[0] if fault else None))
     return tuple(reversed(out))
 
@@ -738,10 +752,12 @@ class WeightLexicon:
 
 @dataclass(frozen=True, slots=True)
 class Scansion:
-    """One hemistich: the cheapest metres, or an abstention. ``candidates`` holds
-    every admitted metre with its licence cost, ``costs`` the same with its ranking
-    cost (``RANK_COST``); ``gated`` says the lexicon was used; ``old``, in an abstention,
-    holds the metres the line fits by a licence only the earliest poets had."""
+    """One hemistich: the likeliest metre and then the cheapest ones, or an abstention.
+    ``licences`` is what the cheapest needs; ``candidates`` holds every admitted metre with
+    its licence cost, ``costs`` the same with its ranking cost (``RANK_COST``), the least of
+    its cheapest readings; ``gated`` says the lexicon was used; ``prior`` says the first
+    metre stands first only for being commoner, so it is probable and no more; ``old``, in
+    an abstention, holds the metres the line fits by a licence only the earliest poets had."""
 
     line: str
     metres: tuple[str, ...] = ()
@@ -754,6 +770,7 @@ class Scansion:
     gated: bool = False
     costs: tuple[tuple[str, float], ...] = ()
     old: tuple[str, ...] = ()
+    prior: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -833,10 +850,11 @@ class Inventory:
                 for p in group:
                     self.pattern_labels[p] = [major]
         self.patterns = tuple(sorted(self.pattern_labels))
-        self.trie = Trie(self.patterns)
+        falan = {e.pattern for e in self.entries if e.label.split("(")[0].split()[-1] == "فعلن"}
+        self.trie = Trie(self.patterns, falan=falan)
         halves = {e.pattern: dowri_half(e.label) for e in self.entries}
         self.caesuras = {p: h for p, h in halves.items() if h is not None}
-        self.caesura_trie = Trie(self.patterns, self.caesuras)
+        self.caesura_trie = Trie(self.patterns, self.caesuras, falan)
         self.open_halves = {self.caesura_trie.walk(0, p[:h] + CAESURA) for p, h in self.caesuras.items()
                             if any(self.poems[label] >= COMMON for label in self.pattern_labels[p])}
 
@@ -886,23 +904,22 @@ class Scanner:
         if not hits:
             old = tuple(dict.fromkeys(m for r in self._old(skel) for m in r.metres))
             return Scansion(line, abstention=self._why_not(skel), old=old)
-        cheapest = min(hit[0] for hit in hits.values())
-        labels, weights, patterns, candidates, costs, mask = [], [], [], {}, {}, 0
-        for index in sorted(hits, key=lambda k: (hits[k][0], self.trie.patterns[k])):
-            cost, realized, used, _, rank = hits[index]
-            pattern = self.trie.patterns[index]
-            found = self.inventory.pattern_labels[pattern]
-            for label in found:
-                candidates.setdefault(label, cost)
-                costs.setdefault(label, rank)
-            if cost == cheapest:
-                patterns.append(pattern)
-                weights.append(realized)
-                mask |= used
-                labels.extend(found)
-        return Scansion(line, tuple(dict.fromkeys(labels)), tuple(patterns), tuple(weights[:self.max_weights]),
+        order = sorted(hits, key=lambda k: (hits[k][0], self.trie.patterns[k]))
+        labels = {k: self.inventory.pattern_labels[self.trie.patterns[k]] for k in order}
+        cheapest, candidates, costs, mask = hits[order[0]][0], {}, {}, 0
+        for k in order:
+            for label in labels[k]:
+                candidates.setdefault(label, hits[k][0])
+                costs.setdefault(label, round(hits[k][4], 1))
+        first = min(costs, key=lambda m: costs[m] - LINE_PRIOR * math.log10(1 + self.inventory.poems[m]))
+        told = [k for k in order if hits[k][0] == (candidates[first] if first in labels[k] else cheapest)]
+        told.sort(key=lambda k: first not in labels[k])
+        for k in told:
+            mask |= hits[k][2]
+        return Scansion(line, tuple(dict.fromkeys(label for k in told for label in labels[k])),
+                        tuple(self.trie.patterns[k] for k in told), tuple(hits[k][1] for k in told[:self.max_weights]),
                         device_names(mask), cheapest, tuple(candidates.items()), gated=gate is not None,
-                        costs=tuple(costs.items()))
+                        costs=tuple(costs.items()), prior=any(costs[m] <= costs[first] for m in costs if m != first))
 
     def readings(self, line: str, old: bool = False) -> tuple[Reading, ...]:
         """Every admitted pattern read syllable by syllable, cheapest first; empty where ``scan``
@@ -1033,6 +1050,8 @@ class Scanner:
             prior = store.get(node)
             if prior is None or path[0] < prior[0]:
                 store[node] = path
+            elif path[0] == prior[0] and path[4] < prior[4]:  # as cheap and more usual: it ranks, the first is shown
+                store[node] = (*prior[:4], path[4])
 
         for i in range(n):
             nodes = frontier[i]
@@ -1064,6 +1083,8 @@ class Scanner:
                         landed = trie.land(node, realized, licence)
                         if landed is not None:
                             offer(frontier[nxt], landed, path)
+                        if licence == EBDAL and node in trie.closing:
+                            offer(frontier[nxt], trie.closing[node], (*path[:4], path[4] - RANK_COST[EBDAL] + CLOSING))
                         if nxt != n:
                             if trie.caesura and skel.word[nxt] != skel.word[nxt - 1]:
                                 spilled = trie.spill(node, realized)
@@ -1114,6 +1135,7 @@ def scanner(lexicon: bool = True) -> Scanner:
 
 MAX_LINES = 40
 PRIOR_WEIGHT = 2.1  # ranking cost one power of ten of poems is worth
+LINE_PRIOR = 0.55  # the same for a line alone; more would lose the rare metres' own lines
 VOTE_MARGIN = 6  # a line votes for every metre within this many licences of its cheapest
 
 
