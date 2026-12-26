@@ -177,3 +177,20 @@ def test_the_shipped_lexicon():
         "قَبْلاً", "بَعْداً", "فِعْلاً", "قَطْعاً", "مُسَلَّماً", "مُرَتَّباً", "صِرْفاً", "مَثَلًا"]
     assert not any("آ" + m in r.form for e in lex.values() for r in e.readings for m in vowels.HARAKAT)
     assert "# source: Ganjoor" in (vowels.DATA / "vowels-lexicon.tsv").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("form, source", [
+    ("قابِلِه", "najafi-1387"), ("نَوْبَرانِه", "najafi-1387"), ("سَرْطَویلِه", "najafi-1387"), ("شِلَخْتِه", "najafi-1387"),
+    ("آپارْتْمان", "najafi-1387-spoken"), ("تِلْفُن", "najafi-1387-spoken"), ("کَلْمِه", "najafi-1387-spoken")])
+def test_spoken_words_have_the_dictionarys_reading(form, source):
+    assert any(r.form == form and source in r.sources for r in vowels.lookup(form))
+
+
+@pytest.mark.parametrize("form", ["کَلَمِه", "تِلِفُن", "آپَارْتِمَان", "مِعْدِه", "شُدِه", "کُرِه"])
+def test_a_spoken_reading_does_not_come_first(form):
+    assert vowels.lookup(form)[0].form == form
+
+
+@pytest.mark.parametrize("marked", ["این کَلَمِه را نِوِشتَم.", "تِلِفُن زَنگ زَد.", "کُرِه جُنوبی بَرَندِه شُد.", "او شَلَختِه اَست."])
+def test_a_sentence_keeps_the_common_reading(marked):
+    assert vowels.mark(skeleton(marked), mode="full") == marked

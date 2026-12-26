@@ -460,11 +460,12 @@ It is for text full of these forms; on random lines it adds little. Bare imperat
 ### `vowels`: readings and vowel marks
 
 Every reading of a word I could find, from editors' marks (Ganjoor, Wikipedia,
-Wikisource, books), dictionaries (Dehkhoda, Steingass, Wiktionary) and
-pronounced sentences (HomoRich's training part), with counts and sources for
-each. `choose` picks the reading a sentence needs; `mark` writes the vowels
-back, all it is sure of (`full`) or only those that tell a word from its
-homographs (`minimal`), keeping the spelling and spacing. It writes short
+Wikisource, books), dictionaries (Dehkhoda, Steingass, Wiktionary, and Najafi's
+dictionary of colloquial Persian) and pronounced sentences (HomoRich's training part),
+with counts and sources for each. `choose` picks the
+reading a sentence needs; `mark` writes the vowels back, all it is sure of
+(`full`) or only those that tell a word from its homographs (`minimal`), keeping
+the spelling and spacing. It writes short
 vowels, distinguishing sukun, shadda and tanvin, without redundant marks for
 long vowels. In verse it can use the metre. Ezāfe is optional (`ezafe=True`).
 
@@ -650,9 +651,9 @@ kept.
 
 | | words / sites | tool | baseline |
 |---|---:|---:|---:|
-| `vowels`, one reading: it fits | 2,776 | 84.4% | |
-| `vowels`, several: the commonest fits | 12,119 | 77.0% | a random one 47.2% |
-| `vowels`, several: one of them fits | 12,119 | 97.7% | |
+| `vowels`, one reading: it fits | 2,772 | 84.3% | |
+| `vowels`, several: the commonest fits | 12,123 | 77.1% | a random one 47.2% |
+| `vowels`, several: one of them fits | 12,123 | 97.7% | |
 | `ezafe.junction`, prose | 561 | 71.3% | always none 90.6% |
 | `ezafe.junction`, verse, the metre given | 561 | 96.8% | always none 90.6% |
 | `ezafe.written`, marked sites | 51 | 96.1% | always ezāfe 96.1% |
@@ -922,6 +923,7 @@ What the tools are built from and tested on:
 - پرویز ناتل خانلری، *تاریخ زبان فارسی*، ج ۲ و ۳. Old verb forms, and the verbs and preverbs in `verb-old-stems.tsv` and `verb-old-preverbs.tsv`.
 - علی‌اشرف صادقی، *مسائل تاریخی زبان فارسی* و *تکوین زبان فارسی*. More old verb forms, and four verbs of today in `verb-stems.tsv`.
 - [لغت‌نامهٔ دهخدا](https://dehkhoda.ut.ac.ir), for doubtful verbs (اندودن، فراختن).
+- ابوالحسن نجفی، *فرهنگ فارسی عامیانه*. تهران: نیلوفر، ۱۳۸۷. How spoken words are said, in `vowels`.
 - [UD Persian Seraji](https://github.com/UniversalDependencies/UD_Persian-Seraji): Mojgan Seraji, Filip Ginter and Joakim Nivre, [Universal Dependencies for Persian](https://aclanthology.org/L16-1374/), LREC 2016.
 - [UD Persian PerDT](https://github.com/UniversalDependencies/UD_Persian-PerDT): Mohammad Sadegh Rasooli et al., [The Persian Dependency Treebank Made Universal](https://arxiv.org/abs/2009.10205), 2020.
 - [iPerUDT](https://github.com/royakabiri/iPerUDT): Roya Kabiri, Simin Karimi and Mihai Surdeanu, [Informal Persian Universal Dependency Treebank](https://aclanthology.org/2022.lrec-1.766/), LREC 2022.

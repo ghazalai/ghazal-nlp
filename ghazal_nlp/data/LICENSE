@@ -122,10 +122,13 @@ Persian Wikinews (CC BY 2.5), Common Voice (CC0), HomoRich-G2P-Persian
 (CC0, https://huggingface.co/datasets/MahtaFetrat/HomoRich-G2P-Persian;
 recommended training split only), Hedayat stories and Mohl's Shahnameh edition
 (public-domain works; digital witness licences unstated), non-Sokhan Naskban
-and reference OCR editions (printed edition licences unstated), and Mizan
-(CC BY 4.0 compilation; underlying translations separately protected).
+and reference OCR editions (printed edition licences unstated), Najafi's
+*Farhang-e Fārsi-ye Āmiyāne*, 1387 (printed edition, licence unstated; only
+headwords and their readings are used), and Mizan (CC BY 4.0 compilation;
+underlying translations separately protected).
 
-OCR editions and Mizan contribute extracted lexical facts only. This licence
+OCR editions, Najafi's dictionary and Mizan contribute extracted lexical facts
+only. This licence
 covers the combined derivative where applicable; it does not relicense the
 underlying books, translations or digital witnesses. Their individual source
 IDs and licence descriptions remain in vowels-sources.json. Sokhan, Tanzil and

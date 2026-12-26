@@ -1,4 +1,4 @@
-# source: Ganjoor; sources: books, common-voice, dehkhoda, dehkhoda-arabic, fawiki, fawikibooks, fawikinews, fawikiquote, fawikisource, fawikivoyage, fawiktionary, ganjoor, ganjoor-poems, homorich-train, kaikki-classical, kaikki-dari, kaikki-iran, kaikki-tajik, kaikki-unspecified, mizan, naskban-ocr, naskban-ocr-31322, naskban-ocr-31323, naskban-ocr-31324, naskban-ocr-31325, naskban-ocr-31326, naskban-ocr-31327, naskban-ocr-41420, naskban-ocr-41421, naskban-ocr-42067, references-ocr-ayin-negaresh-va-virayesh-anvari, references-ocr-dastur-zaban-farsi-emruz-arjang, references-ocr-dastur-zaban-farsi-panj-ostad, references-ocr-farhang-emlaei-1394, references-ocr-farhang-moin-j1, references-ocr-farhang-moin-j2, references-ocr-ghalat-nanevisim-najafi, references-ocr-persian-grammar-reference-revision-mace, references-ocr-shalude-nahv-zaban-farsi, references-ocr-tosif-sakhteman-dasturi-bateni, references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390, steingass, tgwiktionary; attribution: vowels-attribution.jsonl.gz; details: vowels-sources.json
+# source: Ganjoor; sources: books, common-voice, dehkhoda, dehkhoda-arabic, fawiki, fawikibooks, fawikinews, fawikiquote, fawikisource, fawikivoyage, fawiktionary, ganjoor, ganjoor-poems, homorich-train, kaikki-classical, kaikki-dari, kaikki-iran, kaikki-tajik, kaikki-unspecified, mizan, najafi-1387, najafi-1387-spoken, naskban-ocr, naskban-ocr-31322, naskban-ocr-31323, naskban-ocr-31324, naskban-ocr-31325, naskban-ocr-31326, naskban-ocr-31327, naskban-ocr-41420, naskban-ocr-41421, naskban-ocr-42067, references-ocr-ayin-negaresh-va-virayesh-anvari, references-ocr-dastur-zaban-farsi-emruz-arjang, references-ocr-dastur-zaban-farsi-panj-ostad, references-ocr-farhang-emlaei-1394, references-ocr-farhang-moin-j1, references-ocr-farhang-moin-j2, references-ocr-ghalat-nanevisim-najafi, references-ocr-persian-grammar-reference-revision-mace, references-ocr-shalude-nahv-zaban-farsi, references-ocr-tosif-sakhteman-dasturi-bateni, references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390, steingass, tgwiktionary; attribution: vowels-attribution.jsonl.gz; details: vowels-sources.json
 # Derived word evidence, CC BY-SA 4.0 combined; underlying source licences retained.
 # Derived 2026-11-09; held-out documents excluded; headwords excluded only at dictionary entry reads. Benchmark sentence matches excluded across text sources.
 # Counts: marked corpus tokens, dictionary readings or paired train word pronunciations.
@@ -247,7 +247,7 @@
 آزور	rare_reading	2	آزْوَر=4 / آزُور=2
 آزوقه	hapax_reading	1	آزوقِه=1 / آزُوقَه=1
 آزپیشه	hapax_reading	1	آزپیشَه=1 / آزپیشِه=1
-آزگار	rare_reading	2	آزِگَار=15 / آزَگَار=2
+آزگار	rare_reading	2	آزِگَار=15 / آزَگَار=2 / آزْگار=1
 آزینه	hapax_reading	1	آزینَه=1 / آزینِه=1
 آسا	rare_reading	3	آسٰا=8 / آسَا=3
 آساره	hapax_reading	1	آسارَه=1 / آسارِه=1
@@ -274,7 +274,7 @@
 آسمون	rare_reading	4	آسْمُون=52 / آسِمُون=4
 آسن	hapax_reading	1	آسِن=10 / آسْن=1
 آسنی	hapax_reading	1	آسِنی=1 / آسْنِی=1
-آسه	rare_reading	2	آسَه=6 / آسِه=2
+آسه	rare_reading	3	آسَه=6 / آسِه=3
 آسوده	rare_reading	4	آسُودِه=30 / آسُودَه=4
 آسوده‌کاری	hapax_reading	1	آسودَه‌کاری=1 / آسودِه‌کاری=1
 آسودگی	rare_reading	2	آسُودِگِی=19 / آسُودَگِی=2
@@ -324,6 +324,7 @@
 آشیان	hapax_reading	1	آشِیَان=7 / آشْیَان=1
 آشیانه	hapax_reading	1	آشِیَانِه=10 / آشیانَه=1
 آشینه	hapax_reading	1	آشِینَه=2 / آشینِه=1
+آش‌کشکی	hapax_reading	1	آشِ‌کَشکی=1 / آشْ‌کَشْکی=1
 آصف	rare_reading	3	آصِف=5 / آصَف=3 / آصْف=1
 آصفه	hapax_reading	1	آصفَه=1 / آصْفِه=1
 آصفی	hapax_reading	1	آصَفی=1 / آصِفی=1
@@ -553,6 +554,7 @@
 آورم	hapax_reading	1	آوَرَم=18 / آورُم=1
 آورند	hapax_reading	1	آوَرَنْد=70 / آوْرَنْد=1
 آوره	rare_reading	3	آوَرِه=11 / آوْرَه=3 / آوْرِه=2
+آورید	hapax_reading	1	آوَرِید=16 / آوْرید=1
 آوس	rare_reading	2	آوُس=2 / آوِس=2
 آوشن	hapax_reading	1	آوشَن=1 / آوْشِن=1
 آول	hapax_reading	1	آوُل=6 / آوَل=1
@@ -570,7 +572,7 @@
 آویژه	hapax_reading	1	آویژَه=1 / آویژِه=1
 آویژگان	hapax_reading	1	آویژَگان=1 / آویژِگان=1
 آپارتاید	hapax_reading	1	آپَارْتَایْد=4 / آپارتایِد=1
-آپارتمان	rare_reading	4	آپَارْتِمَان=97 / آپَارْتَمَان=4
+آپارتمان	rare_reading	4	آپَارْتِمَان=97 / آپَارْتَمَان=4 / آپارْتْمان=1
 آپشن	hapax_reading	1	آپْشِن=21 / آپْشْن=1
 آپکانه	hapax_reading	1	آپکانَه=1 / آپکانِه=1
 آژده	hapax_reading	1	آژدِه=1 / آژَدَه=1
@@ -610,6 +612,7 @@
 آیر	hapax_reading	1	آیِر=2 / آیُر=1
 آیرن	hapax_reading	1	آیِرْن=2 / آیرَن=1 / آیرِن=1
 آیز	attested_homograph	25	آیْز=90 / آیِز=25
+آیزنه	hapax_reading	1	آیِزنه=2 / آیْزْنِه=1
 آیزک	hapax_reading	1	آیزِک=3 / آیِزَک=1
 آیسل	hapax_reading	1	آیسَل=1 / آیْسِل=1
 آیشن	hapax_reading	1	آیشِن=1 / آیِشَن=1
@@ -1299,6 +1302,7 @@
 اخری	rare_reading	3	اُخرَی=10 / اَخُری=3 / اَخِری=1
 اخس	attested_homograph	7	اُخُس=22 / اَخَسّ=7 / اَخِس=1
 اخستان	hapax_reading	1	اَخسِتان=5 / اُخُستان=1
+اخش	hapax_reading	1	اَخش=1 / اُخِش=1
 اخشورش	hapax_reading	1	اَخْشُورُش=2 / اَخَشْوِرُش=1 / اَخْشورَش=1
 اخشید	rare_reading	3	اِخْشِید=13 / اَخْشِید=3
 اخشین	hapax_reading	1	اَخشین=2 / اِخشین=1
@@ -1581,6 +1585,7 @@
 ارسوف	hapax_reading	1	اَرسوف=1 / اُرسوف=1
 ارسوفی	hapax_reading	1	اَرسوفی=1 / اُرسوفی=1
 ارسی	hapax_reading	1	اُرُسِی=46 / اَرَسی=1 / اُرْسی=1 / اِرسی=1
+ارسی‌دوز	hapax_reading	1	اُرُسی‌دوز=1 / اُرْسی‌دوز=1
 ارش	attested_homograph	6	اَرَش=35 / اِرِش=6 / اَرِش=2 / اَرْش=2 / اُرُش=1
 ارشا	hapax_reading	1	اُرشا=1 / اِرشا=1
 ارشمیدس	hapax_reading	1	اَرَشْمیدُس=3 / اَرشِمیدِس=1
@@ -2101,7 +2106,7 @@
 اسکلز	rare_reading	2	اِسْکَلْز=2 / اِسْکِلْز=2
 اسکله	rare_reading	2	اِسْکِلِه=13 / اِسْکَلَه=2
 اسکم	hapax_reading	1	اَسکَم=1 / اِسکَم=1
-اسکن	attested_homograph	8	اِسْکَن=28 / اسْکُن=8
+اسکن	attested_homograph	8	اِسْکَن=28 / اسْکُن=8 / اِسْکِن=1
 اسکنج	hapax_reading	1	اَسْکَنْج=1 / اُسکُنج=1
 اسکند	hapax_reading	1	اَسْکَنْد=1 / اِسکَند=1
 اسکندر	hapax_reading	1	اِسْکَنْدَر=66 / اَسْکَنْدَر=1 / اِسْکِنْدِر=1
@@ -3409,7 +3414,7 @@
 انسو	hapax_reading	1	اِنسو=108 / اَنسو=1
 انسولین	hapax_reading	1	اَنْسُولِین=51 / اِنْسُولِین=1
 انسی	attested_homograph	11	اُنسی=14 / اِنْسِی=11 / اَنسی=4
-انش	hapax_reading	1	اَنَش=8 / اُنُش=1
+انش	hapax_reading	1	اَنَش=8 / اُنُش=1 / اَنِش=1
 انشقت	hapax_reading	1	انْشَقَّت=23 / اْنشَقَّت=1
 انصر	hapax_reading	1	اُنصُر=4 / اَنصَر=1
 انضر	hapax_reading	1	اَنضَر=1 / اَنضُر=1
@@ -3678,6 +3683,7 @@
 اوستی	hapax_reading	1	اُوسِتی=13 / اوُسْتی=1
 اوسخ	hapax_reading	1	اوسِخ=1 / اَوسَخ=1
 اوسن	hapax_reading	1	اُوِسَن=4 / اوسِن=1 / اَوسَن=1
+اوسنه	hapax_reading	1	اُوسَنَه=2 / اَوْسَنِه=1
 اوسه	rare_reading	3	اُوسَه=23 / اَوْسَه=3
 اوش	hapax_reading	1	اُوش=6 / اَوش=1 / اُوِش=1 / اِوش=1
 اوشر	hapax_reading	1	اوشِر=1 / اَوشَر=1
@@ -3890,6 +3896,7 @@
 اکیوودر	hapax_reading	1	اَکیوودر=1 / اِکیووِدِر=1
 اگ	attested_homograph	11	اِگ=20 / اَگ=11 / اُگ=8
 اگا	hapax_reading	1	اُگا=1 / اِگا=1
+اگال	hapax_reading	1	اُگَال=1 / اِگال=1
 اگام	hapax_reading	1	اَگام=1 / اُگام=1 / اِگام=1
 اگت	rare_reading	2	اَگِت=4 / اِگِت=2
 اگر	attested_homograph	30	اَگَر=6203 / اِگِر=30 / اَگِر=6 / اُگِر=2 / اِگَر=2
@@ -4121,7 +4128,8 @@
 باجل	hapax_reading	1	باجِل=1 / باَجَل=1
 باجلان	hapax_reading	1	باجِلان=2 / باجَلان=1
 باجلانی	hapax_reading	1	باجَلانی=1 / باجِلانی=1
-باجناق	rare_reading	4	بَاجِنَاق=7 / بَاجَنَاق=4
+باجناغ	hapax_reading	1	باجَناغ=1 / باجْناغ=1
+باجناق	rare_reading	4	بَاجِنَاق=7 / بَاجَنَاق=4 / باجْناق=1
 باجه	attested_homograph	11	بَاجِه=31 / بَاجَه=11
 باجولوند	rare_reading	3	بَاجُولَوَنْد=4 / باجُولْوَنْد=3
 باجگیرخانه	hapax_reading	1	باجگیرخانَه=1 / باجگیرخانِه=1
@@ -4522,7 +4530,7 @@
 ببرن	rare_reading	2	بِبَرَن=13 / ببُرُن=2 / بَبَرَن=1 / بَبَرْن=1
 ببرند	attested_homograph	36	بِبَرَنْد=398 / بِبُرَنْد=36 / بُبُرَنْد=8
 ببره	attested_homograph	7	بِبَرِه=70 / بِبُرِه=7 / بَبْرِه=5 / بِبِرِه=1
-ببری	attested_homograph	14	بِبَرِی=141 / بُبَرِی=14 / بِبُرِی=6 / بِبَرَی=3
+ببری	attested_homograph	14	بِبَرِی=141 / بُبَرِی=14 / بِبُرِی=7 / بِبَرَی=3
 ببرید	attested_homograph	13	بِبَرِید=595 / بِبُرّید=13 / بُبُرِید=8 / بُبْرید=1
 ببریم	hapax_reading	1	بِبَرِیم=175 / ببُریم=1
 ببشتر	hapax_reading	1	بِبِشْتَر=6 / بُبَشتَر=1
@@ -4541,6 +4549,7 @@
 بتا	attested_homograph	16	بُتا=21 / بِتَا=16 / بَتَا=5
 بتانی	hapax_reading	1	بُتانی=5 / بَتانی=1 / بِتانی=1
 بتاوس	hapax_reading	1	بَتٰاوس=2 / بتٰاوُس=1
+بتاوی	hapax_reading	1	بِتاوی=1 / بَتاوی=1
 بتة	hapax_reading	1	بَتَّة=1 / بَتْة=1 / بِتَة=1
 بتخانه	hapax_reading	1	بُتخانِه=2 / بتخانَه=1
 بتر	attested_homograph	43	بَتِر=89 / بَتَر=43 / بُتر=4 / بَتْر=2 / بِتِر=2
@@ -4551,6 +4560,7 @@
 بترک	hapax_reading	1	بِتَرْک=3 / بَتَرْک=1
 بترکاند	attested_homograph	5	بِتِرْکَانَد=40 / بِتِرِکَانَد=5
 بترکد	hapax_reading	1	بِتِرْکَد=2 / بِتَرکَد=1
+بترکی	rare_reading	2	بتُرکی=2 / بِتَّرَکی=2
 بتریه	hapax_reading	1	بُتریّه=2 / بَترِیّه=1
 بتع	hapax_reading	1	بَتَع=2 / بِتع=1
 بتعاء	hapax_reading	1	بَتعاء=1 / بُتَعاء=1
@@ -4715,6 +4725,7 @@
 بخونه	hapax_reading	1	بِخُونِه=2 / بُخُونِه=1
 بخیر	rare_reading	2	بِخَیْر=78 / بَخیر=2
 بخیل	hapax_reading	1	بَخِیل=4 / بخَیل=1
+بخیه	hapax_reading	1	بَخِیِه=18 / بَخْیِه=1
 بد	attested_homograph	1484	بُد=1657 / بَد=1484 / بِد=16 / بٌد=6 / بْد=2 / بًد=1
 بدا	attested_homograph	7	بَدَا=38 / بُدّاً=7 / بِدٰا=3
 بداء	hapax_reading	1	بَدَاء=8 / بِداء=1
@@ -5154,7 +5165,7 @@
 برهمن	attested_homograph	5	بَرَهْمَن=11 / بَرْهَمَن=5 / بِرهمن=1 / بْرَهمَن=1
 برهمن‌ها	hapax_reading	1	برهمِن‌ها=1 / برَهمَن‌ها=1
 برهمی	hapax_reading	1	بَرْهَمِی=2 / بَرَهمی=1
-برهنه	rare_reading	3	بِرَهْنِه=10 / بَرَهْنَه=3 / بِرُهَنه=1
+برهنه	rare_reading	3	بِرَهْنِه=10 / بَرَهْنَه=3 / بِرُهَنه=1 / بِرِهْنِه=1
 برهه	rare_reading	3	بُرْهَه=6 / بُرُهه=3 / بَرَهه=1 / بُرْهِه=1
 برهوت	hapax_reading	1	بَرَهُوت=9 / بَرْهُوت=1
 برهون	rare_reading	2	بَرْهُون=2 / بُرْهُون=2 / برِهون=1
@@ -5718,6 +5729,7 @@
 بلبشو	hapax_reading	1	بَلبَشو=1 / بِلبِشو=1
 بلبل	attested_homograph	13	بُلْبُل=46 / بِلْبِل=13 / بَلْبَل=2
 بلبلة	rare_reading	3	بَلْبَلَة=3 / بُلبُلَة=3
+بلبله	hapax_reading	1	بُلبُله=4 / بَلْبَلِه=1
 بلبلی	rare_reading	4	بُلْبُلِی=9 / بَلبَلی=4 / بِلبِلی=1
 بلبن	hapax_reading	1	بَلَبَن=9 / بَلْبَن=1
 بلبیس	hapax_reading	1	بِلبَیس=2 / بَلْبَیس=1 / بُلْبَیس=1
@@ -5791,7 +5803,7 @@
 بلندی	rare_reading	3	بُلَنْدِی=242 / بِلِنْدی=3 / بَلَنْدِی=2
 بلندیدن	hapax_reading	1	بَلَنْدِیدَن=1 / بُلَندیدَن=1
 بلندین	hapax_reading	1	بَلَنْدِین=2 / بُلُندین=1
-بله	attested_homograph	10	بَلِه=296 / بِلَه=10 / بُلِه=7 / بَلَه=4 / بُلْه=1 / بِلِه=1
+بله	attested_homograph	10	بَلِه=296 / بِلَه=10 / بُلِه=7 / بَلَه=4 / بُلْه=1 / بِلِه=2
 بلهان	hapax_reading	1	بِلْهان=4 / بُلهان=1
 بلهم	hapax_reading	1	بَلَهم=4 / بَلُهم=1
 بله‌بران	hapax_reading	1	بله‌بُران=2 / بَلِهْ‌بِرَان=1
@@ -5896,6 +5908,7 @@
 بناور	hapax_reading	1	بُنَاوَر=5 / بَنَاوَر=1
 بناکت	hapax_reading	1	بَناکَت=1 / بَناکِت=1
 بناکتی	hapax_reading	1	بَناکَتی=3 / بَناکِتی=1
+بناگوش	hapax_reading	1	بُناگُوش=6 / بَناگوش=1
 بنای	attested_homograph	9	بَنَای=150 / بِنَای=9 / بْنَای=2 / بِنٰای=1
 بنایی	rare_reading	2	بَنَّایِی=63 / بُنایی=2
 بنت	attested_homograph	14	بِنِت=81 / بِنْت=14 / بَنِت=1
@@ -7249,7 +7262,7 @@
 ترکس	hapax_reading	1	تِرکس=3 / ترِکس=1
 ترکش	attested_homograph	7	تَرْکَش=18 / تَرْکِش=7 / تُرکش=6 / تَرَکش=1
 ترکم	rare_reading	3	تِرْکَم=10 / تُرکم=3 / تَرکم=1
-ترکمان	rare_reading	2	تُرْکَمَان=68 / تُرْکْمَان=2
+ترکمان	rare_reading	2	تُرْکَمَان=68 / تُرْکْمَان=2 / تِرِکْمان=1
 ترکمانی	hapax_reading	1	تُرْکُمانی=1 / تُرْکْمَانِی=1 / تُرکَمانی=1
 ترکمن	hapax_reading	1	تُرْکَمَن=18 / تُرْکْمَن=1 / تِرِکِمِن=1
 ترکمنستان	hapax_reading	1	تُرْکَمَنِسْتَان=9 / تُرْکْمَنِسْتَان=1
@@ -7284,6 +7297,7 @@
 تریاک	rare_reading	2	تَرْیَاک=12 / تِرْیَاک=2
 تریاکی	hapax_reading	1	تَرْیَاکِی=2 / تِرْیَاکِی=1
 تریبة	hapax_reading	1	تَریبَة=1 / تُرَیبَة=1
+تریت	hapax_reading	1	تَرِیت=2 / تِریت=1
 تریج	hapax_reading	1	تَریج=1 / تِریج=1
 ترید	attested_homograph	15	تُرِید=20 / تِرِید=15 / تَرید=5
 تریدن	rare_reading	2	تَرِیدَن=2 / تُریدَن=2
@@ -7509,10 +7523,11 @@
 تفل	rare_reading	3	تُفُل=5 / تَفْل=3 / تُفَلّ=2 / تَفَل=1 / تَفِل=1 / تِفل=1
 تفلحون	hapax_reading	1	تُفْلِحُون=41 / تُفْلَحُون=1
 تفلیس	rare_reading	2	تِفْلِیس=13 / تَفلیس=2
+تفلیسی	hapax_reading	1	تَفلیسی=3 / تِفْلیسی=1
 تفنن	hapax_reading	1	تَفَنُّن=17 / تَفَنْن=1
 تفنگ	rare_reading	4	تُفَنْگ=81 / تْفْنْگ=4 / تِفَنْگ=1
 تفنگش	attested_homograph	7	تُفَنْگَش=11 / تُفَنْگِش=7
-تفه	hapax_reading	1	تَفَه=2 / تَفِه=1 / تَفْه=1
+تفه	hapax_reading	1	تَفَه=2 / تَفِه=1 / تَفْه=1 / تُفِّه=1
 تفو	hapax_reading	1	تُفو=4 / تَفُو=1 / تِفو=1
 تفوح	hapax_reading	1	تَفُّوح=7 / تفَّوُح=1 / تَفَوْح=1
 تفکر	hapax_reading	1	تَفَکُّر=637 / تفکٌر=1 / تفکَر=1
@@ -7549,14 +7564,15 @@
 تقلبهم	rare_reading	3	تَقَلُّبُهُم=3 / تَقَلُّبِهِم=3
 تقلی	hapax_reading	1	تُقْلِی=2 / تٌقٌلی=1
 تقم	hapax_reading	1	تَقُم=7 / تُقُم=1
-تقه	hapax_reading	1	تُقَه=1 / تُقِه=1
+تقه	hapax_reading	1	تُقَه=1 / تُقِه=1 / تَقِّه=1
 تقهقر	hapax_reading	1	تَقَهقَر=1 / تَقَهقُر=1
 تقول	attested_homograph	9	تَقُول=31 / تَقَوَّل=9
 تقوی	attested_homograph	13	تَقْوَی=14 / تَقَوِی=13 / تَقْوِی=1 / تُقوّی=1
 تقویت	rare_reading	2	تَقْوِیَت=686 / تْقْوْیْت=2
 تقویمش	hapax_reading	1	تَقْوِیمِش=4 / تَقْوِیمَش=1
-تقی	attested_homograph	6	تَقِی=32 / تُقَی=6
+تقی	attested_homograph	6	تَقِی=34 / تُقَی=6
 تقیه	hapax_reading	1	تَقِیَّه=28 / تَقیِّه=1
+تق‌تق	hapax_reading	1	تَقّْ‌تَقّ=2 / تِقْ‌تِق=1
 تل	attested_homograph	47	تَل=124 / تُل=47 / تِل=27 / تْل=2
 تلا	rare_reading	4	تِلا=6 / تَلَا=4
 تلاتل	hapax_reading	1	تَلاتِل=1 / تُلاتِل=1
@@ -7593,7 +7609,7 @@
 تلسی	hapax_reading	1	تُلسی=1 / تِلِسی=1
 تلسین	hapax_reading	1	تِلِسین=7 / تَلسین=1
 تلف	rare_reading	2	تَلَف=66 / تُلِف=2 / تِلِف=2 / تُلْف=1
-تلفن	rare_reading	2	تِلِفُن=862 / تَلَفُن=2 / تَلْفَن=1
+تلفن	rare_reading	2	تِلِفُن=862 / تَلَفُن=2 / تَلْفَن=1 / تِلْفُن=1
 تلفنش	rare_reading	2	تِلِفُنَش=14 / تِلِفُنِش=2
 تلفنم	hapax_reading	1	تِلِفُنَم=17 / تِلِفَنَم=1
 تلق	rare_reading	2	تَلَق=13 / تَلْق=2
@@ -7919,7 +7935,7 @@
 تورو	hapax_reading	1	تُورُو=51 / تِوْرو=1
 تورون	hapax_reading	1	تُورُون=6 / تُوروُن=1
 توروه	hapax_reading	1	تورَوَه=1 / تُورُوه=1
-تورک	rare_reading	3	تورِک=12 / تُورَک=3 / تَوَرُّک=1
+تورک	rare_reading	3	تورِک=12 / تُورَک=3 / تَوَرُّک=1 / تورْک=1
 توری	attested_homograph	5	تُورِی=49 / تَوَری=5 / تَوْری=3 / تَوِری=2
 تورید	hapax_reading	1	تَورید=1 / تُورید=1
 توریز	hapax_reading	1	تُوریز=3 / تَوریز=1
@@ -8426,6 +8442,7 @@
 جباب	rare_reading	2	جَبَاب=2 / جُباب=2 / جِباب=1
 جبار	rare_reading	3	جَبَّار=203 / جُبَار=3 / جِبار=2
 جباری	hapax_reading	1	جَبَّارِی=50 / جِباری=1
+جبال	hapax_reading	1	جِبَال=28 / جَبّال=1
 جبجب	hapax_reading	1	جَبجَب=1 / جُبجُب=1
 جبجبة	hapax_reading	1	جَبجَبَة=1 / جُبجُبَة=1
 جبح	hapax_reading	1	جَبح=1 / جُبح=1 / جِبح=1
@@ -8640,6 +8657,7 @@
 جرم‌هایی	hapax_reading	1	جُرم‌هایی=1 / جِرم‌هایی=1
 جرن	hapax_reading	1	جُرن=2 / جِرٙن=1
 جرنگ	rare_reading	4	جَرَنْگ=6 / جَرِنْگ=4 / جِرِنْگ=2
+جرنگه	hapax_reading	1	جَرَنگه=1 / جِرِنْگِه=1
 جرنگی	hapax_reading	1	جِرِنگی=2 / جَرِنگی=1
 جرنگیدن	hapax_reading	1	جَرَنگیدَن=1 / جِرَنگیدَن=1
 جره	attested_homograph	10	جَرَّه=15 / جِرَّه=10 / جُرَه=8 / جِرِه=2 / جرٌه=1 / جَرِه=1
@@ -8717,7 +8735,7 @@
 جسام	hapax_reading	1	جُسَام=2 / جِسَام=1
 جسامة	hapax_reading	1	جَسَامَة=2 / جُسامَة=1
 جست	attested_homograph	544	جَسْت=616 / جُسْت=544 / جِست=1
-جستان	hapax_reading	1	جَسْتَان=6 / جُستان=1
+جستان	hapax_reading	1	جَسْتَان=6 / جُستان=1 / جِسْتان=2
 جستجو	attested_homograph	15	جُسْتُجُو=152 / جُسْتْجُو=15 / جُسْتِجُو=14 / جُسْتَجُو=4
 جستجوی	attested_homograph	15	جُسْتُجُوی=172 / جُسْتْجُوی=15 / جُسْتِجُوی=4
 جستم	attested_homograph	7	جُستَم=17 / جَستَم=7
@@ -8725,12 +8743,13 @@
 جستنا	hapax_reading	1	جَستنا=1 / جُستنا=1
 جستند	attested_homograph	7	جُسْتَنْد=8 / جَسْتَنْد=7
 جستنش	hapax_reading	1	جُستنش=5 / جَستنش=1
-جسته	attested_homograph	10	جُسْتِه=22 / جَسْتَه=10
+جسته	attested_homograph	10	جُسْتِه=22 / جَسْتَه=10 / جِسْتِه=1
 جسته‌ام	hapax_reading	1	جَسته‌ام=1 / جُسته‌ام=1
 جسته‌اند	hapax_reading	1	جَسته‌اند=1 / جُسته‌اند=1
 جستی	attested_homograph	14	جَسْتِی=20 / جُستی=14
 جستید	attested_homograph	8	جَسْتِید=29 / جُسْتِید=8
 جستیم	hapax_reading	1	جُستیم=4 / جِستیم=1
+جست‌وخیز	hapax_reading	1	جُسْتْ‌وخِیز=2 / جِسْت‌وخیز=1
 جست‌و‌خیز	hapax_reading	1	جُسْتْ‌و‌خِیز=2 / جَسْتْ‌و‌خِیز=1
 جسد	rare_reading	2	جَسَد=113 / جَسِد=2
 جسدا	hapax_reading	1	جَسَداً=12 / جُسَدا=1
@@ -8961,7 +8980,7 @@
 جندب	rare_reading	2	جُندَب=8 / جُندُب=2
 جندبادستر	hapax_reading	1	جُندُبادَستَر=1 / جُندِبادَستَر=1
 جندر	hapax_reading	1	جَنْدَر=2 / جِندَر=1
-جندره	hapax_reading	1	جَنْدَرَه=4 / جَنْدَرِه=1
+جندره	hapax_reading	1	جَنْدَرَه=4 / جَنْدَرِه=1 / جِنْدِرِه=2
 جندل	hapax_reading	1	جَنْدَل=17 / جُندَل=1 / جُنَدِل=1
 جنده	rare_reading	4	جِنْدَه=5 / جُنْدَه=4 / جِنْدِه=2 / جَنده=1
 جندک	hapax_reading	1	جُنْدَک=1 / جُنْدِک=1 / جِندَک=1
@@ -8994,6 +9013,7 @@
 جنگ	attested_homograph	751	جَنْگ=1550 / جُنْگ=751 / جِنْگ=20 / جٌنگ=19 / جْنْگ=2
 جنگاه	hapax_reading	1	جَنْگَاه=2 / جُنگاه=1
 جنگجوی	hapax_reading	1	جَنْگْجُوی=3 / جَنْگُجُوی=1
+جنگره	hapax_reading	1	جَنْگَرِه=1 / جِنْگِرِه=1
 جنگل	attested_homograph	204	جَنْگَل=735 / جَنْگْل=204 / جَنگِل=2 / جُنْگْل=1 / جِنگَل=1
 جنگلی	rare_reading	2	جَنْگَلِی=124 / جُنگلی=2
 جنگل‌نوردی	hapax_reading	1	جَنْگَلَ‌نَوَرْدِی=1 / جَنْگَلِ‌نَوَرْدِی=1 / جَنْگَلْ‌نَوَرْدِی=1
@@ -9441,7 +9461,7 @@
 حرف	attested_homograph	24	حَرْف=1921 / حِرَف=24 / حُرف=2 / حْرْف=2
 حرفا	attested_homograph	12	حَرْفَا=54 / حُرَفا=12
 حرفة	rare_reading	2	حُرفَة=2 / حِرْفَة=2 / حَرفَة=1
-حرفت	attested_homograph	15	حَرْفِت=16 / حَرْفَت=15 / حِرفَت=6
+حرفت	attested_homograph	15	حَرْفِت=16 / حَرْفَت=15 / حِرفَت=6 / حِرِفْت=1
 حرفش	attested_homograph	9	حَرْفَش=115 / حَرْفِش=9 / حِرفِش=1
 حرفشم	rare_reading	3	حَرْفِشَم=10 / حَرْفِشُم=3
 حرفه	rare_reading	3	حِرْفِه=174 / حِرْفَه=3 / حَرفه=1
@@ -9557,6 +9577,7 @@
 حسود	hapax_reading	1	حَسُود=22 / حُسود=1
 حسودیش	attested_homograph	6	حَسُودِیش=11 / حِسُّودِیش=6
 حسودیم	rare_reading	4	حَسُودِیم=5 / حِسُّودِیم=4
+حسوم	hapax_reading	1	حُسُوم=4 / حَسّوم=1
 حسک	hapax_reading	1	حَسَک=5 / حَسِک=1
 حسکة	rare_reading	2	حَسَکَة=2 / حِسکَة=2
 حسکلة	hapax_reading	1	حَسکَلَة=1 / حِسکِلَة=1
@@ -10313,7 +10334,7 @@
 خرنه	hapax_reading	1	خِرْنِه=8 / خُرنَه=1
 خرنوب	hapax_reading	1	خَرنوب=3 / خُرنوب=1
 خرنوف	hapax_reading	1	خَرنوف=1 / خُرنوف=1
-خره	attested_homograph	14	خَرِّه=22 / خُرِه=14 / خَرَه=3 / خِرِه=2 / خَرُه=1 / خُرُه=1
+خره	attested_homograph	15	خَرِّه=22 / خُرِه=15 / خَرَه=3 / خِرِه=2 / خَرُه=1 / خُرُه=1
 خرو	attested_homograph	7	خَرْو=8 / خِرْو=7 / خُرو=1
 خروار	rare_reading	2	خَرْوَار=5 / خِروار=2
 خروان	hapax_reading	1	خَرْوان=1 / خُروان=1
@@ -10541,6 +10562,7 @@
 خطری	hapax_reading	1	خَطَرِی=43 / خَطِرَی=1
 خطف	hapax_reading	1	خَطِف=3 / خُطف=1
 خطم	hapax_reading	1	خَطَّم=13 / خَطْم=1
+خطمخالی	hapax_reading	1	خَطمُخالی=1 / خَطْمِخالی=1
 خطمه	hapax_reading	1	خَطمَه=3 / خُطمَه=1
 خطه	attested_homograph	7	خَطُّه=89 / خِطَّه=7
 خطو	hapax_reading	1	خَطو=1 / خُطو=1
@@ -10629,12 +10651,13 @@
 خلشه	hapax_reading	1	خِلَشَه=1 / خِلَشِه=1
 خلشک	hapax_reading	1	خَلُشک=1 / خُلُشک=1
 خلصه	hapax_reading	1	خَلِّصْه=2 / خَلَصَه=1
-خلط	attested_homograph	5	خَلْط=14 / خِلِط=5 / خَلَط=1 / خَلِط=1 / خُلُط=1
+خلط	attested_homograph	5	خَلْط=14 / خِلِط=5 / خَلَط=1 / خَلِط=1 / خُلُط=1 / خِلْط=1
 خلطة	hapax_reading	1	خُلطَة=1 / خِلطَة=1
 خلطه	hapax_reading	1	خَلطه=1 / خِلطه=1
 خلع	attested_homograph	6	خَلَع=9 / خِلَع=6 / خَلْع=3 / خُلع=3
 خلعاء	hapax_reading	1	خَلَعاء=2 / خُلَعاء=1
 خلعت	attested_homograph	5	خَلعَت=5 / خِلْعَت=5
+خلعتی	hapax_reading	1	خِلعتی=2 / خَلْعَتی=1
 خلف	attested_homograph	503	خُلْف=676 / خَلَف=503 / خَلْف=10 / خِلَف=2 / خَلِف=1 / خُلَف=1 / خُلُف=1
 خلفا	attested_homograph	5	خُلَفَا=12 / خلفاً=5
 خلفات	hapax_reading	1	خَلِفات=1 / خُلِفات=1
@@ -10762,6 +10785,7 @@
 خنورآب	hapax_reading	1	خَنورآب=1 / خُنورآب=1
 خنوف	hapax_reading	1	خَنوف=1 / خُنوف=1
 خنک	attested_homograph	34	خُنَک=456 / خُنُک=34 / خِنک=4 / خْنْک=2 / خٌنٌک=1
+خنکا	hapax_reading	1	خُنُکا=1 / خُنَکا=1
 خنکای	rare_reading	2	خُنْکَای=4 / خُنَکَای=2
 خنکش	hapax_reading	1	خُنَکَش=5 / خُنَکِش=1
 خنکی	rare_reading	3	خُنَکِی=51 / خْنْکْی=3
@@ -10858,6 +10882,7 @@
 خورد	attested_homograph	110	خُورْد=2294 / خُورَد=110 / خْوَرد=22 / خَوَرد=14 / خَوْرد=3
 خوردار	rare_reading	3	خُورْدَار=12 / خَوَرْدار=3 / خَوِردار=1
 خوردس	hapax_reading	1	خوردَس=1 / خوردِس=1
+خوردش	hapax_reading	1	خُورْدَش=1 / خوردِش=1
 خوردم	rare_reading	4	خُورْدَم=375 / خورَدَم=4 / خوردُم=1
 خوردن	rare_reading	4	خُورْدَن=1351 / خَوردن=4
 خوردند	hapax_reading	1	خُورْدَنْد=93 / خَوردند=1 / خُورَدَنْد=1
@@ -11293,6 +11318,7 @@
 دخلة	rare_reading	2	دَخلَة=3 / دِخلَة=2 / دُخلَة=1
 دخلت	attested_homograph	6	دَخَلَت=6 / دَخَلْت=6 / دُخِلَت=1
 دخلوا	hapax_reading	1	دَخَلُوا=28 / دَخَلِوْا=1
+دخمسه	hapax_reading	1	دَخْمَسِه=1 / دَخْمِسِه=1
 دخمه	rare_reading	3	دَخْمَه=8 / دَخْمِه=3
 دخن	rare_reading	2	دَخَن=5 / دُخَن=2 / دَخِن=1
 دخنان	hapax_reading	1	دَخنان=1 / دُخنان=1
@@ -11330,6 +11356,7 @@
 درامون	hapax_reading	1	دَرَامُون=2 / دِرامون=1
 دران	rare_reading	4	دُران=5 / دِران=4 / دَران=2
 درانک	hapax_reading	1	دَرَانَک=2 / دَرانِک=1
+درانی	hapax_reading	1	دُرَّانِی=49 / دَرانی=1
 دراورد	hapax_reading	1	دَرَاوُرْد=4 / دَراوَرد=1 / دِراَوُرد=1
 دراون	hapax_reading	1	دَراوُن=1 / دِراوِن=1
 دراک	attested_homograph	5	دَرَّاک=8 / دِرَاک=5
@@ -11350,7 +11377,7 @@
 دربه	hapax_reading	1	دِرْبَه=3 / دَربِه=1 / دَرْبَه=1
 دربی	rare_reading	3	دِرْبِی=25 / دَرْبِی=3 / درِبی=1 / دِرَبی=1
 درة	attested_homograph	6	دَرَّة=14 / دُرّة=6
-درت	attested_homograph	14	دِرْت=25 / دَرَت=14 / دُرَت=3
+درت	attested_homograph	14	دِرْت=25 / دَرَت=14 / دُرَت=3 / دَرِت=1
 درتاب	hapax_reading	1	دَرتاب=1 / دُرتاب=1
 درتی	hapax_reading	1	دِرتی=3 / دُرُتی=1
 درج	attested_homograph	49	دُرْج=114 / دَرْج=49 / دَرَج=2 / درِج=1 / دُرَج=1
@@ -11738,6 +11765,7 @@
 دقه	hapax_reading	1	دَقَّه=2 / دَقِّه=1
 دقوس	hapax_reading	1	دَقوس=1 / دُقوس=1
 دقی	hapax_reading	1	دُقَّی=18 / دَقی=1
+دقیانوس	hapax_reading	1	دَقِیَانُوس=3 / دَقْیانوس=1
 دقیق	rare_reading	2	دَقِیق=1022 / دْقْیْق=2
 دقیقتری	rare_reading	2	دَقِیقَتَرِی=2 / دَقِیقْتَرِی=2
 دقیقه	rare_reading	4	دَقِیقِه=560 / دَقِیقَه=4
@@ -11803,7 +11831,7 @@
 دلندی	hapax_reading	1	دَلَندی=1 / دِلَندی=1
 دلنشینش	rare_reading	4	دِلْنِشِینَش=24 / دِلْنِشِینِش=4
 دلنگ	rare_reading	2	دَلَنْگ=4 / دِلِنْگ=2 / دُلَنْگ=1
-دله	attested_homograph	23	دِلِه=39 / دَلَه=23 / دَلْه=2 / دَلِه=1 / دِلَه=1
+دله	attested_homograph	23	دِلِه=39 / دَلَه=23 / دَلْه=2 / دَلِه=2 / دِلَه=1
 دلهرا	hapax_reading	1	دِلهَرا=1 / دِلهِرا=1
 دلهره	rare_reading	3	دِلْهُرِه=12 / دِلْهُرَه=3
 دلهم	hapax_reading	1	دَلَّهُم=5 / دَلهَم=1 / دُلهَم=1
@@ -11847,6 +11875,7 @@
 دماغ	attested_homograph	26	دَمَاغ=58 / دِمَاغ=26 / دُماغ=5 / دٍماغ=1
 دماغش	rare_reading	2	دُماغِش=2 / دِماغش=2
 دماغم	hapax_reading	1	دَمَاغَم=1 / دِماغم=1
+دماغی	hapax_reading	1	دِماغی=5 / دَماغی=1
 دمال	rare_reading	2	دُمَّال=4 / دَمَال=2
 دمالق	hapax_reading	1	دَمالِق=1 / دُمالِق=1
 دمان	rare_reading	3	دَمَان=12 / دُمان=3 / دِمان=2
@@ -11911,7 +11940,9 @@
 دمین	hapax_reading	1	دِمین=3 / دَمین=1 / دُمین=1
 دمیک	rare_reading	2	دَمَیَک=4 / دَمْیَک=2
 دم‌آب	hapax_reading	1	دَم‌آب=1 / دُم‌آب=1
+دم‌باریک	hapax_reading	1	دَم‌باریک=3 / دُمْ‌باریک=1
 دم‌باز	hapax_reading	1	دَم‌باز=1 / دُم‌باز=1
+دم‌دار	hapax_reading	1	دُمْ‌دَار=5 / دَمْ‌دار=1
 دم‌دم	rare_reading	2	دُم‌دُم=3 / دِم‌دِم=2 / دَم‌دَم=1
 دم‌ها	hapax_reading	1	دَم‌ها=1 / دُم‌ها=1
 دم‌های	rare_reading	3	دُم‌های=6 / دَم‌های=3 / دِم‌های=1
@@ -12202,7 +12233,7 @@
 دوم	attested_homograph	86	دُوُّم=2277 / دَوَم=86 / دُوِم=15 / دَوم=3 / دوٌم=1 / دْوْم=1
 دومان	hapax_reading	1	دَوَمان=1 / دِومان=1
 دومة	hapax_reading	1	دَومَة=2 / دُومَة=1
-دومش	attested_homograph	8	دُوُّمَش=18 / دُومَش=8
+دومش	attested_homograph	8	دُوُّمَش=18 / دُومَش=8 / دومِش=1
 دومن	hapax_reading	1	دومَن=2 / دومِن=1
 دومه	rare_reading	3	دُوّمِه=11 / دَوْمَه=3 / دُومَه=2
 دومی	attested_homograph	7	دُوُّمِی=86 / دُومَی=7
@@ -12929,14 +12960,14 @@
 ردلف	hapax_reading	1	رَدْلُف=1 / رُدُلف=1
 ردم	hapax_reading	1	رَدَم=12 / رَدْم=1 / رُدُم=1
 ردن	rare_reading	3	رَدَن=4 / رُدُن=3 / رَدْن=1
-رده	attested_homograph	30	رَدِه=33 / رَدَه=30 / رِدِه=6 / رُده=5 / رَدْه=2
+رده	attested_homograph	30	رَدِه=34 / رَدَه=30 / رِدِه=6 / رُده=5 / رَدْه=2
 ردها	hapax_reading	1	رَدَّهَا=7 / رَدِّهَا=1 / رُدّها=1
 ردو	hapax_reading	1	رَدْو=1 / رِدو=1
 ردوا	hapax_reading	1	رُدُّوا=44 / رَدُّوا=1 / رُدّوُا=1
 ردوه	hapax_reading	1	رَدُّوه=5 / رِدوه=1
 ردپای	attested_homograph	5	رَدِّپَای=5 / رَدْپَای=5
 ردکلیف	rare_reading	2	رَدکلیف=2 / رِدْکْلِیف=2
-ردی	attested_homograph	16	رَدِی=49 / رِدی=16 / رَدَی=2 / رَدْی=1 / رُدی=1
+ردی	attested_homograph	16	رَدِی=50 / رِدی=16 / رَدَی=2 / رَدْی=1 / رُدی=1
 ردیة	hapax_reading	1	رِدْیَة=3 / رَدیَة=1
 ردینگ	hapax_reading	1	رِدینگ=5 / رُدینگ=1
 رذال	hapax_reading	1	رُذال=1 / رِذال=1
@@ -13078,7 +13109,7 @@
 رشنواد	hapax_reading	1	رَشْنَوَاد=3 / رَشْنُوَاد=1
 رشه	hapax_reading	1	رَشه=1 / رِشه=1
 رشوة	rare_reading	2	رَشْوَة=2 / رُشْوَة=2 / رِشْوَة=2
-رشوه	hapax_reading	1	رِشْوِه=30 / رِشْوَه=1
+رشوه	hapax_reading	1	رِشْوِه=30 / رِشْوَه=1 / رُشْوِه=1
 رشک	attested_homograph	11	رَشْک=32 / رِشْک=11 / رُشک=1
 رشکن	hapax_reading	1	رَشْکِن=2 / رِشکِن=1
 رشکناک	hapax_reading	1	رَشْکْنَاک=2 / رِشکناک=1
@@ -13178,7 +13209,7 @@
 رفاهت	rare_reading	2	رِفَاهَت=7 / رِفَاهِت=2 / رَفاهَت=1
 رفاهی	hapax_reading	1	رِفَاهِی=83 / رفاهیٰ=1
 رفة	hapax_reading	1	رُفَة=1 / رِفَة=1
-رفت	attested_homograph	39	رَفْت=2821 / رُفَت=39 / رِفت=1 / رْفْت=1
+رفت	attested_homograph	39	رَفْت=2821 / رُفَت=39 / رِفت=1 / رْفْت=1 / رُفْت=1
 رفتارتان	rare_reading	3	رَفْتَارِتَان=5 / رَفْتَارَتَان=3 / رَفْتَارْتَان=1
 رفتارش	attested_homograph	13	رَفْتَارَش=117 / رَفْتَارِش=13
 رفتارشان	attested_homograph	7	رَفْتَارِشَان=11 / رَفْتَارَشَان=7 / رَفْتَارْشَان=2
@@ -13802,6 +13833,7 @@
 زاگرس	hapax_reading	1	زَاگْرُس=8 / زاگُرس=1
 زایجه	hapax_reading	1	زایجَه=1 / زایجِه=1
 زاید	attested_homograph	7	زَایِد=9 / زایَد=7
+زایمان	hapax_reading	1	زَایِمَان=46 / زایْمان=1
 زاینده	hapax_reading	1	زَایَنْدِه=6 / زَایَنْدَه=1
 زاییده	hapax_reading	1	زَایِیدِه=3 / زاییدَه=1
 زب	rare_reading	3	زِب=10 / زَب=3 / زُبّ=2
@@ -13816,6 +13848,7 @@
 زبانه	rare_reading	4	زَبَانِه=26 / زُبَانَه=4 / زَبَانَه=3
 زبانی	rare_reading	2	زَبَانِی=164 / زُبانَی=2
 زبانیان	hapax_reading	1	زَبانیان=1 / زُبَانِیَان=1
+زبان‌پس‌قفا	hapax_reading	1	زَبان‌پِس‌قَفا=1 / زَبانْ‌پَسْ‌قَفا=1
 زبد	rare_reading	2	زَبَد=19 / زُبَد=2
 زبدة	rare_reading	3	زُبْدَة=8 / زَبَدَة=3
 زبدی	attested_homograph	7	زِبِدی=16 / زَبْدِی=7 / زُبْدِی=4 / زِبَدی=2 / زَبَدی=1
@@ -13985,6 +14018,7 @@
 زعما	hapax_reading	1	زَعماً=1 / زُعما=1
 زعمت	hapax_reading	1	زَعَمْت=4 / زعمَت=1
 زعو	hapax_reading	1	زعِو=1 / زَعْو=1
+زغ	rare_reading	2	زَغ=2 / زُغّ=2
 زغار	hapax_reading	1	زَغار=1 / زُغار=1
 زغال	rare_reading	2	زُغَال=64 / زَغال=2 / زِغال=1
 زغب	rare_reading	2	زَغَب=2 / زُغَب=2 / زَغِب=1
@@ -13995,7 +14029,7 @@
 زغن	hapax_reading	1	زَغَن=7 / زِغن=1
 زغیر	hapax_reading	1	زَغیر=1 / زِغِیر=1
 زفان	hapax_reading	1	زَفان=1 / زُفان=1
-زفت	attested_homograph	9	زُفت=10 / زَفْت=9 / زِفَت=3
+زفت	attested_homograph	9	زُفت=10 / زَفْت=9 / زِفَت=3 / زِفْت=1
 زفتا	hapax_reading	1	زُفتا=1 / زِفتا=1
 زفتی	hapax_reading	1	زُفتی=3 / زِفْتِی=1
 زفر	rare_reading	3	زُفَر=12 / زَفَر=3 / زِفر=3 / زَفْر=2
@@ -14205,7 +14239,7 @@
 زهکشی	rare_reading	4	زَهِکْشِی=5 / زِهْکِشِی=4 / زَهْکِشِی=2 / زَهْکَشِی=1 / زِهِکِشِی=1 / زِهْکْشِی=1
 زهیر	attested_homograph	6	زُهَیْر=30 / زَهِیر=6
 زو	attested_homograph	14	زَو=41 / زُو=14 / زِو=9
-زوار	attested_homograph	8	زُوَّار=65 / زَوَار=8 / زِوار=2
+زوار	attested_homograph	8	زُوَّار=65 / زَوَار=8 / زِوار=2 / زَوّار=1
 زوارق	hapax_reading	1	زَوارِق=1 / زِوارَق=1
 زواره	attested_homograph	5	زَوَارَه=5 / زَوَارِه=5 / زِواره=2 / زُواره=1
 زوال	rare_reading	2	زَوَال=32 / زُوَال=2 / زِوَال=2
@@ -14514,6 +14548,7 @@
 سب	attested_homograph	7	سَبّ=52 / سُب=7 / سِب=1
 سبا	hapax_reading	1	سَبَا=14 / سِبا=1
 سباء	rare_reading	2	سَباء=2 / سِباء=2
+سبات	hapax_reading	1	سُبَات=3 / سَبات=1
 سبار	hapax_reading	1	سِبَار=2 / سَبَار=1
 سباری	hapax_reading	1	سِبَارِی=3 / سَبَارِی=1
 سباط	hapax_reading	1	سَباط=1 / سُباط=1
@@ -14609,7 +14644,7 @@
 ستربانگ	hapax_reading	1	سُتُرْبَانَگ=1 / سُتُرْبَانْگ=1
 سترد	hapax_reading	1	سِتُرد=4 / سُترد=1
 سترده	rare_reading	2	سِتُرْده=3 / سُتُرْدَه=2
-ستره	rare_reading	3	سِتِرَه=4 / سُتُرَّه=3
+ستره	rare_reading	3	سِتِرَه=4 / سُتُرَّه=3 / سِتْرِه=1
 سترون	rare_reading	4	سَتَرْوَن=5 / سِتَروَن=4 / سُتُرْوَن=2
 سترک	hapax_reading	1	سَتْرِک=1 / سُتُرک=1 / سِتَرَک=1 / سِتُرک=1
 سترگ	attested_homograph	8	سِتُرْگ=15 / سُتُرْگ=8 / سَتُرْگ=2
@@ -14735,6 +14770,7 @@
 سدد	hapax_reading	1	سَدَّد=5 / سَدِّد=1 / سِدِد=1
 سدر	attested_homograph	35	سِدِر=36 / سَدَر=35 / سِدْر=14 / سِدَر=2 / سَدِر=1 / سَدْر=1
 سدرة	hapax_reading	1	سِدْرَة=10 / سِدَرَة=1
+سدرمه	hapax_reading	1	سَدَّرمَه=1 / سِدِرْمِه=1
 سدره	attested_homograph	7	سِدرَه=14 / سَدرِه=7 / سُدره=3 / سِدرِه=1
 سدس	rare_reading	2	سُدْس=15 / سِدِس=2 / سٌدس=1 / سَدَس=1 / سَدْس=1 / سُدِس=1
 سدسی	hapax_reading	1	سَدُسی=1 / سُدسی=1
@@ -14787,7 +14823,7 @@
 سرایو	hapax_reading	1	سَرایو=1 / سُرایو=1
 سرایی	rare_reading	3	سُرَایِی=28 / سَرایی=3
 سراییدن	hapax_reading	1	سَرَایِیدَن=2 / سُراییدن=1 / سِرَایِیدَن=1
-سرب	attested_homograph	5	سُرْب=24 / سَرَب=5 / سَرِب=2 / سَرْب=1 / سِرب=1
+سرب	attested_homograph	5	سُرْب=24 / سَرَب=5 / سَرِب=2 / سَرْب=1 / سِرب=1 / سُرُب=1
 سربالا	hapax_reading	1	سَرْبَالَا=1 / سربالاً=1
 سربسته	hapax_reading	1	سَرْبَسْتِه=4 / سَرْبَسْتَه=1
 سربن	hapax_reading	1	سُربُن=1 / سِربِن=1
@@ -15011,6 +15047,7 @@
 سعران	hapax_reading	1	سَعَران=1 / سِعران=1
 سعرد	hapax_reading	1	سِعِرْد=1 / سِعْرِد=1
 سعره	hapax_reading	1	سَعرَه=1 / سُعرَه=1
+سعله	hapax_reading	1	سُعلَه=1 / سَعْلِه=1
 سعن	hapax_reading	1	سَعن=1 / سُعن=1
 سعنه	hapax_reading	1	سَعنَه=1 / سُعنَه=1
 سعه	hapax_reading	1	سِعَه=3 / سَعَه=1 / سِعِه=1
@@ -15089,6 +15126,7 @@
 سفیر	hapax_reading	1	سَفِیر=31 / سِفیر=1
 سفیره	hapax_reading	1	سَفیرَه=2 / سِفیرَه=1
 سفینه	attested_homograph	6	سَفِینِه=36 / سَفِینَه=6
+سق	hapax_reading	1	سَقّ=3 / سِق=1
 سقاط	hapax_reading	1	سُقاط=1 / سِقاط=1
 سقال	hapax_reading	1	سَقَّال=1 / سِقال=1
 سقام	hapax_reading	1	سَقَام=3 / سِقام=1
@@ -15156,6 +15194,7 @@
 سلف	attested_homograph	17	سَلَف=75 / سِلْف=17 / سَلِف=4 / سُلْف=4 / سَلْف=1 / سِلِف=1
 سلفة	hapax_reading	1	سِلْفَة=2 / سَلَفَة=1 / سَلِفَة=1
 سلفدان	hapax_reading	1	سَلَفدان=1 / سِلفدان=1
+سلفدانی	hapax_reading	1	سَلَفدانی=1 / سِلِفْدانی=1
 سلفی	attested_homograph	11	سَلَفِی=23 / سِلْفِی=11 / سِلَفی=1
 سلفیت	hapax_reading	1	سِلفیت=2 / سَلَفیت=1 / سَلْفیت=1
 سلق	rare_reading	2	سُلُق=3 / سَلْق=2 / سِلَق=2
@@ -16071,6 +16110,7 @@
 شبیه	rare_reading	3	شَبِیه=426 / شَبَیْه=3 / شِبیه=1
 شب‌هنگام	hapax_reading	1	شَبْ‌هِنْگَام=5 / شَب‌هَنگام=1
 شب‌پر	hapax_reading	1	شَب‌پَر=1 / شِب‌پُر=1
+شب‌چره	hapax_reading	1	شَبْ‌چَرِه=1 / شَبْ‌چِرِه=1
 شت	rare_reading	2	شَت=17 / شُت=2 / شِت=1
 شتا	rare_reading	3	شِتَا=4 / شَتا=3 / شْتَا=3 / شُتا=1
 شتابی	hapax_reading	1	شِتَابِی=2 / شَتابی=1
@@ -16080,11 +16120,14 @@
 شتر	attested_homograph	10	شُتُر=77 / شَتَر=10 / شَتْر=3 / شُتَر=1 / شِتر=1
 شتربانی	hapax_reading	1	شَتْرْبَانِی=1 / شُتُربانی=1
 شترة	hapax_reading	1	شَتَرَة=1 / شُترَة=1
+شتره	hapax_reading	1	شَتَرِه=1 / شِتِرِه=1
 شتفت	hapax_reading	1	شِتَفْت=1 / شِتِفْت=1
 شتل	rare_reading	3	شُتُل=9 / شَتَل=3 / شِتَل=1
 شتن	hapax_reading	1	شَتَن=3 / شَتْن=1
+شتک	hapax_reading	1	شَتَک=1 / شِتَک=1
 شتکار	hapax_reading	1	شَتْکَار=2 / شُتْکَار=1 / شِتْکَار=1
 شتی	rare_reading	3	شَتَّی=24 / شِتی=3 / شْتِی=2 / شَتِی=1
+شتیل	hapax_reading	1	شَتیَل=1 / شِتیل=1
 شتیم	hapax_reading	1	شَتِیم=2 / شُتَیم=1
 شث	hapax_reading	1	شِث=2 / شَث=1
 شثر	hapax_reading	1	شَثَر=1 / شِثر=1
@@ -16141,7 +16184,7 @@
 شدن	rare_reading	3	شُدَن=3903 / شَدَن=3 / شَدْن=1 / شِدِن=1 / شْدْن=1
 شدنش	attested_homograph	9	شُدَنَش=43 / شُدَنِش=9
 شدن‌شان	rare_reading	2	شُدَنِ‌شَان=2 / شُدَنْ‌شَان=2
-شده	attested_homograph	9	شُدِه=12269 / شِدَّه=9 / شْدْه=6 / شَدَه=5 / شَدِه=4 / شِدِه=2 / شَدْه=1 / شُدْه=1
+شده	attested_homograph	9	شُدِه=12269 / شِدَّه=9 / شْدْه=6 / شَدَه=5 / شَدِه=5 / شِدِه=2 / شَدْه=1 / شُدْه=1
 شدو	hapax_reading	1	شَدو=15 / شُدو=1
 شدگان	hapax_reading	1	شُدِگَان=7 / شُدَگَان=1
 شدگی	hapax_reading	1	شُدِگِی=11 / شُدَگِی=1
@@ -16206,6 +16249,7 @@
 شرف‌الدین	hapax_reading	1	شَرَفُ‌الدِّین=5 / شرف‌الدٌین=1
 شرق	attested_homograph	7	شَرْق=135 / شَرَق=7 / شَرِق=3 / شِرَق=3 / شُرُق=1
 شرقة	hapax_reading	1	شَرَقَة=2 / شَرقِة=1 / شَرِقَة=1 / شَرْقَة=1 / شُرقَة=1
+شرقی	hapax_reading	1	شَرْقِی=145 / شَرَقّی=1
 شرم	attested_homograph	13	شَرْم=23 / شَرَم=13 / شِرَم=3
 شرمن	hapax_reading	1	شِرمن=4 / شَرمِن=1
 شرمنده	rare_reading	2	شَرْمَنْدِه=60 / شَرْمَنْدَه=2 / شَرْمِنْدَه=1
@@ -16406,10 +16450,12 @@
 شلتن	hapax_reading	1	شِلتَن=3 / شُلتَن=1
 شلخ	hapax_reading	1	شَلخ=2 / شِلَخ=1
 شلختا	hapax_reading	1	شِلَختا=2 / شِلِختا=1
+شلخته	hapax_reading	1	شَلَخْتِه=29 / شِلَخْتِه=1
 شلدره	hapax_reading	1	شِلدره=2 / شُلدره=1
 شلدون	hapax_reading	1	شَلدون=1 / شِلدون=1
 شلسویگ	rare_reading	2	شِلِسْویْگ=3 / شْلِسْویگ=2
 شلف	hapax_reading	1	شَلْف=7 / شَلِف=1 / شِلف=1
+شلفتی	hapax_reading	1	شُلُفتی=1 / شِلِفْتی=1
 شلق	rare_reading	2	شَلْق=7 / شُلق=2
 شلم	rare_reading	3	شَلَم=9 / شِلِم=3 / شَلِم=2 / شُلُم=2 / شَلْم=1
 شلمابه	hapax_reading	1	شَلَمَابَه=1 / شَلْمَابَه=1
@@ -16419,7 +16465,7 @@
 شلمه	hapax_reading	1	شَلمِه=1 / شَلَمَه=1 / شِلمه=1
 شلمک	hapax_reading	1	شَلْمَک=2 / شَلِمُک=1
 شلنگ	hapax_reading	1	شِلَنْگ=57 / شَلَنْگ=1 / شِلِنْگ=1
-شله	attested_homograph	12	شُلِه=21 / شَلِه=12 / شُلَه=4 / شِلَه=3 / شَلَه=2
+شله	attested_homograph	12	شُلِه=21 / شَلِه=12 / شُلَه=4 / شِلَه=3 / شَلَه=2 / شِلِّه=1
 شلو	rare_reading	3	شَلْو=14 / شِلْو=3 / شُلو=1
 شلوار	rare_reading	2	شَلْوَار=499 / شِلوار=2 / شُلْوَار=1 / شْلْوَار=1
 شلوارت	attested_homograph	10	شَلْوَارَت=13 / شَلْوَارْت=10 / شَلْوَارِت=1
@@ -17094,9 +17140,10 @@
 صراحت	rare_reading	2	صِرَاحَت=18 / صَرَاحَت=2
 صراحی	hapax_reading	1	صُرَاحِی=30 / صِرٰاحی=1
 صرار	rare_reading	3	صَرَار=3 / صِرار=3
-صراط	hapax_reading	1	صِرَاط=118 / صُراط=1
+صراط	hapax_reading	1	صِرَاط=118 / صُراط=1 / صَراط=1
 صراطا	rare_reading	4	صِرَاطَاً=9 / صِرَاطًا=4
 صراف	rare_reading	2	صَرَّاف=51 / صِرَاف=2
+صرافت	hapax_reading	1	صِرَافَت=2 / صَرافَت=1
 صرام	rare_reading	2	صَرَام=2 / صِرام=2 / صُرام=1
 صرب	rare_reading	4	صِرْب=8 / صَرْب=4 / صَرَب=1 / صُرب=1
 صربة	hapax_reading	1	صَرَبَة=2 / صِرْبَة=1
@@ -17411,6 +17458,7 @@
 ضفدع	rare_reading	2	ضِفدَع=2 / ضِفدِع=2 / ضَفدَع=1 / ضُفدَع=1
 ضفدعة	hapax_reading	1	ضَفدَعَة=1 / ضِفدِعَة=1
 ضفر	hapax_reading	1	ضَفِر=4 / ضَفْر=1 / ضُفُر=1
+ضفط	hapax_reading	1	ضَفَط=2 / ضَفْط=1
 ضل	hapax_reading	1	ضَلّ=123 / ضُلّ=1 / ضْل=1
 ضلاضل	hapax_reading	1	ضَلاضِل=1 / ضُلاضِل=1
 ضلال	rare_reading	2	ضَلَال=105 / ضُلّال=2 / ضِلال=2
@@ -17983,7 +18031,7 @@
 عذوبت	hapax_reading	1	عَذوبَت=2 / عُذوبَت=1
 عذیب	hapax_reading	1	عَذیب=3 / عُذَیب=1
 عذیر	hapax_reading	1	عَذیر=1 / عُذیر=1
-عر	hapax_reading	1	عَر=6 / عِر=1
+عر	hapax_reading	1	عَر=6 / عِر=1 / عُرّ=1
 عراب	hapax_reading	1	عَرّاب=2 / عِراب=1
 عرابه	hapax_reading	1	عَرَّابَه=15 / عَرَّابِه=1
 عرابی	hapax_reading	1	عُرابی=3 / عَرابی=1
@@ -18309,6 +18357,7 @@
 عقلاء	hapax_reading	1	عَقلاء=1 / عُقَلاء=1
 عقلة	hapax_reading	1	عَقلَة=1 / عُقلَة=1
 عقله	rare_reading	3	عَقْلُه=3 / عَقْلِه=3 / عَقْلَه=1
+عقل‌رس	hapax_reading	1	عَقل‌رَس=1 / عَقلْ‌رِس=1
 عقل‌مان	hapax_reading	1	عَقْلِ‌مَان=1 / عَقْلْ‌مَان=1
 عقم	rare_reading	2	عَقَم=4 / عُقُم=2 / عِقم=1
 عقمة	hapax_reading	1	عَقَمَة=2 / عُقمَة=1 / عِقمَة=1
@@ -18348,6 +18397,7 @@
 علبة	hapax_reading	1	عُلبَة=2 / عِلبَة=1
 علت	rare_reading	2	عِلَّت=1144 / علُت=2 / عَلَت=1
 علتش	attested_homograph	18	عِلَّتَش=19 / عِلَتِش=18
+علتو	hapax_reading	1	عَلِّتو=1 / عِلَّتو=1
 علث	hapax_reading	1	عَلَث=3 / عَلِث=1 / عِلث=1
 علج	hapax_reading	1	عَلَج=2 / عَلِج=1 / عُلَج=1 / عِلج=1
 علجان	hapax_reading	1	عَلَجان=2 / عُلجان=1
@@ -18709,7 +18759,7 @@
 غدارة	hapax_reading	1	غُدارَة=1 / غِدارَة=1
 غدافل	hapax_reading	1	غَدافِل=1 / غُدافِل=1
 غدان	hapax_reading	1	غَدان=1 / غِدان=1
-غدد	hapax_reading	1	غُدَد=7 / غَدَد=1
+غدد	hapax_reading	1	غُدَد=7 / غَدَد=1 / غُدُد=1
 غدر	rare_reading	2	غَدَر=13 / غَدْر=2 / غُدَر=2 / غُدُر=1
 غدرات	hapax_reading	1	غُدرات=1 / غِدرات=1
 غدرة	hapax_reading	1	غَدَرَة=2 / غَدِرَة=1 / غُدرَة=1 / غِدرَة=1
@@ -18885,7 +18935,7 @@
 غلب	rare_reading	2	غَلَب=6 / غُلُب=2
 غلبا	hapax_reading	1	غُلْباً=3 / غَلبا=1
 غلبت	attested_homograph	5	غَلَبَت=12 / غُلِبَت=5 / غَلَبْت=2
-غلبه	rare_reading	4	غَلَبِه=159 / غَلَبَه=4
+غلبه	rare_reading	4	غَلَبِه=159 / غَلَبَه=4 / غُلْبِه=1
 غلت	attested_homograph	5	غَلْت=17 / غُلَّت=5
 غلتة	hapax_reading	1	غَلَتَة=2 / غُلتَة=1
 غلتی	hapax_reading	1	غَلْتِی=3 / غَلَتِی=1
@@ -18997,6 +19047,7 @@
 غوک‌جامه	hapax_reading	1	غوک‌جامَه=1 / غوک‌جامِه=1
 غویا	hapax_reading	1	غَویاً=2 / غُویا=1
 غویه	hapax_reading	1	غویَه=1 / غویِه=1
+غژغژ	hapax_reading	1	غَژْغَژ=2 / غِژْغِژ=1
 غژم	hapax_reading	1	غَژَم=1 / غُژم=1
 غژنگ	hapax_reading	1	غَژَنگ=1 / غُژنَگ=1
 غژیدن	hapax_reading	1	غَژیدَن=1 / غِژیدَن=1
@@ -19100,7 +19151,7 @@
 فاضت	hapax_reading	1	فاضَت=1 / فاضِت=1
 فاطم	hapax_reading	1	فاطُم=1 / فاطِم=1
 فاطمةالزهراء	attested_homograph	5	فاطِمَةُالزّهراء=8 / فاطِمَةِالزَّهراء=5
-فاطمه	hapax_reading	1	فَاطِمِه=379 / فَاطِمَه=1
+فاطمه	hapax_reading	1	فَاطِمِه=379 / فَاطِمَه=1 / فاطْمِه=1
 فاعلاتن	rare_reading	2	فاعِلاتُن=23 / فَاعِلَاتَن=2
 فاعلن	rare_reading	2	فَاعِلُن=11 / فَاعِلَن=2
 فاغیه	hapax_reading	1	فاغیَه=1 / فاغیِه=1
@@ -19292,7 +19343,7 @@
 فرب	hapax_reading	1	فَرَب=20 / فَرْب=1
 فربر	hapax_reading	1	فَرَبر=2 / فِربر=1
 فربیون	hapax_reading	1	فَربیون=1 / فُرْبِیُون=1
-فرت	attested_homograph	7	فَرَت=23 / فُرت=7 / فِرِت=4 / فَرْت=2
+فرت	attested_homograph	7	فَرَت=23 / فُرت=7 / فِرِت=4 / فَرْت=2 / فِرْت=1
 فرترکه	hapax_reading	1	فَرَتَرَکه=3 / فْرَتَرَکه=1
 فرتو	hapax_reading	1	فَرتو=1 / فِرتو=1
 فرتور	hapax_reading	1	فَرْتُور=4 / فَرْتَور=1
@@ -19629,6 +19680,7 @@
 فصلی	attested_homograph	13	فَصْلِی=66 / فَصَلَّی=13 / فَصِلی=1
 فصمت	hapax_reading	1	فصَمَت=1 / فُصِمَت=1
 فضا	hapax_reading	1	فَضَا=485 / فِضَا=1 / فضاً=6
+فضاحت	hapax_reading	1	فَضاحَت=1 / فِضاحَت=1
 فضال	rare_reading	2	فَضّال=3 / فِضَال=2
 فضالة	rare_reading	2	فُضَالَة=3 / فَضّالَة=2
 فضة	rare_reading	2	فِضَّة=40 / فَضَّة=2
@@ -19990,6 +20042,7 @@
 قابخانه	hapax_reading	1	قابخانَه=1 / قابخانِه=1
 قابل	hapax_reading	1	قَابِل=1323 / قَابْل=1 / قُابِل=1
 قابلمه	rare_reading	2	قَابْلَمِه=210 / قَابْلَمَه=2
+قابله	hapax_reading	1	قابِلِه=1 / قَابِلَه=1
 قابل‌تجزیه	hapax_reading	1	قَابِلْ‌تَجْزِیِه=2 / قابِلِ‌تَجزیَه=1
 قابل‌توجه	rare_reading	2	قَابِلْ‌تَوَجُّه=30 / قَابِلِ‌تَوَجُّه=2
 قابل‌توجهی	rare_reading	3	قَابِلْ‌تَوَجُّهِی=68 / قابلِ‌توجهی=3 / قَابِلْ‌تَوُجُهِی=1 / قَابِلْ‌تُوجُهِی=1
@@ -20054,6 +20107,7 @@
 قاوردیان	hapax_reading	1	قاوُردیان=2 / قاوَرْدیان=1
 قاپیده	hapax_reading	1	قاپیدَه=1 / قاپیدِه=1
 قاپیدگی	hapax_reading	1	قاپیدَگی=1 / قاپیدِگی=1
+قایم	hapax_reading	1	قَایِم=74 / قایَم=1
 قب	hapax_reading	1	قَب=5 / قُب=1
 قبا	attested_homograph	12	قُبَا=14 / قَبَا=12 / قِبٰا=1
 قباب	rare_reading	3	قِباب=12 / قُباب=3
@@ -20412,6 +20466,7 @@
 قشنگن	rare_reading	2	قشنگِن=2 / قَشَنْگَن=2
 قشنگه	hapax_reading	1	قَشَنْگِه=36 / قَشَنگَه=1 / قِشَنگَه=1
 قشنگی	hapax_reading	1	قَشَنْگِی=214 / قْشْنْگْی=1
+قشه	hapax_reading	1	قُشِه=1 / قَشِه=1
 قشو	hapax_reading	1	قَشُو=1 / قَشْو=1
 قشوان	hapax_reading	1	قَشْوان=1 / قُشْوان=1
 قشور	rare_reading	2	قَشْوَر=3 / قُشور=2
@@ -20431,7 +20486,7 @@
 قصد	rare_reading	3	قَصْد=574 / قَصَد=3 / قُصِد=2 / قَصِد=1 / قِصَد=1
 قصدار	hapax_reading	1	قُصدار=3 / قَصْدَار=1
 قصدة	hapax_reading	1	قِصْدَة=2 / قَصَدَة=1
-قصر	rare_reading	2	قَصْر=60 / قَصِر=2 / قَصَر=1 / قِصَر=1
+قصر	rare_reading	2	قَصْر=60 / قَصِر=2 / قَصَر=1 / قِصَر=1 / قِصِر=1
 قصراء	hapax_reading	1	قَصْرَاء=1 / قُصَراء=1
 قصرة	hapax_reading	1	قَصَرَة=2 / قَصْرَة=1 / قُصرَة=1
 قصرت	rare_reading	2	قَصَّرَت=9 / قَصُرَت=2
@@ -20601,7 +20656,7 @@
 قلفة	hapax_reading	1	قَلْفَة=3 / قُلفَة=1 / قِلفَة=1
 قلفتی	hapax_reading	1	قِلِفتی=2 / قَلفتی=1
 قلفه	hapax_reading	1	قَلَفه=1 / قَلْفَه=1 / قُلفه=1
-قلق	attested_homograph	5	قَلَق=8 / قِلِق=5 / قَلِق=1
+قلق	attested_homograph	5	قَلَق=8 / قِلِق=5 / قَلِق=1 / قُلُّق=1
 قلقدیس	hapax_reading	1	قَلقَدیس=1 / قُلْقَدِیس=1
 قلقل	rare_reading	2	قُلقُل=11 / قِلْقَل=2 / قِلقِل=1
 قلقلان	hapax_reading	1	قُلْقُلَان=2 / قِلقِلان=1
@@ -20633,13 +20688,14 @@
 قلیا	hapax_reading	1	قَلْیَا=2 / قِلْیَا=1
 قلیان	attested_homograph	18	قِلْیَان=20 / قَلِیَان=18 / قَلْیَان=7 / قُلِیان=6 / قُلْیان=1
 قلیب	rare_reading	2	قُلَیب=4 / قَلَیب=2 / قَلِیب=1
+قلیج	hapax_reading	1	قَلیج=1 / قِلیج=1
 قلیس	rare_reading	2	قُلَیس=6 / قَلِیس=2
 قلیف	rare_reading	2	قَلِیف=2 / قِلْیَف=2
 قلیل	attested_homograph	8	قَلِیل=51 / قَلَیْل=8 / قِلیل=1
 قلیلا	attested_homograph	13	قَلِیلًا=157 / قَلَیْلاً=13
 قلیه	rare_reading	2	قَلِیِه=6 / قِلیَه=2 / قَلْیَه=1 / قِلیِه=1
 قلیچی	hapax_reading	1	قَلَیچی=1 / قَلِیچی=1
-قل‌قل	rare_reading	2	قُلْ‌قُل=37 / قَل‌قَل=2 / قٌل‌قٌل=1
+قل‌قل	rare_reading	2	قُلْ‌قُل=37 / قَل‌قَل=2 / قٌل‌قٌل=1 / قِلْ‌قِل=1
 قم	rare_reading	2	قُم=137 / قَمّ=2 / قًم=1
 قماء	hapax_reading	1	قِمَاء=2 / قَماء=1 / قُماء=1
 قمار	attested_homograph	8	قُمَار=52 / قِمَار=8 / قَمار=1
@@ -20722,7 +20778,7 @@
 قنمة	hapax_reading	1	قَنَمَة=2 / قَنِمَة=1
 قنوان	hapax_reading	1	قِنْوَان=2 / قُنْوَان=1
 قنوة	hapax_reading	1	قُنْوَة=1 / قِنْوَة=1
-قنوت	rare_reading	2	قُنُوت=9 / قِنوت=2
+قنوت	rare_reading	2	قُنُوت=9 / قِنوت=2 / قَنوت=1
 قنوج	hapax_reading	1	قَنُّوج=27 / قُنّوج=1 / قِنَّوج=1
 قنوط	hapax_reading	1	قَنُوط=3 / قُنوط=1
 قنوع	hapax_reading	1	قَنوع=1 / قُنوع=1
@@ -20827,6 +20883,7 @@
 قویتری	rare_reading	2	قَوِیتَرِی=8 / قُوَّیْتَرِی=2
 قویم	hapax_reading	1	قَوِیم=2 / قویَم=1
 قویمة	hapax_reading	1	قَوِیمَة=2 / قُوَیمَة=1
+قپ	hapax_reading	1	قَپ=2 / قُپ=1
 قپی	hapax_reading	1	قَپی=1 / قُپی=1
 قچ	rare_reading	3	قُچ=4 / قِچ=3
 قچک	hapax_reading	1	قَچَک=2 / قِچُک=1
@@ -21133,7 +21190,7 @@
 لربک	hapax_reading	1	لِرَبِّک=24 / لِرَبُّک=1
 لرت	rare_reading	2	لُرُت=3 / لِرت=2 / لَرت=1 / لُرِت=1
 لرحمة	hapax_reading	1	لَرَحْمَة=3 / لِرَحْمَة=1
-لرد	attested_homograph	37	لُرْد=103 / لَرْد=37 / لِرِد=35 / لْرد=2
+لرد	attested_homograph	37	لُرْد=103 / لَرْد=37 / لِرِد=35 / لْرد=2 / لِرْد=1
 لردهای	hapax_reading	1	لُردهای=3 / لَردهای=1 / لِردهای=1
 لردگان	hapax_reading	1	لُرْدِگَان=4 / لَردِگان=1
 لردی	rare_reading	2	لُردی=5 / لَردی=2
@@ -21255,7 +21312,7 @@
 لف	attested_homograph	12	لِف=15 / لَفّ=12 / لُف=1
 لفات	hapax_reading	1	لَفات=1 / لُفات=1
 لفاف	rare_reading	2	لِفَاف=4 / لَفّاف=2
-لفت	rare_reading	3	لِفْت=20 / لَفْت=3
+لفت	rare_reading	3	لِفْت=20 / لَفْت=3 / لُفْت=1
 لفتوانی	hapax_reading	1	لَفتَوانی=1 / لَفتُوانی=1
 لفتون	hapax_reading	1	لُفتون=3 / لَفتون=1
 لفق	hapax_reading	1	لَفْق=2 / لِفق=1
@@ -21346,6 +21403,8 @@
 لن	attested_homograph	11	لَن=327 / لِن=11 / لُن=8
 لنا	impossible_initial_shadda	22	لَنَا=351 / لِّنَا=22 / لَنٰا=1 / لُنا=1
 لنارت	hapax_reading	1	لِنارت=3 / لُنارت=1
+لنبر	hapax_reading	1	لَنْبَر=1 / لُنْبَر=1
+لنبه	hapax_reading	1	لُنْبَه=1 / لَنْبَه=1
 لنت	rare_reading	3	لِنْت=20 / لَنُت=3 / لَنِت=1
 لنتر	rare_reading	2	لَنْتَر=4 / لُنُتر=2 / لَنَتر=1
 لنتس	hapax_reading	1	لَنتس=1 / لِنتس=1
@@ -21370,6 +21429,7 @@
 لنگا	hapax_reading	1	لَنگا=3 / لِنگا=1
 لنگان	hapax_reading	1	لَنْگَان=31 / لَنِگان=1
 لنگت	rare_reading	4	لِنْگَت=9 / لِنْگِت=4
+لنگر	hapax_reading	1	لَنْگَر=23 / لِنْگَر=1
 لنگش	attested_homograph	6	لِنْگَش=12 / لَنْگَش=6 / لِنْگِش=3 / لُنْگَش=2 / لَنگِش=1
 لنگن	hapax_reading	1	لَنِگَن=4 / لَنْگَن=1
 لنگه	rare_reading	3	لِنْگِه=41 / لَنگه=3
@@ -21478,6 +21538,7 @@
 لولاک	hapax_reading	1	لَوْلَاک=10 / لُولاک=1
 لولت	hapax_reading	1	لَوَلِت=2 / لولَت=1
 لوله	attested_homograph	6	لُولِه=157 / لُولَه=6
+لولهنگ	hapax_reading	1	لولَهِنگ=1 / لولِهِنْگ=1
 لولو	rare_reading	2	لَوْلَو=6 / لوُلو=2
 لولوا	impossible_initial_shadda	1	لَّوَلَّوْا=2 / لَوَلَّوُا=1
 لولیده	hapax_reading	1	لولیدَه=1 / لولیدِه=1
@@ -21553,6 +21614,7 @@
 لکن	attested_homograph	130	لَکِن=137 / لٰکِن=130 / لَکَن=5 / لَکُنّ=2
 لکنا	attested_homograph	9	لَکُنَّا=17 / لکِنَّا=9
 لکنت	attested_homograph	7	لُکْنَت=20 / لِکُنت=7 / لَکُنْت=6 / لَکَنت=1
+لکنتی	hapax_reading	1	لُکْنَتِی=2 / لَکَنْتی=1
 لکنو	hapax_reading	1	لَکنو=1 / لُکنُو=1
 لکه	rare_reading	3	لَکِّه=107 / لَکَّه=3 / لُکِّه=3 / لِکه=1
 لکو	rare_reading	2	لِکو=10 / لُکو=2 / لَکو=1
@@ -21712,7 +21774,7 @@
 مادرمون	rare_reading	3	مَادِرِمُون=4 / مَادَرِمُون=3
 مادره	hapax_reading	1	مَادَرِه=14 / مادِرِه=1 / مَادِرَه=1
 مادری	hapax_reading	1	مَادَرِی=127 / مَادِرِی=1
-ماده	attested_homograph	14	مَادِه=903 / مَادَه=14
+ماده	attested_homograph	14	مَادِه=904 / مَادَه=14
 ماده‌زای	hapax_reading	1	مادَه‌زای=1 / مادِه‌زای=1
 مادی	rare_reading	2	مَادِّی=169 / مادْی=2
 مادیان	rare_reading	4	مادَیان=7 / مَادِیَان=4
@@ -22383,7 +22445,7 @@
 محب	rare_reading	2	مُحِبّ=92 / مَحَبّ=2
 محبب	hapax_reading	1	مُحَبْب=2 / مُحبَّب=1 / مُحَبِّب=1
 محبت	attested_homograph	28	مُحِبَّت=1553 / مَحَبَّت=28 / مُحَبَّت=5 / مُحبِّت=1
-محبتی	hapax_reading	1	مُحَبَّتِی=28 / مَحَبَّتی=1
+محبتی	hapax_reading	1	مُحَبَّتِی=28 / مَحَبَّتی=1 / مُحِبَّتی=1
 محبت‌آمیزش	hapax_reading	1	مُحِبَّتْ‌آمِیزِش=7 / مُحِبَّتْ‌آمِیزَش=1
 محبره	rare_reading	2	مَحبَرَه=2 / مِحْبَره=2
 محبس	hapax_reading	1	مَحْبَس=4 / مُحبَس=1 / مُحبِس=1 / مِحبَس=1
@@ -22520,7 +22582,7 @@
 محمر	hapax_reading	1	مُحَمَّر=5 / مَحمَر=1 / مُحمِر=1 / مِحمَر=1
 محمض	hapax_reading	1	مَحمَض=1 / مُحمَض=1 / مُحمِض=1
 محمل	hapax_reading	1	مَحْمِل=8 / مُحمِل=1 / مِحمَل=1
-محملی	hapax_reading	1	مَحْمَلِی=2 / مِحمْلی=1
+محملی	hapax_reading	1	مَحْمَلِی=2 / مِحمْلی=1 / مَحْمِلی=1
 محمنة	hapax_reading	1	مَحمَنَة=1 / مُحمِنَة=1
 محموله	rare_reading	4	مَحْمُولِه=19 / مَحْمُولَه=4 / مُحْمُولِه=3
 محمی	attested_homograph	5	مُحَمِّی=8 / مُحِمِی=5 / مَحمِی=1 / مُحْمِی=1
@@ -22917,6 +22979,7 @@
 مرخ	hapax_reading	1	مَرْخ=8 / مَرَخ=1 / مَرِخ=1 / مُرَخ=1 / مِرخ=1
 مرخاء	hapax_reading	1	مَرخاء=1 / مِرخاء=1
 مرخص	hapax_reading	1	مُرَخَّص=52 / مرخًص=1
+مرخصی	hapax_reading	1	مُرَخَصِی=105 / مُرْخَصی=1
 مرد	attested_homograph	1057	مَرْد=2152 / مُرْد=1057 / مَرَدّ=181 / مْرْد=8 / مِرْد=4 / مُرَد=2 / مرُد=1
 مردا	attested_homograph	11	مَرْدَا=26 / مَرَدًّا=11 / مَرَدَا=1 / مُردا=1
 مرداء	hapax_reading	1	مُرَدَاء=2 / مَرداء=1
@@ -23172,6 +23235,7 @@
 مزعم	hapax_reading	1	مَزعَم=1 / مُزعِم=1
 مزق	hapax_reading	1	مَزْق=2 / مِزَق=1
 مزقة	hapax_reading	1	مَزْقَة=1 / مُزقَة=1 / مِزقَة=1
+مزل	hapax_reading	1	مُزِلّ=1 / مَزَلّ=1
 مزلاق	hapax_reading	1	مَزَلاق=1 / مِزلاق=1
 مزلف	hapax_reading	1	مُزَلَّف=5 / مُزْلَف=1 / مُزْلِف=1
 مزلفة	hapax_reading	1	مَزْلَفَة=2 / مُزلِفَة=1
@@ -23181,7 +23245,7 @@
 مزن	rare_reading	3	مَزَن=16 / مُزُن=3 / مِزِن=2 / مَزِن=1 / مَزْن=1
 مزنه	rare_reading	4	مَزِنَه=4 / مُزْنَه=4 / مِزِنَه=2 / مُزْنِه=1 / مِزَنه=1 / مِزِنِه=1
 مزنی	hapax_reading	1	مُزَنِی=5 / مَزَنی=1
-مزه	attested_homograph	7	مَزِه=141 / مَزَه=7 / مِزَّه=4 / مَزْه=1
+مزه	attested_homograph	7	مَزِه=142 / مَزَه=7 / مِزَّه=4 / مَزْه=1
 مزهاش	hapax_reading	1	مَزِهَاش=1 / مَزْهَاش=1
 مزهر	rare_reading	2	مُزهِر=3 / مِزهَر=2
 مزهف	hapax_reading	1	مُزهَف=1 / مُزهِف=1 / مِزهَف=1
@@ -23515,6 +23579,7 @@
 مشتریهایشان	rare_reading	2	مُشْتَرِیهَایِشَان=3 / مُشْتَرِیهَایَشَان=2
 مشتری‌هایتان	rare_reading	2	مُشْتَرِی‌هَایَتَان=2 / مُشْتَرِی‌هَایِتَان=2
 مشتغل	hapax_reading	1	مُشتَغِل=2 / مُشتَغَل=1
+مشتلق	hapax_reading	1	مُشْتَلُق=2 / مُشْتُلُق=1
 مشتمة	hapax_reading	1	مَشْتَمَة=1 / مَشْتِمَة=1
 مشتمل	hapax_reading	1	مُشْتَمِل=27 / مُشتَمَل=1
 مشتن	hapax_reading	1	مُشْتَن=3 / مِشتَن=1
@@ -23526,7 +23591,7 @@
 مشحط	hapax_reading	1	مَشحَط=1 / مِشحَط=1
 مشخص	hapax_reading	1	مُشَخَّص=821 / مُشَخِّص=1 / مْشْخْص=1
 مشخصات	hapax_reading	1	مُشَخَّصَات=96 / مشخصٌات=1
-مشد	hapax_reading	1	مُشِد=2 / مِشد=1
+مشد	hapax_reading	1	مُشِد=2 / مِشد=1 / مَشْد=2
 مشدی	hapax_reading	1	مَشْدِی=10 / مَشَدی=1
 مشر	rare_reading	2	مَشَر=3 / مِشَر=2 / مُشر=1
 مشرب	hapax_reading	1	مَشْرَب=5 / مِشرَب=1
@@ -23787,9 +23852,10 @@
 معاصر	hapax_reading	1	مُعَاصِر=164 / مَعاصِر=1
 معاصی	hapax_reading	1	مَعاصی=3 / مُعاصی=1
 معاضد	hapax_reading	1	مَعاضِد=1 / مُعاضِد=1
-معاف	hapax_reading	1	مُعَاف=40 / مْعَاف=1
+معاف	hapax_reading	1	مُعَاف=40 / مْعَاف=1 / مَعاف=1
 معافر	hapax_reading	1	مَعافِر=2 / مُعافِر=1
 معافری	hapax_reading	1	مَعافِری=3 / مُعافری=1
+معافی	hapax_reading	1	مُعَافِی=8 / مَعافی=1
 معاقب	hapax_reading	1	مُعاقَب=2 / مَعاقِب=1 / مُعاقِب=1
 معاقبه	hapax_reading	1	مُعاقَبَه=1 / مُعاقِبَه=1
 معاقد	hapax_reading	1	مَعاقِد=1 / مُعاقِد=1
@@ -23845,7 +23911,7 @@
 معدلة	hapax_reading	1	مَعدَلَة=1 / مَعدِلَة=1
 معدلت	hapax_reading	1	مَعدَلَت=1 / مَعدِلَت=1
 معدن	attested_homograph	7	مَعْدَن=79 / مَعْدِن=7 / مِعدَن=1
-معده	rare_reading	3	مِعْدِه=62 / مِعْدَه=3
+معده	rare_reading	3	مِعْدِه=62 / مِعْدَه=3 / مَعدِه=1
 معدی	hapax_reading	1	مَعدی=1 / مُعدی=1 / مِعدی=1
 معذب	hapax_reading	1	مُعَذَّب=85 / مَعذِب=1 / مُعَذِّب=1
 معذبهم	rare_reading	2	مُعَذِّبَهُم=6 / مُعَذِّبُهُم=2
@@ -24739,6 +24805,7 @@
 منیژه	rare_reading	4	مَنِیژِه=10 / مَنِیژَه=4
 من‌باب	hapax_reading	1	مَنْ‌بَاب=2 / مِن‌باب=1
 من‌بعد	attested_homograph	6	مَنْ‌بَعْد=7 / مِن‌بَعد=6
+من‌درآوردی	hapax_reading	1	مَنْ‌دَرْآوَرْدِی=8 / مَن‌دَرآوُرْدی=1
 من‌من	rare_reading	3	مِن‌مِن=7 / مَنْ‌مَن=3
 مه	attested_homograph	204	مِه=440 / مَه=204 / مُه=1
 مها	rare_reading	2	مَها=7 / مِها=2 / مُها=1
@@ -25988,6 +26055,7 @@
 نتف	hapax_reading	1	نَتَف=2 / نَتِف=1 / نَتْف=1 / نُتَف=1
 نتفة	hapax_reading	1	نُتَفَة=2 / نُتْفَة=1
 نتفتر	hapax_reading	1	نُتَفتَر=1 / نِتَفْتَر=1
+نتق	hapax_reading	1	نَتْق=2 / نُتُق=1
 نتل	rare_reading	2	نِتِل=3 / نَتَل=2 / نَتْل=1
 نتن	hapax_reading	1	نَتْن=2 / نَتَن=1 / نَتِن=1
 نتو	hapax_reading	1	نِتو=2 / نَتْو=1
@@ -26087,7 +26155,7 @@
 نخست‌زاد	hapax_reading	1	نَخُست‌زاد=1 / نُخُست‌زاد=1
 نخست‌زادی	hapax_reading	1	نَخُست‌زادی=1 / نُخُست‌زادی=1
 نخست‌وزیر	rare_reading	2	نُخُسْتْ‌وَزِیر=11 / نَخُسْتْ‌وَزِیر=2
-نخط	hapax_reading	1	نُخُط=2 / نَخط=1
+نخط	hapax_reading	1	نُخُط=2 / نَخط=1 / نُخْط=1
 نخع	hapax_reading	1	نَخَع=3 / نُخُع=1
 نخل	rare_reading	2	نَخْل=54 / نَخِل=2 / نِخَل=1
 نخله	hapax_reading	1	نَخْلَه=4 / نَخَله=1 / نَخْلِه=1
@@ -26186,7 +26254,7 @@
 نرمه	hapax_reading	1	نَرْمِه=43 / نَرْمَه=1
 نرمی	rare_reading	2	نَرْمِی=139 / نَرَمی=2 / نُرمی=1
 نرنگ	hapax_reading	1	نَرَنگ=4 / نِرَنگ=1
-نره	attested_homograph	67	نَرِه=74 / نَرَه=67 / نِرِه=5 / نُره=2
+نره	attested_homograph	67	نَرِه=75 / نَرَه=67 / نِرِه=5 / نُره=2
 نرو	attested_homograph	30	نَرُو=146 / نِرُو=30
 نروان	rare_reading	2	نَرْوَان=2 / نُروان=2
 نروی	attested_homograph	13	نَرَوِی=23 / نِروی=13
@@ -26314,7 +26382,7 @@
 نشاب	hapax_reading	1	نَشَّاب=1 / نُشاب=1 / نِشاب=1
 نشابة	hapax_reading	1	نَشَّابَة=1 / نُشّابة=1 / نِشابَة=1
 نشات	rare_reading	2	نشاُت=6 / نَشَات=2 / نشاًت=1
-نشادر	hapax_reading	1	نُشَادِر=2 / نِشَادِر=1
+نشادر	hapax_reading	1	نُشَادِر=2 / نِشَادِر=1 / نِشادُر=1
 نشاره	hapax_reading	1	نِشارَه=1 / نِشارِه=1
 نشاز	hapax_reading	1	نِشَاز=2 / نَشاز=1
 نشاستج	hapax_reading	1	نَشاستَج=1 / نِشَاسْتَج=1
@@ -26348,6 +26416,7 @@
 نشخار	hapax_reading	1	نَشخار=1 / نُشخار=1
 نشد	hapax_reading	1	نَشُد=514 / نَشْد=1 / نِشُد=1
 نشدنی	hapax_reading	1	نَشُدَنِی=42 / نْشْدْنْی=1
+نشدی	hapax_reading	1	نَشُدِی=36 / نَشْدی=1
 نشر	attested_homograph	13	نَشْر=379 / نِشِر=13 / نَشَر=2 / نُشُر=1
 نشرة	hapax_reading	1	نُشْرَة=7 / نَشرَة=1
 نشرت	hapax_reading	1	نُشِرَت=5 / نُشِرْت=1
@@ -26373,8 +26442,11 @@
 نشم	hapax_reading	1	نَشَم=8 / نَشِم=1
 نشمارند	hapax_reading	1	نَشُمَارَنْد=2 / نشْمارند=1
 نشمن	hapax_reading	1	نَشْمَن=2 / نِشمِن=1
+نشناس	hapax_reading	1	نَشِنَاس=1 / نَشْناس=1
 نشناسد	rare_reading	3	نشْناسد=4 / نَشِنَاسَد=3
+نشنو	hapax_reading	1	نَشِنُو=2 / نَشْنو=1
 نشنیدم	hapax_reading	1	نَشِنِیدَم=6 / نَشْنِیدَم=1
+نشنیده	hapax_reading	1	نَشِنِیدِه=19 / نَشْنیدِه=1
 نشنیدی	hapax_reading	1	نَشِنِیدِی=18 / نَشْنِیدِی=1
 نشه	rare_reading	3	نَشِه=7 / نِشَه=3
 نشو	attested_homograph	20	نَشَو=31 / نَشُو=20 / نَشْو=4 / نُشو=2 / نِشو=1
@@ -26463,7 +26535,7 @@
 نطف	hapax_reading	1	نَطِف=3 / نَطَف=1 / نُطَف=1 / نُطُف=1
 نطفة	hapax_reading	1	نُطْفَة=33 / نَطَفَة=1 / نَطِفَة=1 / نُطَفَة=1
 نطق	attested_homograph	5	نُطْق=21 / نُطُق=5 / نَطَق=4 / نُطَق=1
-نطقت	hapax_reading	1	نَطَقَت=4 / نَطَقْت=1
+نطقت	hapax_reading	1	نَطَقَت=4 / نَطَقْت=1 / نُطقت=1
 نطل	hapax_reading	1	نَطل=1 / نِطل=1
 نطنز	hapax_reading	1	نَطَنْز=3 / نِطَنز=1
 نطنط	hapax_reading	1	نَطنَط=1 / نُطنُط=1
@@ -26623,7 +26695,7 @@
 نقبة	hapax_reading	1	نُقبَة=1 / نِقْبَة=1
 نقد	rare_reading	3	نَقْد=236 / نُقُد=3 / نَقَد=1 / نَقِد=1 / نِقد=1
 نقدة	rare_reading	2	نُقُدَة=2 / نِقْدَة=2 / نَقَدَة=1
-نقده	hapax_reading	1	نَقَدِه=4 / نُقده=1
+نقده	hapax_reading	1	نَقَدِه=4 / نُقده=1 / نَقْدِه=1
 نقدهایشان	hapax_reading	1	نَقْدْهَایَشَان=1 / نَقْدْهَایِشَان=1
 نقدی	hapax_reading	1	نَقْدِی=74 / نَقْدَی=1
 نقذ	hapax_reading	1	نَقَذ=2 / نَقْذ=1
@@ -26816,6 +26888,7 @@
 ننجی	attested_homograph	8	نُنَجِّی=11 / نُنْجِی=8
 ننداز	rare_reading	2	نَنْدَاز=20 / نِنْدَاز=2
 ننده	hapax_reading	1	نَنده=1 / نِنده=1
+ننس	hapax_reading	1	نِنِس=11 / نُنُس=1
 ننشسته	hapax_reading	1	نَنِشَسْتِه=1 / نِنَشَسْتِه=1
 ننشیند	hapax_reading	1	نَنِشِینَد=3 / نَنْشینَد=1
 ننه	attested_homograph	19	نَنِه=24 / نِنِه=19 / نَنَه=11 / نِنَه=2 / نُنّه=1
@@ -27531,7 +27604,7 @@
 هرزگی	hapax_reading	1	هَرْزِگِی=2 / هَرْزَگِی=1
 هرس	rare_reading	3	هَرَس=54 / هِرُس=3 / هَرْس=2 / هُرس=2 / هَرِس=1
 هرست	rare_reading	4	هِرست=8 / هُرَّست=4
-هرش	rare_reading	2	هِرْش=7 / هَرَش=2 / هَرِش=1
+هرش	rare_reading	2	هِرْش=7 / هَرَش=2 / هَرِش=1 / هِرِش=1
 هرط	rare_reading	2	هِرَط=3 / هَرط=2
 هرطمان	hapax_reading	1	هَرطَمان=1 / هُرطُمان=1
 هرق	hapax_reading	1	هِرِق=2 / هَرق=1 / هِرْق=1
@@ -28209,6 +28282,7 @@
 وازن	hapax_reading	1	وازَن=1 / وازِن=1
 وازیره	hapax_reading	1	وَازِیرَه=2 / وازیرِه=1
 وازینج	hapax_reading	1	وازینَج=1 / وَازِینْج=1
+واست	hapax_reading	1	وَاسِت=15 / واسَت=1
 واستغفر	hapax_reading	1	وَاسْتَغْفِر=10 / وَاسْتَغْفَر=1
 واستغفره	rare_reading	2	وَاسْتَغْفِرْه=2 / وَاَسْتَغْفِرَه=2
 واسطه	rare_reading	4	وَاسِطِه=105 / وَاسِطَه=4
@@ -28543,7 +28617,7 @@
 ورسله	hapax_reading	1	وَرُسُلِه=16 / وَرُسُلَه=1
 ورسو	hapax_reading	1	وِرسو=8 / وُرسو=1
 ورسوله	attested_homograph	37	وَرَسُولَه=54 / وَرَسُولُه=37 / وَرَسُولِه=27
-ورش	attested_homograph	6	وَرَش=15 / وِرَش=6 / وَرْش=3
+ورش	attested_homograph	6	وَرَش=15 / وِرَش=6 / وَرْش=3 / وَرِش=1
 ورشان	hapax_reading	1	وِرْشَان=2 / وَرَشان=1
 ورشو	rare_reading	2	وَرْشُو=12 / وَرشَو=2 / وُرشو=1
 ورشکست	hapax_reading	1	وَرْشِکَسْت=5 / وَرْشَکَسْت=1
@@ -28577,6 +28651,7 @@
 ورور	hapax_reading	1	وِرْوِر=19 / وَروَر=1 / وِرُور=1
 ورون	hapax_reading	1	وَرون=2 / وِرون=1
 وروی	hapax_reading	1	وِروی=3 / ورُوی=1
+ورچلوزیدن	hapax_reading	1	وَرچِلوزیدَن=1 / وَرْچُلُوزیدن=1
 ورژه	hapax_reading	1	وَرژه=1 / وِرژِه=1
 ورک	attested_homograph	9	وِرک=11 / وَرَک=9 / وُرُک=7 / وَرِک=3 / وَرْک=1
 ورکا	rare_reading	2	وَرْکَا=2 / وِرِکا=2
@@ -28863,6 +28938,7 @@
 ولمن	rare_reading	2	وَلَمَن=2 / وَلِمَن=2
 ولن	hapax_reading	1	وَلَن=28 / وُلن=1 / وِلِن=1
 ولنتاین	hapax_reading	1	وَلِنتاین=2 / وِلِنْتَایْن=1
+ولنگاری	hapax_reading	1	وِلِنگاری=2 / وِلَنْگاری=1
 ولنی	hapax_reading	1	وُلنی=2 / وِلنی=1
 وله	attested_homograph	9	وَلَه=50 / وِله=9 / وُلِه=5 / وَلِه=2
 ولها	hapax_reading	1	وَلَهَا=5 / وُلها=1
@@ -29340,7 +29416,7 @@
 پخت‌وپز	hapax_reading	1	پُخْتْ‌وپَز=14 / پُخْتْ‌وپُز=1
 پخل	hapax_reading	1	پَخَل=3 / پَخُل=1 / پُخل=1
 پخم	hapax_reading	1	پَخَم=1 / پُخُم=1
-پخی	hapax_reading	1	پَخی=2 / پُخی=1
+پخی	hapax_reading	1	پَخی=2 / پُخی=1 / پِخّی=1
 پد	rare_reading	3	پَد=23 / پُد=3 / پِد=2
 پدال	hapax_reading	1	پِدَال=14 / پْدَال=1
 پدر	attested_homograph	11	پِدَر=2477 / پِدِر=11 / پَدَر=3
@@ -29391,7 +29467,7 @@
 پربار	rare_reading	2	پُرْبَار=50 / پَرْبَار=2
 پربازدید	hapax_reading	1	پُربازدید=4 / پَرْبَازْدِید=1
 پربرکت	rare_reading	2	پُرْبَرِکَت=4 / پُربَرَکَت=2
-پرت	attested_homograph	37	پَرْت=103 / پِرَت=37 / پْرَتّ=15 / پُرْت=6 / پِرِت=6 / پَرِت=3 / پَرَت=1
+پرت	attested_homograph	37	پَرْت=103 / پِرَت=37 / پْرَتّ=15 / پُرْت=6 / پِرِت=6 / پَرِت=3 / پَرَت=1 / پِرْت=1
 پرتاب	attested_homograph	6	پَرْتَاب=219 / پُرتاب=6
 پرتابگر	hapax_reading	1	پَرْتَابْگَر=8 / پِرتابگَر=1
 پرتابگران	rare_reading	2	پَرْتَابِگَرَان=2 / پَرْتَابْگَرَان=2
@@ -29695,10 +29771,11 @@
 پلز	hapax_reading	1	پْلَز=3 / پَلِز=1 / پِلز=1
 پلزده	rare_reading	2	پُلْزَدِه=6 / پِلْزَدِه=2
 پلزیان	hapax_reading	1	پِلِزیان=1 / پْلِزیان=1
-پلس	rare_reading	3	پَلِس=12 / پِلِس=3 / پَلَس=2
+پلس	rare_reading	3	پَلِس=12 / پِلِس=3 / پَلَس=2 / پِلْس=1
 پلست	rare_reading	4	پِلِسِت=13 / پُلست=4 / پِلِسْت=1
 پلشت	rare_reading	2	پِلِشِت=3 / پَلَشْت=2 / پِلَشت=1
 پلطر	hapax_reading	1	پِلِطر=1 / پْلِطر=1
+پلق	hapax_reading	1	پُلق=3 / پِلِق=1
 پلم	rare_reading	3	پَلِم=4 / پَلْم=3 / پَلَم=2
 پلملیدن	hapax_reading	1	پَلَملیدَن=1 / پَلْمَلِیدَن=1
 پلمپ	attested_homograph	9	پُلُمْپ=16 / پِلُمْپ=9 / پِلَمْپ=3
@@ -29716,7 +29793,7 @@
 پلوگ	hapax_reading	1	پَلُوگ=1 / پُلوگ=1
 پلوی	rare_reading	2	پُلَوْی=8 / پَلَّوی=2 / پُلُوَی=2 / پُلوِی=1 / پُلُوی=1
 پلپ	hapax_reading	1	پَلپ=1 / پُلُپ=1
-پلک	attested_homograph	9	پُلُّک=10 / پَلَک=9 / پِلْک=6 / پَلْک=2 / پُلَک=2 / پُلْک=2 / پِلَک=1
+پلک	attested_homograph	9	پُلُّک=10 / پَلَک=9 / پِلْک=6 / پَلْک=2 / پُلَک=2 / پُلْک=2 / پِلَک=1 / پِلِک=1
 پلکن	hapax_reading	1	پَلْکَن=2 / پُلُکَن=1
 پلکی	hapax_reading	1	پِلِکِی=3 / پُلکی=1
 پلک‌هایم	hapax_reading	1	پِلْکْ‌هَایَم=3 / پِلَکْ‌هَایَم=1
@@ -29750,7 +29827,7 @@
 پنج‌شنبه	hapax_reading	1	پَنْجْ‌شَنْبِه=5 / پَنْجْ‌شَنْبَه=1
 پند	hapax_reading	1	پَنْد=45 / پُند=1 / پِند=1
 پندار	rare_reading	3	پِنْدَار=11 / پَنْدَار=3
-پندر	hapax_reading	1	پَنْدَر=2 / پُنْدَر=1 / پِندَر=1
+پندر	hapax_reading	1	پَنْدَر=2 / پُنْدَر=1 / پِندَر=1 / پِنْدِر=1
 پندری	hapax_reading	1	پِنْدَرِی=13 / پِندِری=1
 پندو	hapax_reading	1	پَنْدُو=2 / پِنْدُو=1
 پندک	hapax_reading	1	پُنْدُک=2 / پَندِک=1 / پُندَک=1
@@ -29805,6 +29882,7 @@
 پورتوپرنس	hapax_reading	1	پُورْتُوپَرِنْس=1 / پُورْتُوپْرُنْس=1 / پُورْتُوپْرِنْس=1
 پورستی	hapax_reading	1	پورسِتی=1 / پِوِرَسَتی=1
 پورشت	hapax_reading	1	پُورْشَت=1 / پُورْشِت=1
+پورمک	hapax_reading	1	پورَمَک=1 / پورْمَک=1
 پورن	hapax_reading	1	پورُن=2 / پورَن=1
 پوره	attested_homograph	8	پُورِه=20 / پُورَه=8
 پورو	hapax_reading	1	پورُو=6 / پُورَو=1
@@ -30016,6 +30094,7 @@
 پیشاور	hapax_reading	1	پیشاوَر=2 / پیشاوُر=1
 پیشباره	hapax_reading	1	پیشبارَه=1 / پیشبارِه=1
 پیشبینی	hapax_reading	1	پِیشْبِینِی=79 / پَیْشْبِینِی=1
+پیشت	hapax_reading	1	پِیشْت=13 / پیشِت=1
 پیشتر	hapax_reading	1	پِیشْتَر=6 / پیشتِر=1
 پیشخدمت	rare_reading	2	پِیشْخِدْمَت=36 / پِیشْخَدْمَت=2
 پیشرس	hapax_reading	1	پیشرَس=1 / پیشرِس=1
@@ -30351,6 +30430,7 @@
 چزک	hapax_reading	1	چِزَک=3 / چزِّک=1
 چس	rare_reading	4	چُس=19 / چِس=4 / چَس=1
 چسان	hapax_reading	1	چِسَان=6 / چُسان=1
+چسان‌فسان	hapax_reading	1	چِسان‌فِسان=1 / چُسانْ‌فُسان=1
 چسباند	attested_homograph	73	چَسْبَانْد=638 / چَسْبَانَد=73 / چْسْبَانْد=2
 چسبانده	rare_reading	3	چَسْبَانْدِه=9 / چَسْبَانِدِه=3
 چسبنده	rare_reading	3	چَسْبَنْدِه=30 / چْسْبْنْدْه=3 / چِسْبُنْدَه=1
@@ -30529,7 +30609,7 @@
 چند	attested_homograph	5	چَنْد=3626 / چْنْد=5 / چِنْد=1
 چندبعدی	hapax_reading	1	چَنْدْبُعْدِی=39 / چندُبعدی=1
 چندر	hapax_reading	1	چَنْدَر=4 / چُنْدُر=1 / چِندِر=1
-چندره	hapax_reading	1	چَندَره=1 / چِندَرَه=1
+چندره	hapax_reading	1	چَندَره=1 / چِندَرَه=1 / چِنْدِرِه=1
 چندساعته	hapax_reading	1	چَنْدْسَاعْتِه=2 / چَنْدْسَاعَتِه=1
 چندلر	rare_reading	4	چَنْدْلِر=57 / چَنْدْلَر=4 / چَنْدِلِر=1 / چَنْدْلُر=1
 چندم	rare_reading	2	چَنْدُم=19 / چندَم=2
@@ -30557,6 +30637,7 @@
 چنگیدن	hapax_reading	1	چُنگیدَن=2 / چَنْگِیدَن=1
 چنگیز	rare_reading	2	چَنگِیز=3 / چِنْگِیز=2
 چنگیزی	rare_reading	2	چَنگیزی=2 / چِنْگِیزِی=2
+چنگ‌چنگ	hapax_reading	1	چُنگ‌چُنگ=1 / چَنْگْ‌چَنْگ=1
 چنی	hapax_reading	1	چُنی=2 / چِنی=1
 چنیبه	hapax_reading	1	چُنیبِه=1 / چِنِیبَه=1 / چِنیبِه=1
 چنین	attested_homograph	109	چِنِین=860 / چُنِین=109
@@ -30703,7 +30784,7 @@
 چکوک	hapax_reading	1	چَکوک=1 / چُکوک=1
 چکچک	rare_reading	2	چَکْچَک=2 / چِکچِک=2 / چُکچُک=1
 چکک	hapax_reading	1	چُکَک=1 / چُکُک=1
-چکی	attested_homograph	12	چِکِی=20 / چَکِی=12 / چُکی=2
+چکی	attested_homograph	13	چِکِی=20 / چَکِی=13 / چُکی=2
 چکیدن	hapax_reading	1	چِکِیدَن=3 / چَکِیدَن=1
 چکیده	rare_reading	3	چِکِیدِه=11 / چَکِیدَه=3
 چک‌ها	rare_reading	2	چُک‌ها=5 / چَک‌ها=2
@@ -30983,6 +31064,7 @@
 کاملش	rare_reading	3	کَامِلَش=7 / کَامِلِش=3 / کَامْلِش=1
 کامله	hapax_reading	1	کَامِلَه=1 / کَامِلِه=1
 کاملی	attested_homograph	10	کَامِلِی=66 / کَامِلَی=10
+کامل‌عیار	hapax_reading	1	کامِل‌عِیار=1 / کامِلْ‌عَیار=1
 کامن	hapax_reading	1	کَامِن=6 / کامُن=1
 کامه	rare_reading	2	کَامَه=4 / کامِه=2
 کامپیوتر	attested_homograph	54	کَامْپِیُوتِر=467 / کَامْپْیُوتِر=54 / کَامْپِیُوتَر=3 / کامپیِوتر=1 / کَامْپْیُوتَر=1
@@ -31259,6 +31341,7 @@
 کرانه	hapax_reading	1	کَرَانِه=15 / کَرَانَه=1
 کرانی	rare_reading	3	کَرَانِی=16 / کُرانی=3
 کراه	hapax_reading	1	کَرَاه=1 / کُراه=1 / کِرَاه=1
+کراهت	hapax_reading	1	کَراهَت=1 / کِراهَت=1
 کراواتش	rare_reading	2	کِرَاوَاتَش=3 / کَرَاوَاتَش=2
 کراپ	hapax_reading	1	کِرَاپ=7 / کْرَاپ=1
 کراک	hapax_reading	1	کِراک=8 / کَرَاک=1
@@ -31413,7 +31496,7 @@
 کرنگان	rare_reading	2	کَرَنَگان=2 / کِرِنگان=2
 کرنی	hapax_reading	1	کِرنِی=14 / کُرنِی=1
 کرنیب	hapax_reading	1	کَرنیب=1 / کِرنیب=1
-کره	attested_homograph	864	کُرِه=1609 / کَرِه=864 / کِرِه=45 / کَرَه=36 / کُرْه=6 / کُرَه=5 / کُرُه=5 / کَرْه=4 / کِرَه=1 / کْرِه=1
+کره	attested_homograph	865	کُرِه=1610 / کَرِه=865 / کِرِه=46 / کَرَه=36 / کُرْه=6 / کُرَه=5 / کُرُه=5 / کَرْه=4 / کِرَه=1 / کْرِه=1
 کرها	attested_homograph	9	کَرْهاً=31 / کُرْهًا=9 / کِرها=1
 کرهی	hapax_reading	1	کَرهی=2 / کُرهی=1
 کره‌ای	attested_homograph	7	کُره‌ای=34 / کَرِه‌ای=7
@@ -31450,7 +31533,7 @@
 کرچک	hapax_reading	1	کَرچَک=7 / کِرچک=1
 کرک	attested_homograph	37	کِرَک=45 / کَرَک=37 / کُرُکّ=37 / کَرْک=3 / کُرْک=2 / کَرِک=1 / کُرَک=1 / کِرِک=1 / کِرْک=1 / کْرِک=1 / کْرْک=1
 کرکان	hapax_reading	1	کُرَّکان=6 / کَرکان=1
-کرکر	attested_homograph	6	کَرْکَر=9 / کِرَکِر=6 / کُرکُر=1
+کرکر	attested_homograph	6	کَرْکَر=9 / کِرَکِر=6 / کُرکُر=1 / کِرْکِر=1
 کرکرة	hapax_reading	1	کَرکَرَة=1 / کِرکِرَة=1
 کرکره	rare_reading	2	کِرْکِرِه=7 / کَرْکَرَه=2
 کرکروهن	hapax_reading	1	کَرْکَرُوهَن=1 / کَرکَروهِن=1
@@ -31846,7 +31929,7 @@
 کلمر	hapax_reading	1	کَلِمِر=1 / کِلِمِر=1
 کلمل	hapax_reading	1	کَلمَل=1 / کَلُمِل=1
 کلمن	rare_reading	3	کُلْمَن=11 / کلَمُن=3 / کَلمَن=1 / کُلمِن=1
-کلمه	attested_homograph	12	کَلَمِه=572 / کَلَّمَه=12 / کُلَمه=6 / کَلِمَه=5 / کِلْمه=3 / کُلُمه=1 / کُلِمه=1
+کلمه	attested_homograph	12	کَلَمِه=572 / کَلَّمَه=12 / کُلَمه=6 / کَلِمَه=5 / کِلْمه=3 / کُلُمه=1 / کُلِمه=1 / کَلْمِه=1
 کلمپ	rare_reading	3	کلِمپ=3 / کِلَمپ=3
 کلمک	hapax_reading	1	کَلَّمَک=5 / کَلَّمْک=1 / کُلمَک=1
 کلمی	hapax_reading	1	کُلُمی=3 / کَلَمی=1
@@ -31869,6 +31952,7 @@
 کلهم	hapax_reading	1	کُلُّهُم=95 / کُلَّهُم=1 / کُلِّهُم=1 / کُلِّهِم=1
 کلهون	hapax_reading	1	کَلهون=8 / کُلهون=1
 کلهین	hapax_reading	1	کَلَهین=1 / کَلْهین=1
+کله‌دار	hapax_reading	1	کُلَهْ‌دار=5 / کَلِّه‌دار=1
 کله‌سر	hapax_reading	1	کَلِه‌سَر=2 / کُلِه‌سَر=1
 کله‌کسو	hapax_reading	1	کَلَه‌کِسَو=1 / کُلَه‌کَسَو=1
 کله‌گان	hapax_reading	1	کَلَه‌گان=1 / کَلِه‌گان=1
@@ -32090,6 +32174,7 @@
 کندس	rare_reading	4	کُنْدُس=4 / کِنْدِس=4 / کَندِس=2 / کُندِس=1
 کندش	rare_reading	2	کُنَدَش=5 / کُنْدُش=2 / کُنْدِش=2 / کَنْدُش=1 / کُنْدَش=1
 کندل	hapax_reading	1	کَندِل=6 / کَندَل=1
+کندله	hapax_reading	1	کُندِله=2 / کُنْدُلِه=1
 کندلی	hapax_reading	1	کَنَدَلی=3 / کُندُلی=1
 کندم	attested_homograph	7	کَنْدَم=63 / کُنَدَم=7
 کندند	rare_reading	2	کَنْدَنْد=68 / کُندند=2
@@ -32270,7 +32355,7 @@
 کودکانش	hapax_reading	1	کُودَکَانَش=4 / کُودَکَانِش=1
 کودکانشان	hapax_reading	1	کُودَکَانِشَان=3 / کُودَکَانَشَان=1
 کودکانه	hapax_reading	1	کُودَکَانِه=106 / کُودَکَانَه=1
-کودکش	attested_homograph	7	کُودَکَش=97 / کُودَکِش=7
+کودکش	attested_homograph	7	کُودَکَش=97 / کُودَکِش=7 / کودْکِش=1
 کودینه	hapax_reading	1	کودینَه=1 / کودینِه=1
 کور	attested_homograph	13	کُور=226 / کَوَر=13 / کَور=6 / کوٰر=3 / کُوَر=2 / کُوِر=2
 کورا	hapax_reading	1	کُورا=46 / کِورا=1
@@ -32866,7 +32951,8 @@
 گروک	hapax_reading	1	گَروک=4 / گِروک=1
 گروی	rare_reading	3	گُرُوی=8 / گِرُوی=3 / گِرَوِی=1 / گِرِوی=1
 گرویده	hapax_reading	1	گِرَوِیدَه=1 / گِرَوِیدِه=1
-گرپ	hapax_reading	1	گُرُپ=6 / گِرَپ=1
+گرپ	hapax_reading	1	گُرُپ=6 / گِرَپ=1 / گُرْپ=1
+گرپی	hapax_reading	1	گِرِپی=1 / گُرْپی=1
 گرچ	rare_reading	4	گِرَچ=6 / گُرچ=4 / گِرْچ=4 / گَرَچ=3 / گَرْچ=3
 گرچال	hapax_reading	1	گُرچال=2 / گٌرچال=1
 گرچه	rare_reading	2	گَرْچِه=36 / گَرْچَه=2
@@ -33017,6 +33103,7 @@
 گل	attested_homograph	1527	گُل=3140 / گِل=1527 / گَل=107 / گًل=3 / گْل=3
 گلا	hapax_reading	1	گِلا=5 / گُلا=1
 گلاب	rare_reading	2	گُلَاب=64 / گِلَاب=2
+گلابتون	hapax_reading	1	گُلابِتون=3 / گُلابَتون=1
 گلاس	hapax_reading	1	گُلاس=1 / گْلَاس=1
 گلاشکرد	hapax_reading	1	گَلاشکَرد=1 / گُلاشکِرد=1
 گلال	rare_reading	2	گِلال=3 / گُلَال=2
@@ -33069,6 +33156,7 @@
 گلهایش	hapax_reading	1	گُلْهَایَش=7 / گًلهایش=1
 گلهر	hapax_reading	1	گَلَهِر=2 / گَلِهِر=1
 گله‌دله	hapax_reading	1	گَلَه‌دِلَه=1 / گَلِه‌دِلِه=1
+گله‌گله	hapax_reading	1	گِله‌گِله=1 / گُلِه‌گُلِه=1
 گله‌ی	hapax_reading	1	گَلّه‌ی=1 / گِله‌ی=1
 گلو	attested_homograph	36	گَلُو=69 / گُلُو=36 / گِلُو=15
 گلوئی	hapax_reading	1	گَلوئی=1 / گُلوئی=1
@@ -33184,7 +33272,7 @@
 گندواش	hapax_reading	1	گَندِواش=1 / گِندَواش=1
 گندوز	hapax_reading	1	گَندوز=1 / گُندوز=1
 گندک	hapax_reading	1	گَنْدَک=3 / گُندَک=1
-گندگی	hapax_reading	1	گَندِگی=1 / گَنْدَگِی=1
+گندگی	hapax_reading	1	گَندِگی=1 / گَنْدَگِی=1 / گُنْدِگی=1
 گندی	rare_reading	4	گَنْدِی=6 / گُندی=4 / گِندی=2
 گندیده	hapax_reading	1	گَنْدِیدِه=2 / گَنْدِیدَه=1
 گندیدگی	hapax_reading	1	گَنْدِیدِگِی=2 / گَنْدِیدَگِی=1
@@ -33211,6 +33299,7 @@
 گه	attested_homograph	39	گَه=100 / گِه=39 / گُه=35
 گهر	rare_reading	4	گُهَر=30 / گَهَر=4
 گهری	hapax_reading	1	گَهَری=1 / گُهَری=1 / گِهْری=1
+گهش	hapax_reading	1	گَهَش=8 / گُهش=1
 گهم	hapax_reading	1	گَهَم=3 / گِهم=1
 گهی	rare_reading	4	گَهِی=71 / گُهی=4 / گٰهی=1
 گه‌گه	hapax_reading	1	گَهْ‌گَه=1 / گِه‌گِه=1
@@ -33997,7 +34086,7 @@
 یکان‌یکان	hapax_reading	1	یَکان‌یَکان=1 / یِکان‌یِکان=1
 یکایک	hapax_reading	1	یِکَایِک=5 / یَکَایَک=1
 یکبار	rare_reading	3	یِکْبَار=88 / یَکْبَار=3
-یکبارگی	hapax_reading	1	یَکْبَارَگِی=1 / یکبارِگی=1
+یکبارگی	hapax_reading	1	یَکْبَارَگِی=1 / یکبارِگی=1 / یکبارْگی=1
 یکبر	rare_reading	2	یَکْبُر=2 / یُکَبَّر=2
 یکتا	rare_reading	4	یِکْتَا=9 / یَکْتَا=4 / یکتاً=2
 یکتار	hapax_reading	1	یَکتار=1 / یِکتار=1

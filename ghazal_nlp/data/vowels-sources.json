@@ -399,6 +399,18 @@
       ],
       "input_bytes": 64246868
     },
+    "najafi-1387": {
+      "licence": "Printed edition, licence unstated; word facts only",
+      "register": "colloquial dictionary",
+      "forms": 870,
+      "words": 865
+    },
+    "najafi-1387-spoken": {
+      "licence": "Printed edition, licence unstated; word facts only",
+      "register": "spoken",
+      "forms": 78,
+      "words": 78
+    },
     "naskban-ocr": {
       "licence": "Public-domain Mohl edition; digital witness licence unstated",
       "register": "classical verse",
