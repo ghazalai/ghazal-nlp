@@ -444,14 +444,14 @@ Tested by me, with the vowels hidden first:
 
 | | words | the commonest reading | `choose` |
 |---|---:|---:|---:|
-| HomoRich test, fixed homograph set | 66,108 | 57.0% | 95.7% |
-| … with no training sentence above 0.5 similarity | 56,914 | 57.0% | 95.4% |
-| … with no training sentence above 0.8 similarity | 65,656 | 57.0% | 95.7% |
-| SentenceBench, homographs | 164 | 46.9% | 84.1% |
+| HomoRich test, fixed homograph set | 66,108 | 61.2% | 95.7% |
+| … with no training sentence above 0.5 similarity | 56,914 | 61.1% | 95.4% |
+| … with no training sentence above 0.8 similarity | 65,656 | 61.2% | 95.7% |
+| SentenceBench, homographs | 164 | 51.2% | 84.1% |
 | 122 sentences I labelled, prose and verse | 143 | 51.7% | 76.2% |
-| Wikipedia prose dev: every editor's mark recovered | 7,758 | 54.8% | 58.8% |
-| Ganjoor, 1,891 dev poems: every editor's mark recovered | 21,885 | 73.9% | 72.6% |
-| 150 common homographs in held-out sentences (Wikipedia, blogs, news, poetry) | 297 | 36.0% | 93.6% |
+| Wikipedia prose dev: every editor's mark recovered | 7,758 | 58.4% | 58.9% |
+| Ganjoor, 1,891 dev poems: every editor's mark recovered | 21,885 | 73.2% | 72.6% |
+| 150 common homographs in held-out sentences (Wikipedia, blogs, news, poetry) | 297 | 36.7% | 93.6% |
 
 In the last row each sentence was read by two labellers who couldn't see each
 other's answers, and the commonest reading leaves out HomoRich's counts, which

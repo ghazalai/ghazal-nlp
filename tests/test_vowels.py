@@ -78,6 +78,29 @@ def test_a_partial_form_joins_the_reading_that_carries_its_marks():
     assert all(r.form in forms for r in readings_of(Counter(forms)))
 
 
+@pytest.mark.parametrize("forms, shown", [
+    ({"بُود": 90, "بُوَد": 9}, ["بُود", "بُوَد"]),
+    ({"سَال": 90, "سَاَل": 2}, ["سَال", "سَاَل"]),
+    ({"پِیش": 90, "پِیَش": 9}, ["پِیش", "پِیَش"]),
+    ({"حَالَا": 90, "حالاً": 9}, ["حَالَا", "حالاً"]),
+    ({"کَارْهَا": 1, "کارهاً": 4}, ["کَارْهَا", "کارهاً"]),
+    ({"کَامْلَا": 4, "کاملاً": 90}, ["کاملاً", "کَامْلَا"]),
+    ({"بُود": 90, "بوُد": 9, "بود": 1}, ["بُود"]),
+    ({"بِیا": 9, "بِیَا": 90}, ["بِیَا"]),
+    ({"خَواهَر": 90, "خواهَر": 1}, ["خَواهَر"]),
+    ({"تَقْوِیَت": 90, "تقویَت": 1}, ["تَقْوِیَت"]),
+])
+def test_a_pronounced_form_keeps_its_long_vowels(forms, shown):
+    assert [r.form for r in readings_of(forms, complete={next(iter(forms))})] == shown
+
+
+def test_a_stray_mark_on_a_long_vowel_is_not_shown():
+    assert readings("قَالُوا", "قَالُوا", "قَالُوَا") == ("قَالُوا",)
+    assert readings("فَاِنَّه", "فَاِنَّه", "فانَّه") == ("فَاِنَّه",)
+    assert readings("بُود", "بُوَد") == ("بُوَد",)
+    assert canonicalize("آَدَم") == "آدَم"
+
+
 def test_final_letter_marks_are_syntax():
     assert split_terminal(canonicalize("سر" + KASRA)) == ("سر", KASRA)
     assert split_terminal(canonicalize("خانۀ")) == ("خانه", HAMZA)
@@ -117,4 +140,7 @@ def test_the_shipped_lexicon():
     assert any(e.ambiguous() and e.ezafe > 0 for e in lex.values())
     assert all(r.sources and r.count == sum(r.sources.values()) and skeleton(r.form) == e.skeleton
                for e in lex.values() for r in e.readings)
+    assert [vowels.lookup(w)[0].form for w in ("بود", "سال", "پیش", "کتاب", "دست", "خواهر", "قالوا", "سید", "کارها")] == [
+        "بُود", "سَال", "پِیش", "کِتَاب", "دَسْت", "خَواهَر", "قَالُوا", "سِیِّد", "کَارْهَا"]
+    assert not any("آ" + m in r.form for e in lex.values() for r in e.readings for m in vowels.HARAKAT)
     assert "# source: Ganjoor" in (vowels.DATA / "vowels-lexicon.tsv").read_text(encoding="utf-8")

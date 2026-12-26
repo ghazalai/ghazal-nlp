@@ -33,12 +33,14 @@ FATHA, DAMMA, KASRA, SHADDA, SUKUN = "\u064e", "\u064f", "\u0650", "\u0651", "\u
 HAMZA, HAMZA_BELOW, HEH = "\u0654", "\u0655", "ه"
 VOWELS = frozenset(FATHATAN + DAMMATAN + KASRATAN + FATHA + DAMMA + KASRA + SUKUN + "\u0670")
 HARAKAT = VOWELS | {SHADDA}
+DAGGER, LONG = "\u0670", {"ا": FATHA, "و": DAMMA, "ی": KASRA}
 
 MARKS = "\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u08d3-\u08ff"
 TOKEN = re.compile(rf"(?:[^\W_]|[{MARKS}{ZWNJ}{ZWJ}{TATWEEL}])+")
 PERSIAN = re.compile("[ؠ-يٮ-ۿ]")
 _PLAIN_WORD = re.compile("[بپتطثسصجچحهخدذزضظرژشغقفکگلمناآویعءئأإؤة]+(?:‌[بپتطثسصجچحهخدذزضظرژشغقفکگلمناآویعءئأإؤة]+)*")
 MARKS_AFTER_CONTROL = re.compile(rf"([{ZWNJ}{ZWJ}]+)([{MARKS}]+)")
+MADDA = re.compile(f"(?<=آ)[{''.join(HARAKAT)}]+")
 DIPHTHONG = re.compile(rf"(?:{KASRA}(?=(?:{SHADDA})?یْ)|{DAMMA}(?=(?:{SHADDA})?وْ))")
 
 # ۀ is written هٔ, and repaired where NFD already turned its ه into Kurdish ە;
@@ -131,14 +133,14 @@ def canonicalize(token: str) -> str:
     """One encoding per spelling: tatweel dropped, marks typed after a ZWNJ moved
     onto their letter, ۀ and hamza carriers as above, Arabic yeh and kaf folded,
     marks in Unicode canonical order and each once, edge ZWNJs dropped, the
-    diphthongs ey and ow written with fatḥa (کِیْ and کُوْ as کَیْ and کَوْ). Sukun, ة,
-    hamza carriers, آ and ZWNJ are kept: folding them can merge two words. Never
-    empties a token."""
+    diphthongs ey and ow written with fatḥa (کِیْ and کُوْ as کَیْ and کَوْ), vowel marks
+    on آ dropped. Sukun, ة, hamza carriers, آ and ZWNJ are kept: folding them can
+    merge two words. Never empties a token."""
     out = token.replace(TATWEEL, "") or token
     out = MARKS_AFTER_CONTROL.sub(r"\2\1", out)
     for old, new in REWRITES:
         out = out.replace(old, new)
-    out = DIPHTHONG.sub(FATHA, _render(slots(out.translate(FOLD))))
+    out = MADDA.sub("", DIPHTHONG.sub(FATHA, _render(slots(out.translate(FOLD)))))
     return out.strip(ZWNJ + ZWJ) or out or token
 
 
@@ -170,30 +172,69 @@ def _vowelled(form: str) -> int:
     return sum(1 for _, marks in slots(form) if VOWELS.intersection(marks))
 
 
-def readings_of(forms: dict[str, int], sources: dict[str, dict[str, int]] | None = None) -> tuple[Reading, ...]:
+def _evidence(form: str, complete: bool) -> list[tuple[set, set, set]]:
+    """Each letter's marks, those that say it is no long vowel, and the vowels it refuses.
+
+    An unmarked ا, و or ی of a ``complete`` form is a long vowel or ends a diphthong,
+    and refuses a short one, unless the next vowel may be written on it (بِیا, بِیَا).
+    Editors also put a long vowel's mark on the letter itself: بوُد is بُود."""
+    parsed, out = slots(form), []
+    for i, (ch, marks) in enumerate(parsed):
+        before, own = parsed[i - 1][1] if i else "", LONG.get(ch, "")
+        same = set() if VOWELS.intersection(before) else {own}
+        free = own not in before and i + 1 == len(parsed) or FATHA not in before and consonant(parsed, i)
+        long = complete and own and not free and not VOWELS.intersection(marks)
+        out.append((set(marks), set(marks) - same - {DAGGER if ch == "ا" else ""},
+                    set(VOWELS - {SUKUN} - same) if long else set()))
+    return out
+
+
+def readings_of(forms: dict[str, int], sources: dict[str, dict[str, int]] | None = None,
+                complete=frozenset()) -> tuple[Reading, ...]:
     """Marked forms of one skeleton grouped into readings.
 
     Forms writing different vowels on one letter never share a reading. The most
     vowelled forms come first and found the readings; a partial form joins one
     that already carries all its marks, else the first it does not contradict.
-    A reading is shown as its most vowelled attested spelling.
+    ``complete`` forms come from a pronunciation and mark every short vowel: there
+    بُود is not a partial بُوَد. A reading is shown as its most vowelled attested
+    spelling that puts no short vowel on a long one, nor on a letter most of its
+    spellings leave long (قَالُوا, not a stray قَالُوَا). A tanvin leads a
+    pronounced plain ا only from ten times its count: editors always mark the one
+    and seldom the other.
     """
     groups = []
     for form, count in sorted(forms.items(), key=lambda kv: (-_vowelled(kv[0]), -len(kv[0]), -kv[1], kv[0])):
-        parsed = [set(marks) for _, marks in slots(form)]
-        fits = [g for g in groups if all(not (a & VOWELS and b & VOWELS) or a & VOWELS == b & VOWELS
-                                         for a, b in zip(parsed, g[0]))]
-        chosen = next((g for g in fits if all(a <= b for a, b in zip(parsed, g[0]))), fits[0] if fits else None)
+        parsed = _evidence(form, form in complete)
+        fits = [g for g in groups if all((not (a & VOWELS and b & VOWELS) or a & VOWELS == b & VOWELS)
+                                         and not (a_says & b_refuses or b_says & a_refuses)
+                                         for (a, a_says, a_refuses), (b, b_says, b_refuses) in zip(parsed, g[0]))]
+        chosen = next((g for g in fits if all(a <= b for (a, *_), (b, *_) in zip(parsed, g[0]))), fits[0] if fits else None)
         if chosen is None:
             groups.append((parsed, [(form, count)]))
             continue
         for a, b in zip(parsed, chosen[0]):
-            b |= a
+            for x, y in zip(a, b):
+                y |= x
         chosen[1].append((form, count))
-    out = [Reading(max(members, key=lambda fc: (_vowelled(fc[0]), fc[1], fc[0]))[0], sum(c for _, c in members),
-                   len(members), dict(sum((Counter((sources or {}).get(f, {})) for f, _ in members), Counter())))
-           for _, members in groups]
-    return tuple(sorted(out, key=lambda r: (-r.count, r.form)))
+    out = []
+    for parsed, members in groups:
+        long = Counter()
+        for form, count in members:
+            letters = slots(form)
+            for i, (ch, marks) in enumerate(letters[1:], 1):
+                if marks:
+                    long[i] -= count
+                elif LONG.get(ch, "-") in letters[i - 1][1] and not consonant(letters, i):
+                    long[i] += count
+        clean = lambda form: not any((VOWELS - {SUKUN} if long[i] > 0 else refuses).intersection(marks)
+                                     for i, ((_, marks), (*_, refuses)) in enumerate(zip(slots(form), parsed)))
+        shown = max(members, key=lambda fc: (clean(fc[0]), _vowelled(fc[0]), fc[1], fc[0]))[0]
+        out.append(Reading(shown, sum(c for _, c in members), len(members),
+                           dict(sum((Counter((sources or {}).get(f, {})) for f, _ in members), Counter()))))
+    plain = any(f in complete and f.endswith(FATHA + "ا") for f in forms)
+    weight = lambda r: r.count / 10 if plain and FATHATAN in r.form[-2:] else r.count
+    return tuple(sorted(out, key=lambda r: (-weight(r), r.form)))
 
 
 @dataclass(frozen=True, slots=True)
