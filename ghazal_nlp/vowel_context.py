@@ -272,6 +272,7 @@ def _overlay(original: str, form: str) -> str:
         if v.skeleton(v.canonicalize(a[0])) != b[0]:
             return original
         added = "".join(c for c in b[1] if c in v.HARAKAT and c not in a[2]
+                        and not (c == v.FATHATAN and v.FATHATAN in original)
                         and (c not in v.VOWELS or not (set(a[2]) & v.VOWELS or b[0] == "آ")))
         if added:
             edits.append((a[1], added))

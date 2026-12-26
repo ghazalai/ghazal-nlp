@@ -189,8 +189,28 @@ def _evidence(form: str, complete: bool) -> list[tuple[set, set, set]]:
     return out
 
 
+def _differs(form: str, full: str) -> bool:
+    """``form`` has another vowel than ``full`` before the ending, or a shadda ``full`` lacks."""
+    pairs = [(set(a), set(b)) for (_, a), (_, b) in zip(slots(form.replace(FATHATAN, "")), slots(full)[:-1])]
+    return any(a & VOWELS and b & VOWELS and a & VOWELS != b & VOWELS or SHADDA in a - b for a, b in pairs)
+
+
+def _adverb(groups: list, base: tuple[Reading, ...]) -> str | None:
+    """The full form of a bare tanvin (قبلاً) from its base word (قَبْل), if the few spellings that give
+    it other vowels are under a fiftieth of it: the base's reading by its count and by how many of
+    the word's own marked spellings differ from it, these under a root as most stand in Arabic."""
+    spelt = [m for _, members in groups for m in members]
+    home = next((members for _, members in groups if any(not is_marked(f.replace(FATHATAN, "")) for f, _ in members)), ())
+    vowelled = [(f, c) for f, c in home if VOWELS.intersection(f.replace(FATHATAN, ""))]
+    if not base or not sum(c for _, c in vowelled) * 50 < sum(c for f, c in home if not is_marked(f.replace(FATHATAN, ""))):
+        return None
+    full = max((r.count / (1 + sum(c for f, c in spelt if _differs(f, form))) ** .5, form)
+               for r in base for form in [r.form + "ا" + FATHATAN])[1]
+    return full if any(_differs(f.replace(SHADDA, ""), full) for f, _ in vowelled) else None
+
+
 def readings_of(forms: dict[str, int], sources: dict[str, dict[str, int]] | None = None,
-                complete=frozenset()) -> tuple[Reading, ...]:
+                complete=frozenset(), base: tuple[Reading, ...] = ()) -> tuple[Reading, ...]:
     """Marked forms of one skeleton grouped into readings.
 
     Forms writing different vowels on one letter never share a reading. The most
@@ -201,7 +221,9 @@ def readings_of(forms: dict[str, int], sources: dict[str, dict[str, int]] | None
     spelling that puts no short vowel on a long one, nor on a letter most of its
     spellings leave long (قَالُوا, not a stray قَالُوَا). A tanvin leads a
     pronounced plain ا only from ten times its count: editors always mark the one
-    and seldom the other.
+    and seldom the other. ``base`` holds the readings of the word without its ا: a
+    bare tanvin that only a few spellings give vowels has the base's (قَبْلاً, not قُبُلاً),
+    and a reading said as the base is shown with the tanvin over two thirds of it carry.
     """
     groups = []
     for form, count in sorted(forms.items(), key=lambda kv: (-_vowelled(kv[0]), -len(kv[0]), -kv[1], kv[0])):
@@ -217,6 +239,11 @@ def readings_of(forms: dict[str, int], sources: dict[str, dict[str, int]] | None
             for x, y in zip(a, b):
                 y |= x
         chosen[1].append((form, count))
+    full = _adverb(groups, base)
+    if full:
+        moved = [m for _, members in groups for m in members if not _differs(m[0], full)]
+        groups = [(parsed, rest) for parsed, members in groups if (rest := [m for m in members if m not in moved])]
+        groups.append((_evidence(full, False), moved))
     out = []
     for parsed, members in groups:
         long = Counter()
@@ -230,6 +257,12 @@ def readings_of(forms: dict[str, int], sources: dict[str, dict[str, int]] | None
         clean = lambda form: not any((VOWELS - {SUKUN} if long[i] > 0 else refuses).intersection(marks)
                                      for i, ((_, marks), (*_, refuses)) in enumerate(zip(slots(form), parsed)))
         shown = max(members, key=lambda fc: (clean(fc[0]), _vowelled(fc[0]), fc[1], fc[0]))[0]
+        if full and members is groups[-1][1]:
+            shown = full
+        elif shown.endswith("ا") and not {FATHATAN, DAGGER, *"پچژگ"}.intersection(shown) \
+                and base and not _differs(base[0].form, shown) \
+                and 3 * sum(c for f, c in members if FATHATAN in f) > 2 * sum(c for _, c in members):
+            shown += FATHATAN
         out.append(Reading(shown, sum(c for _, c in members), len(members),
                            dict(sum((Counter((sources or {}).get(f, {})) for f, _ in members), Counter()))))
     plain = any(f in complete and f.endswith(FATHA + "ا") for f in forms)

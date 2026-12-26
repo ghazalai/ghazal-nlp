@@ -94,3 +94,8 @@ def test_transferred_property_and_its_recipient_have_distinct_readings():
     choices=[x for x in v.choose('ملک را به ملک بخشید') if x.word=='ملک']
     assert [c.signature(x.form) for x in choices]==[c.signature('مِلْک'),c.signature('مَلِک')]
     assert v.mark('ملک را به ملک بخشید')=='مِلک را به ملِک بخشید'
+
+
+@pytest.mark.parametrize('text', ['جمیعاً آمدند', 'قلیلاً گفت', 'قبلاً آمده بود', 'او را شخصاً دیدم'])
+def test_a_written_tanvin_is_not_written_twice(text):
+    assert c.mark(text, mode='full').count(v.FATHATAN) == text.count(v.FATHATAN)

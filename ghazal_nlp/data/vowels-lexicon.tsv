@@ -6770,7 +6770,7 @@
 أربت	أرِبْت	2	2	2	2	0	{"fawiki":1,"fawikisource":1}
 أربع	أَرْبَع	8	2	11	12	0	{"fawikisource":1,"ganjoor":7}
 أربع	أرَبع	3	1	11	12	0	{"fawiki":3}
-أربعا	أَرْبَعا	20	2	20	20	0	{"fawikisource":20}
+أربعا	أَرْبَعاً	20	2	20	20	0	{"fawikisource":20}
 أربعة	أَرْبَعَة	24	2	24	26	6	{"fawiki":3,"fawikisource":2,"ganjoor":19}
 أربعه	أربَعه	1	1	1	1	0	{"fawikisource":1}
 أربعین	أَرْبَعِین	17	1	20	22	0	{"fawikibooks":1,"fawikisource":1,"ganjoor":15}
@@ -13897,9 +13897,9 @@
 احیال	اَحْیال	1	1	1	1	0	{"dehkhoda-arabic":1}
 احیان	اَحْیَان	2	2	3	4	0	{"dehkhoda-arabic":1,"steingass":1}
 احیان	اِحْیان	1	1	3	4	0	{"dehkhoda-arabic":1}
-احیانا	اِحیانَاً	388	2	392	426	0	{"fawiki":198,"fawikibooks":12,"fawikiquote":20,"fawikisource":100,"fawikivoyage":1,"fawiktionary":2,"ganjoor":3,"mizan":24,"references-ocr-ayin-negaresh-va-virayesh-anvari":3,"references-ocr-farhang-moin-j1":2,"references-ocr-farhang-moin-j2":9,"references-ocr-ghalat-nanevisim-najafi":9,"references-ocr-shalude-nahv-zaban-farsi":3,"references-ocr-tosif-sakhteman-dasturi-bateni":1,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":1}
-احیانا	اَحْیَانَا	2	1	392	426	0	{"homorich-train":2}
+احیانا	اَحْیَاناً	389	2	392	426	0	{"fawiki":198,"fawikibooks":12,"fawikiquote":20,"fawikisource":100,"fawikivoyage":1,"fawiktionary":1,"ganjoor":3,"homorich-train":2,"mizan":24,"references-ocr-ayin-negaresh-va-virayesh-anvari":3,"references-ocr-farhang-moin-j1":2,"references-ocr-farhang-moin-j2":9,"references-ocr-ghalat-nanevisim-najafi":9,"references-ocr-shalude-nahv-zaban-farsi":3,"references-ocr-tosif-sakhteman-dasturi-bateni":1,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":1}
 احیانا	اِحْیَانَا	2	1	392	426	0	{"homorich-train":2}
+احیانا	اِحیانَاً	1	1	392	426	0	{"fawiktionary":1}
 احیانابدون	احیاناًبدون	1	1	1	1	0	{"fawikisource":1}
 احیانا‌موافقتنامه‌های	احیاناً‌موافقتنامه‌های	2	1	2	2	0	{"fawikisource":2}
 احیاه	اَحیاه	2	1	4	10	0	{"fawiki":2}
@@ -51030,7 +51030,7 @@
 باقچه	باقچِه	1	1	2	2	0	{"dehkhoda":1}
 باقی	بَاقِی	631	1	633	3406	33	{"fawiki":1,"fawikisource":2,"homorich-train":627,"steingass":1}
 باقی	بَاقْی	2	1	633	3406	33	{"homorich-train":2}
-باقیا	بَاقِیا	5	3	5	8	0	{"fawikiquote":1,"fawikisource":3,"ganjoor":1}
+باقیا	بَاقِیاً	5	3	5	8	0	{"fawikiquote":1,"fawikisource":3,"ganjoor":1}
 باقیات	بَاقِیَات	1	1	1	20	0	{"steingass":1}
 باقیات‌الصالحات	باقیاتُ‌الصالِحات	1	1	1	2	0	{"fawiki":1}
 باقیة	بَاقِیَة	11	3	11	17	0	{"dehkhoda-arabic":1,"ganjoor":9,"steingass":1}
@@ -61500,7 +61500,7 @@
 بصر	بُصَر	5	2	28	974	1	{"dehkhoda":1,"dehkhoda-arabic":4}
 بصر	بِصر	3	1	28	974	1	{"dehkhoda-arabic":3}
 بصر	بُصُر	1	1	28	974	1	{"dehkhoda":1}
-بصرا	بَصَرا	11	4	12	21	0	{"dehkhoda":1,"fawikiquote":1,"fawikisource":4,"ganjoor":5}
+بصرا	بَصَراً	11	4	12	21	0	{"dehkhoda":1,"fawikiquote":1,"fawikisource":4,"ganjoor":5}
 بصرا	بُصَرا	1	1	12	21	0	{"dehkhoda":1}
 بصراء	بُصَرَاء	1	1	1	1	0	{"steingass":1}
 بصرافان	بصرّافان	3	1	3	4	0	{"fawikisource":1,"ganjoor":2}
@@ -61945,8 +61945,8 @@
 بعد	بَعُد	2	1	8431	9199	382	{"fawikisource":2}
 بعد	بٌعد	1	1	8431	9199	382	{"fawiki":1}
 بعد	بْعْد	1	1	8431	9199	382	{"homorich-train":1}
-بعدا	بُعْداً	23048	5	23050	23085	0	{"common-voice":5,"fawiki":22061,"fawikibooks":116,"fawikinews":2,"fawikiquote":87,"fawikisource":353,"fawikivoyage":12,"fawiktionary":1,"ganjoor":22,"mizan":350,"references-ocr-dastur-zaban-farsi-emruz-arjang":7,"references-ocr-farhang-moin-j1":3,"references-ocr-farhang-moin-j2":16,"references-ocr-persian-grammar-reference-revision-mace":1,"references-ocr-shalude-nahv-zaban-farsi":6,"references-ocr-tosif-sakhteman-dasturi-bateni":4,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":2}
-بعدا	بَعداً	2	1	23050	23085	0	{"fawikibooks":1,"fawiktionary":1}
+بعدا	بَعْداً	23025	3	23050	23085	0	{"common-voice":5,"fawiki":22060,"fawikibooks":117,"fawikinews":2,"fawikiquote":87,"fawikisource":349,"fawikivoyage":12,"fawiktionary":2,"ganjoor":2,"mizan":350,"references-ocr-dastur-zaban-farsi-emruz-arjang":7,"references-ocr-farhang-moin-j1":3,"references-ocr-farhang-moin-j2":16,"references-ocr-persian-grammar-reference-revision-mace":1,"references-ocr-shalude-nahv-zaban-farsi":6,"references-ocr-tosif-sakhteman-dasturi-bateni":4,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":2}
+بعدا	بُعْداً	25	3	23050	23085	0	{"fawiki":1,"fawikisource":4,"ganjoor":20}
 بعداء	بُعَداء	1	1	1	1	0	{"dehkhoda-arabic":1}
 بعدااسباب	بعداًاسباب	1	1	1	1	0	{"fawikisource":1}
 بعداباعث	بعداًباعث	1	1	1	1	0	{"fawiki":1}
@@ -62166,7 +62166,7 @@
 بعمارة	بِعِماٰرَة	2	2	2	8	1	{"fawiki":1,"fawikisource":1}
 بعمان	بعمّان	3	2	3	17	0	{"fawikisource":1,"ganjoor":2}
 بعمد	بِعَمد	1	1	1	17	0	{"dehkhoda":1}
-بعمدا	بِعَمدا	4	2	4	22	0	{"dehkhoda":1,"fawikisource":2,"ganjoor":1}
+بعمدا	بِعَمداً	4	2	4	22	0	{"dehkhoda":1,"fawikisource":2,"ganjoor":1}
 بعمر	بَعُمر	1	1	1	87	1	{"fawiki":1}
 بعمل	بِعَمَل	4	1	5	82	0	{"fawikisource":2,"homorich-train":2}
 بعمل	بَعَمَل	1	1	5	82	0	{"homorich-train":1}
@@ -64899,7 +64899,7 @@
 بنت	بِنِت	81	3	96	301	6	{"fawiki":80,"fawikivoyage":1}
 بنت	بِنْت	14	1	96	301	6	{"fawiki":12,"fawikisource":1,"homorich-train":1}
 بنت	بَنِت	1	1	96	301	6	{"fawiki":1}
-بنتا	بِنِتا	4	2	4	5	0	{"fawiki":1,"fawikisource":3}
+بنتا	بِنِتاً	4	2	4	5	0	{"fawiki":1,"fawikisource":3}
 بنتالهدی	بِنْتَالْهُدَی	1	1	1	1	0	{"homorich-train":1}
 بنتام	بِنتام	3	1	3	3	0	{"fawiki":3}
 بنتبرا	بِنتِبرا	1	1	1	1	0	{"fawiki":1}
@@ -140298,7 +140298,7 @@
 ساللا	سالْلا	1	1	1	1	0	{"fawiki":1}
 سالم	سَالِم	898	2	900	900	33	{"dehkhoda":44,"dehkhoda-arabic":1,"fawiki":2,"fawikisource":2,"homorich-train":845,"kaikki-classical":1,"kaikki-dari":1,"kaikki-iran":1,"steingass":1}
 سالم	سالَم	2	1	900	900	33	{"fawiki":1,"fawikiquote":1}
-سالما	سَالِما	16	2	16	22	0	{"fawiki":1,"fawikisource":11,"ganjoor":1,"references-ocr-farhang-moin-j1":2,"references-ocr-farhang-moin-j2":1}
+سالما	سَالِماً	16	2	16	22	0	{"fawiki":1,"fawikisource":11,"ganjoor":1,"references-ocr-farhang-moin-j1":2,"references-ocr-farhang-moin-j2":1}
 سالمتر	سَالِمْتَر	19	1	19	19	0	{"homorich-train":19}
 سالمترند	سَالِمْتَرَنْد	9	1	9	9	0	{"homorich-train":9}
 سالمرون	سالمِرُون	1	1	1	1	0	{"dehkhoda":1}
@@ -147686,7 +147686,8 @@
 سنت	سَنْت	7	1	2764	2764	131	{"fawiki":3,"homorich-train":4}
 سنت	سنُت	1	1	2764	2764	131	{"fawiki":1}
 سنت	سَنِت	1	1	2764	2764	131	{"dehkhoda-arabic":1}
-سنتا	سنتاً	79	3	80	80	0	{"fawiki":78,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":1}
+سنتا	سُنَّتاً	78	2	80	80	0	{"fawiki":77,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":1}
+سنتا	سَنتا	1	1	80	80	0	{"fawiki":1}
 سنتا	سِنتا	1	1	80	80	0	{"fawiki":1}
 سنتارپینو	سَنتارپینو	1	1	1	1	0	{"fawiki":1}
 سنتاندر	سِنتاندر	1	1	1	1	0	{"fawiki":1}
@@ -162271,7 +162272,7 @@
 صحی	صِحِی	2	1	6	6	0	{"fawiki":1,"fawiktionary":1}
 صحی	صَحَی	1	1	6	6	0	{"fawiki":1}
 صحیح	صَحِیح	6	2	6	352	34	{"dehkhoda":2,"dehkhoda-arabic":1,"fawiki":1,"ganjoor":1,"steingass":1}
-صحیحا	صَحِیحا	41	2	41	49	0	{"fawiki":4,"fawikisource":35,"ganjoor":2}
+صحیحا	صَحِیحاً	41	2	41	49	0	{"fawiki":4,"fawikisource":35,"ganjoor":2}
 صحیحا‌انجام	صحیحاً‌انجام	2	1	2	2	0	{"fawikisource":2}
 صحیحا‌وکیل	صحیحاً‌وکیل	1	1	1	1	0	{"fawikisource":1}
 صحیحین	صحیحَین	1	1	1	3	0	{"ganjoor":1}
@@ -162789,8 +162790,9 @@
 صرف	صَرْف	677	2	1438	1895	164	{"fawiki":1,"homorich-train":671,"kaikki-classical":1,"kaikki-dari":1,"kaikki-iran":1,"kaikki-tajik":1,"steingass":1}
 صرف	صَرَف	27	3	1438	1895	164	{"dehkhoda":1,"dehkhoda-arabic":6,"fawiki":11,"fawikisource":4,"ganjoor":5}
 صرف	صُرُف	1	1	1438	1895	164	{"dehkhoda-arabic":1}
-صرفا	صَرْفًا	9907	5	9913	9959	0	{"fawiki":8984,"fawikibooks":132,"fawikinews":5,"fawikiquote":241,"fawikisource":177,"fawikivoyage":29,"ganjoor":3,"mizan":308,"references-ocr-ayin-negaresh-va-virayesh-anvari":7,"references-ocr-dastur-zaban-farsi-emruz-arjang":1,"references-ocr-farhang-emlaei-1394":1,"references-ocr-farhang-moin-j1":6,"references-ocr-ghalat-nanevisim-najafi":1,"references-ocr-shalude-nahv-zaban-farsi":4,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":8}
-صرفا	صِرفاً	6	3	9913	9959	0	{"fawiki":6}
+صرفا	صِرْفاً	9909	4	9913	9959	0	{"fawiki":8989,"fawikibooks":132,"fawikinews":5,"fawikiquote":241,"fawikisource":176,"fawikivoyage":29,"ganjoor":1,"mizan":308,"references-ocr-ayin-negaresh-va-virayesh-anvari":7,"references-ocr-dastur-zaban-farsi-emruz-arjang":1,"references-ocr-farhang-emlaei-1394":1,"references-ocr-farhang-moin-j1":6,"references-ocr-ghalat-nanevisim-najafi":1,"references-ocr-shalude-nahv-zaban-farsi":4,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":8}
+صرفا	صَرْفًا	3	3	9913	9959	0	{"fawikisource":1,"ganjoor":2}
+صرفا	صرُفاً	1	1	9913	9959	0	{"fawiki":1}
 صرفااز	صرفاًاز	1	1	1	1	0	{"fawikisource":1}
 صرفاجهت	صرفاًجهت	2	1	2	2	0	{"fawiki":2}
 صرفادر	صرفاًدر	1	1	1	1	0	{"fawiki":1}
@@ -168388,7 +168390,7 @@
 عاجشون	عَاجِشُون	2	1	2	2	0	{"homorich-train":2}
 عاجف	عاجِف	1	1	1	1	0	{"dehkhoda":1}
 عاجل	عَاجِل	7	2	7	73	1	{"dehkhoda-arabic":1,"homorich-train":6}
-عاجلا	عَاجِلا	12	3	12	19	0	{"fawiki":4,"fawikisource":8}
+عاجلا	عَاجِلاً	12	3	12	19	0	{"fawiki":4,"fawikisource":8}
 عاجلة	عاجِلَة	1	1	1	1	0	{"dehkhoda-arabic":1}
 عاجلی	عَاجِلِی	2	1	2	6	0	{"homorich-train":2}
 عاجم	عاجِم	1	1	1	1	0	{"dehkhoda-arabic":1}
@@ -175363,7 +175365,7 @@
 غالاها	غَالَاهَا	1	1	1	1	0	{"fawiki":1}
 غالاچی	غالّاچیٛ	2	1	2	2	0	{"fawiki":2}
 غالب	غَالِب	145	2	145	1598	43	{"dehkhoda":38,"dehkhoda-arabic":2,"fawiki":3,"fawikiquote":1,"fawikisource":7,"ganjoor":15,"homorich-train":76,"kaikki-classical":1,"kaikki-dari":1,"kaikki-iran":1}
-غالبا	غَالِبا	6932	3	6932	7032	0	{"fawiki":5680,"fawikibooks":86,"fawikinews":2,"fawikiquote":94,"fawikisource":414,"fawikivoyage":6,"ganjoor":20,"ganjoor-poems":12,"mizan":190,"references-ocr-ayin-negaresh-va-virayesh-anvari":3,"references-ocr-dastur-zaban-farsi-emruz-arjang":11,"references-ocr-dastur-zaban-farsi-panj-ostad":2,"references-ocr-farhang-emlaei-1394":2,"references-ocr-farhang-moin-j1":92,"references-ocr-farhang-moin-j2":167,"references-ocr-ghalat-nanevisim-najafi":135,"references-ocr-persian-grammar-reference-revision-mace":1,"references-ocr-shalude-nahv-zaban-farsi":9,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":6}
+غالبا	غَالِباً	6932	3	6932	7032	0	{"fawiki":5680,"fawikibooks":86,"fawikinews":2,"fawikiquote":94,"fawikisource":414,"fawikivoyage":6,"ganjoor":20,"ganjoor-poems":12,"mizan":190,"references-ocr-ayin-negaresh-va-virayesh-anvari":3,"references-ocr-dastur-zaban-farsi-emruz-arjang":11,"references-ocr-dastur-zaban-farsi-panj-ostad":2,"references-ocr-farhang-emlaei-1394":2,"references-ocr-farhang-moin-j1":92,"references-ocr-farhang-moin-j2":167,"references-ocr-ghalat-nanevisim-najafi":135,"references-ocr-persian-grammar-reference-revision-mace":1,"references-ocr-shalude-nahv-zaban-farsi":9,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":6}
 غالبابرای	غالباًبرای	1	1	1	1	0	{"fawiki":1}
 غالبادر	غالباًدر	1	1	1	1	0	{"fawiki":1}
 غالباسعی	غالباًسعی	1	1	1	1	0	{"fawikisource":1}
@@ -184485,8 +184487,8 @@
 فعل	فُعِل	4	2	198	2638	50	{"fawikisource":1,"ganjoor":3}
 فعل	فَعِل	1	1	198	2638	50	{"references-ocr-farhang-emlaei-1394":1}
 فعل	فُعُل	1	1	198	2638	50	{"dehkhoda-arabic":1}
-فعلا	فَعَلا	1388	4	1389	1412	0	{"common-voice":2,"fawiki":793,"fawikibooks":24,"fawikinews":1,"fawikiquote":48,"fawikisource":215,"fawikivoyage":5,"ganjoor":3,"mizan":283,"references-ocr-farhang-moin-j1":6,"references-ocr-farhang-moin-j2":5,"references-ocr-tosif-sakhteman-dasturi-bateni":2,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":1}
-فعلا	فِعْلا	1	1	1389	1412	0	{"fawikisource":1}
+فعلا	فِعْلاً	1388	4	1389	1412	0	{"common-voice":2,"fawiki":792,"fawikibooks":24,"fawikinews":1,"fawikiquote":48,"fawikisource":216,"fawikivoyage":5,"ganjoor":3,"mizan":283,"references-ocr-farhang-moin-j1":6,"references-ocr-farhang-moin-j2":5,"references-ocr-tosif-sakhteman-dasturi-bateni":2,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":1}
+فعلا	فَعَلا	1	1	1389	1412	0	{"fawiki":1}
 فعلااشتغال	فعلاًاشتغال	1	1	1	1	0	{"fawikisource":1}
 فعلابه	فعلاًبه	1	1	1	1	0	{"fawiki":1}
 فعلات	فَعِلات	11	1	19	39	0	{"fawiki":11}
@@ -188070,7 +188072,7 @@
 قادحة	قادِحَة	1	1	1	1	0	{"dehkhoda-arabic":1}
 قادر	قَادِر	400	2	401	720	8	{"dehkhoda":2,"dehkhoda-arabic":1,"fawikisource":8,"ganjoor":7,"homorich-train":374,"kaikki-classical":2,"kaikki-dari":2,"kaikki-iran":2,"steingass":2}
 قادر	قٰادِر	1	1	401	720	8	{"ganjoor":1}
-قادرا	قَادِرا	4	2	4	14	0	{"fawikisource":3,"ganjoor":1}
+قادرا	قَادِراً	4	2	4	14	0	{"fawikisource":3,"ganjoor":1}
 قادربخش	قادِربَخش	1	1	1	1	0	{"dehkhoda":1}
 قادرة	قادِرَة	1	1	1	1	0	{"dehkhoda-arabic":1}
 قادرخلج	قادِرخَلَج	1	1	1	1	0	{"dehkhoda":1}
@@ -188848,9 +188850,9 @@
 قبل	قَبِل	1	1	2779	2779	115	{"fawikisource":1}
 قبل	قُبَل	1	1	2779	2779	115	{"fawiki":1}
 قبلآ	قبلًآ	2	1	2	2	0	{"fawiki":2}
-قبلا	قُبُلًا	13487	4	13493	13530	0	{"books":1,"common-voice":4,"fawiki":11618,"fawikibooks":201,"fawikinews":3,"fawikiquote":175,"fawikisource":518,"fawikivoyage":15,"ganjoor":11,"mizan":878,"references-ocr-ayin-negaresh-va-virayesh-anvari":5,"references-ocr-dastur-zaban-farsi-emruz-arjang":4,"references-ocr-dastur-zaban-farsi-panj-ostad":1,"references-ocr-farhang-moin-j1":10,"references-ocr-farhang-moin-j2":15,"references-ocr-ghalat-nanevisim-najafi":8,"references-ocr-persian-grammar-reference-revision-mace":1,"references-ocr-shalude-nahv-zaban-farsi":5,"references-ocr-tosif-sakhteman-dasturi-bateni":10,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":4}
+قبلا	قَبْلاً	13485	4	13493	13530	0	{"books":1,"common-voice":4,"fawiki":11618,"fawikibooks":203,"fawikinews":3,"fawikiquote":175,"fawikisource":518,"fawikivoyage":15,"fawiktionary":2,"ganjoor":5,"mizan":878,"references-ocr-ayin-negaresh-va-virayesh-anvari":5,"references-ocr-dastur-zaban-farsi-emruz-arjang":4,"references-ocr-dastur-zaban-farsi-panj-ostad":1,"references-ocr-farhang-moin-j1":10,"references-ocr-farhang-moin-j2":15,"references-ocr-ghalat-nanevisim-najafi":8,"references-ocr-persian-grammar-reference-revision-mace":1,"references-ocr-shalude-nahv-zaban-farsi":5,"references-ocr-tosif-sakhteman-dasturi-bateni":10,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":4}
 قبلا	قْبْلَا	2	1	13493	13530	0	{"homorich-train":2}
-قبلا	قَبلاً	4	2	13493	13530	0	{"fawikibooks":2,"fawiktionary":2}
+قبلا	قُبُلًا	6	2	13493	13530	0	{"ganjoor":6}
 قبلاء	قَبلاء	1	1	1	1	0	{"dehkhoda-arabic":1}
 قبلااشاره	قبلاًاشاره	2	1	2	2	0	{"fawiki":2}
 قبلااصلا	قبلاًاصلاً	1	1	1	1	0	{"fawikisource":1}
@@ -191484,7 +191486,7 @@
 قصد	قُصِد	2	1	581	2799	102	{"fawikiquote":1,"fawikisource":1}
 قصد	قَصِد	1	1	581	2799	102	{"dehkhoda-arabic":1}
 قصد	قِصَد	1	1	581	2799	102	{"dehkhoda-arabic":1}
-قصدا	قَصْدا	8	2	8	12	0	{"fawiki":3,"fawikisource":2,"ganjoor":1,"references-ocr-farhang-moin-j2":2}
+قصدا	قَصْداً	8	2	8	12	0	{"fawiki":3,"fawikisource":2,"ganjoor":1,"references-ocr-farhang-moin-j2":2}
 قصدار	قُصدار	3	1	4	11	0	{"dehkhoda":2,"fawiki":1}
 قصدار	قَصْدَار	1	1	4	11	0	{"steingass":1}
 قصداری	قُصداری	1	1	1	1	0	{"dehkhoda":1}
@@ -191872,7 +191874,8 @@
 قطع	قَطَع	2	1	289	1399	35	{"dehkhoda-arabic":1,"fawiki":1}
 قطع	قُطُع	1	1	289	1399	35	{"dehkhoda-arabic":1}
 قطع	قُطِع	1	1	289	1399	35	{"ganjoor":1}
-قطعا	قِطَعاً	2258	2	2258	2337	0	{"fawiki":1655,"fawikibooks":25,"fawikinews":7,"fawikiquote":160,"fawikisource":106,"fawikivoyage":5,"ganjoor":27,"ganjoor-poems":1,"mizan":244,"references-ocr-ayin-negaresh-va-virayesh-anvari":1,"references-ocr-dastur-zaban-farsi-emruz-arjang":1,"references-ocr-farhang-moin-j1":5,"references-ocr-farhang-moin-j2":10,"references-ocr-shalude-nahv-zaban-farsi":2,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":9}
+قطعا	قَطْعاً	2255	1	2258	2337	0	{"fawiki":1655,"fawikibooks":25,"fawikinews":7,"fawikiquote":160,"fawikisource":106,"fawikivoyage":5,"ganjoor":24,"ganjoor-poems":1,"mizan":244,"references-ocr-ayin-negaresh-va-virayesh-anvari":1,"references-ocr-dastur-zaban-farsi-emruz-arjang":1,"references-ocr-farhang-moin-j1":5,"references-ocr-farhang-moin-j2":10,"references-ocr-shalude-nahv-zaban-farsi":2,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":9}
+قطعا	قِطَعاً	3	1	2258	2337	0	{"ganjoor":3}
 قطعاء	قَطعاء	2	1	3	3	0	{"dehkhoda":1,"dehkhoda-arabic":1}
 قطعاء	قُطَعاء	1	1	3	3	0	{"dehkhoda-arabic":1}
 قطعات	قَطِعَات	372	1	375	375	52	{"homorich-train":372}
@@ -208147,7 +208150,7 @@
 متفضض	مُتَفَضْض	1	1	1	1	0	{"dehkhoda-arabic":1}
 متفضل	مُتَفَضِّل	2	2	2	4	0	{"ganjoor":1,"steingass":1}
 متفق	مُتَّفِق	61	7	61	245	5	{"fawiki":2,"fawikibooks":1,"fawikiquote":1,"fawikisource":17,"ganjoor":27,"homorich-train":6,"references-ocr-farhang-emlaei-1394":6,"steingass":1}
-متفقا	مُتَّفِقَا	96	3	96	98	0	{"fawiki":37,"fawikiquote":3,"fawikisource":50,"ganjoor":1,"mizan":4,"references-ocr-shalude-nahv-zaban-farsi":1}
+متفقا	مُتَّفِقَاً	96	3	96	98	0	{"fawiki":37,"fawikiquote":3,"fawikisource":50,"ganjoor":1,"mizan":4,"references-ocr-shalude-nahv-zaban-farsi":1}
 متفقد	مُتَفَقِّد	1	1	1	1	0	{"steingass":1}
 متفقند	متّفقند	5	1	5	10	0	{"fawikiquote":2,"ganjoor":3}
 متفقه	مُتَفَقِّه	2	2	2	4	0	{"fawiki":1,"steingass":1}
@@ -208800,7 +208803,7 @@
 متو	مَتْو	3	2	3	3	0	{"dehkhoda-arabic":1,"fawiki":1,"steingass":1}
 متواتر	مُتَوَاتِر	4	2	5	58	2	{"dehkhoda-arabic":1,"fawiki":2,"steingass":1}
 متواتر	مُتِواتِر	1	1	5	58	2	{"ganjoor":1}
-متواترا	مُتَوَاتِرا	5	2	5	6	0	{"common-voice":1,"fawiki":2,"fawikisource":2}
+متواترا	مُتَوَاتِراً	5	2	5	6	0	{"common-voice":1,"fawiki":2,"fawikisource":2}
 متواتره	مُتَواتِرَه	1	1	1	5	0	{"dehkhoda-arabic":1}
 متواثب	مُتَواثِب	1	1	1	1	0	{"dehkhoda-arabic":1}
 متواجدین	مُتَواجِدیْن	1	1	1	1	0	{"ganjoor":1}
@@ -210081,7 +210084,7 @@
 مجلس	مَجْلِس	371	4	374	4041	92	{"dehkhoda-arabic":1,"fawiki":12,"fawikisource":1,"ganjoor":4,"homorich-train":348,"kaikki-classical":1,"kaikki-dari":2,"kaikki-iran":1,"kaikki-tajik":1}
 مجلس	مَجْلَس	2	2	374	4041	92	{"dehkhoda-arabic":1,"steingass":1}
 مجلس	مُجلِس	1	1	374	4041	92	{"dehkhoda-arabic":1}
-مجلسا	مَجْلِسا	4	2	4	18	0	{"fawikiquote":1,"fawikisource":3}
+مجلسا	مَجْلِساً	4	2	4	18	0	{"fawikiquote":1,"fawikisource":3}
 مجلسة	مَجلِسَة	1	1	1	1	0	{"dehkhoda-arabic":1}
 مجلسی	مَجْلِسِی	44	2	44	307	8	{"dehkhoda":3,"homorich-train":40,"steingass":1}
 مجلسین	مجلِسِین	3	2	4	4	1	{"fawiki":3}
@@ -214580,7 +214583,8 @@
 مرتان	مَرَّتَان	7	3	7	7	6	{"ganjoor":7}
 مرتب	مُرَتَّب	709	3	710	710	0	{"fawiki":16,"fawikibooks":1,"fawikiquote":1,"fawikisource":35,"ganjoor":23,"homorich-train":629,"kaikki-classical":1,"mizan":2,"steingass":1}
 مرتب	مُرَتِّب	1	1	710	710	0	{"fawikisource":1}
-مرتبا	مَرْتَبَاً	1338	3	1338	1342	0	{"common-voice":1,"fawiki":1040,"fawikibooks":29,"fawikinews":2,"fawikiquote":10,"fawikisource":103,"fawikivoyage":1,"ganjoor":1,"mizan":139,"references-ocr-farhang-moin-j1":1,"references-ocr-farhang-moin-j2":6,"references-ocr-persian-grammar-reference-revision-mace":2,"references-ocr-shalude-nahv-zaban-farsi":3}
+مرتبا	مُرَتَّباً	1337	2	1338	1342	0	{"common-voice":1,"fawiki":1040,"fawikibooks":29,"fawikinews":2,"fawikiquote":10,"fawikisource":103,"fawikivoyage":1,"ganjoor":1,"mizan":139,"references-ocr-farhang-moin-j1":1,"references-ocr-farhang-moin-j2":6,"references-ocr-persian-grammar-reference-revision-mace":1,"references-ocr-shalude-nahv-zaban-farsi":3}
+مرتبا	مَرْتَبَاً	1	1	1338	1342	0	{"references-ocr-persian-grammar-reference-revision-mace":1}
 مرتبااندازه‌گیری	مرتباًاندازه‌گیری	1	1	1	1	0	{"fawiki":1}
 مرتبات	مُرَتْبات	1	1	1	1	0	{"dehkhoda-arabic":1}
 مرتبان	مَرْتَبَان	3	2	3	3	0	{"dehkhoda":2,"steingass":1}
@@ -218891,7 +218895,8 @@
 مسلم	مَسْلِم	2	1	1844	1844	2	{"references-ocr-ghalat-nanevisim-najafi":2}
 مسلم	مْسْلْم	2	1	1844	1844	2	{"homorich-train":2}
 مسلمآ	مسلّمآ	1	1	1	1	0	{"fawiki":1}
-مسلما	مُسْلِماً	1253	9	1253	1289	0	{"fawiki":582,"fawikibooks":22,"fawikinews":1,"fawikiquote":78,"fawikisource":145,"fawikivoyage":3,"ganjoor":19,"mizan":387,"references-ocr-dastur-zaban-farsi-emruz-arjang":1,"references-ocr-farhang-moin-j2":3,"references-ocr-ghalat-nanevisim-najafi":9,"references-ocr-shalude-nahv-zaban-farsi":1,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":2}
+مسلما	مُسَلَّماً	1237	5	1253	1289	0	{"fawiki":581,"fawikibooks":22,"fawikinews":1,"fawikiquote":78,"fawikisource":145,"fawikivoyage":3,"ganjoor":4,"mizan":387,"references-ocr-dastur-zaban-farsi-emruz-arjang":1,"references-ocr-farhang-moin-j2":3,"references-ocr-ghalat-nanevisim-najafi":9,"references-ocr-shalude-nahv-zaban-farsi":1,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":2}
+مسلما	مُسْلِماً	16	4	1253	1289	0	{"fawiki":1,"ganjoor":15}
 مسلمات	مُسْلِمَات	7	2	9	16	0	{"fawiki":6,"ganjoor":1}
 مسلمات	مسلَمات	2	1	9	16	0	{"fawiki":2}
 مسلماف	مسلماًف	2	1	2	2	0	{"mizan":2}
@@ -219222,7 +219227,7 @@
 مسکن	مُسَکِّن	481	7	1358	1358	12	{"common-voice":1,"dehkhoda-arabic":1,"fawiki":25,"fawikibooks":1,"homorich-train":451,"kaikki-classical":1,"mizan":1}
 مسکن	مَسْکِن	5	2	1358	1358	12	{"dehkhoda":1,"dehkhoda-arabic":1,"fawiki":2,"steingass":1}
 مسکن	مسکٌن	1	1	1358	1358	12	{"fawiki":1}
-مسکنا	مَسْکَنا	4	2	4	9	0	{"fawiki":1,"fawikibooks":1,"fawikisource":1,"ganjoor":1}
+مسکنا	مَسْکَناً	4	2	4	9	0	{"fawiki":1,"fawikibooks":1,"fawikisource":1,"ganjoor":1}
 مسکنات	مُسَکِّنَات	1	1	1	1	0	{"steingass":1}
 مسکنة	مَسْکَنَة	2	1	2	2	0	{"fawikisource":1,"steingass":1}
 مسکنت	مَسْکَنَت	6	4	7	127	1	{"dehkhoda":1,"ganjoor":3,"references-ocr-farhang-emlaei-1394":2}
@@ -219715,7 +219720,7 @@
 مشتروویچ	مِشتروویچ	1	1	1	1	0	{"fawiki":1}
 مشترک	مُشْتَرَک	294	1	300	300	100	{"ganjoor":1,"homorich-train":291,"steingass":2}
 مشترک	مُشْتَرِک	6	2	300	300	100	{"fawiki":1,"homorich-train":5}
-مشترکا	مُشْتَرَکا	695	2	695	695	0	{"fawiki":617,"fawikibooks":5,"fawikiquote":4,"fawikisource":64,"ganjoor":1,"mizan":1,"references-ocr-farhang-moin-j1":2,"references-ocr-farhang-moin-j2":1}
+مشترکا	مُشْتَرَکاً	695	2	695	695	0	{"fawiki":617,"fawikibooks":5,"fawikiquote":4,"fawikisource":64,"ganjoor":1,"mizan":1,"references-ocr-farhang-moin-j1":2,"references-ocr-farhang-moin-j2":1}
 مشترکابه	مشترکاًبه	2	1	2	2	0	{"fawiki":2}
 مشترکات	مُشْتَرَکَات	8	1	8	8	3	{"homorich-train":8}
 مشترکاتی	مُشْتَرَکَاتِی	1	1	1	1	0	{"homorich-train":1}
@@ -221753,7 +221758,7 @@
 مطلق	مُطْلَق	122	4	126	1472	45	{"dehkhoda-arabic":1,"fawiki":2,"fawikisource":1,"ganjoor":2,"homorich-train":112,"kaikki-classical":1,"kaikki-dari":2,"kaikki-tajik":1}
 مطلق	مُطْلِق	3	2	126	1472	45	{"dehkhoda-arabic":1,"fawikisource":2}
 مطلق	مِطْلَق	1	1	126	1472	45	{"fawiki":1}
-مطلقا	مُطلَقا	756	2	756	839	0	{"dehkhoda-arabic":1,"fawiki":437,"fawikibooks":22,"fawikiquote":48,"fawikisource":81,"fawikivoyage":1,"ganjoor":9,"mizan":43,"references-ocr-dastur-zaban-farsi-emruz-arjang":1,"references-ocr-farhang-emlaei-1394":1,"references-ocr-farhang-moin-j1":36,"references-ocr-farhang-moin-j2":53,"references-ocr-ghalat-nanevisim-najafi":13,"references-ocr-shalude-nahv-zaban-farsi":2,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":8}
+مطلقا	مُطلَقاً	756	2	756	839	0	{"dehkhoda-arabic":1,"fawiki":437,"fawikibooks":22,"fawikiquote":48,"fawikisource":81,"fawikivoyage":1,"ganjoor":9,"mizan":43,"references-ocr-dastur-zaban-farsi-emruz-arjang":1,"references-ocr-farhang-emlaei-1394":1,"references-ocr-farhang-moin-j1":36,"references-ocr-farhang-moin-j2":53,"references-ocr-ghalat-nanevisim-najafi":13,"references-ocr-shalude-nahv-zaban-farsi":2,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":8}
 مطلقات	مطلقاًت	2	2	2	4	0	{"ganjoor":2}
 مطلقاصحیح	مطلقاًصحیح	1	1	1	1	0	{"fawikisource":1}
 مطلقة	مطلّقة	2	1	2	3	0	{"ganjoor":2}
@@ -228219,7 +228224,7 @@
 منحسم	مُنحَسِم	1	1	1	2	0	{"dehkhoda-arabic":1}
 منحسنه	مِنْحُسْنِه	1	1	1	1	1	{"ganjoor":1}
 منحصر	مُنْحَصِر	300	2	300	300	1	{"dehkhoda-arabic":1,"homorich-train":294,"kaikki-classical":1,"kaikki-dari":1,"kaikki-iran":1,"kaikki-tajik":1,"steingass":1}
-منحصرا	مُنْحَصِرا	1834	2	1834	1835	0	{"fawiki":1471,"fawikibooks":14,"fawikiquote":16,"fawikisource":292,"fawikivoyage":2,"ganjoor":1,"mizan":6,"references-ocr-dastur-zaban-farsi-emruz-arjang":3,"references-ocr-farhang-moin-j1":3,"references-ocr-farhang-moin-j2":19,"references-ocr-ghalat-nanevisim-najafi":3,"references-ocr-shalude-nahv-zaban-farsi":3,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":1}
+منحصرا	مُنْحَصِراً	1834	2	1834	1835	0	{"fawiki":1471,"fawikibooks":14,"fawikiquote":16,"fawikisource":292,"fawikivoyage":2,"ganjoor":1,"mizan":6,"references-ocr-dastur-zaban-farsi-emruz-arjang":3,"references-ocr-farhang-moin-j1":3,"references-ocr-farhang-moin-j2":19,"references-ocr-ghalat-nanevisim-najafi":3,"references-ocr-shalude-nahv-zaban-farsi":3,"references-ocr-vazn-e-sheer-e-farsi-az-diruz-ta-emruz-1390":1}
 منحصرابایستی	منحصراًبایستی	1	1	1	1	0	{"fawikisource":1}
 منحصرا‌از	منحصراً‌از	4	1	4	4	0	{"fawikisource":4}
 منحصرا‌با	منحصراً‌با	1	1	1	1	0	{"fawikisource":1}
@@ -243899,7 +243904,7 @@
 نزو	نِزُو	2	1	5	5	0	{"homorich-train":2}
 نزو	نُزَو	1	1	5	5	0	{"steingass":1}
 نزوء	نُزوء	1	1	1	1	0	{"dehkhoda-arabic":1}
-نزوا	نَزْوا	5	2	5	5	0	{"dehkhoda":1,"fawikisource":4}
+نزوا	نَزْواً	5	2	5	5	0	{"dehkhoda":1,"fawikisource":4}
 نزوات	نَزَوات	1	1	1	1	0	{"dehkhoda-arabic":1}
 نزوال	نِزوال	4	1	4	4	0	{"fawiki":4}
 نزوان	نَزَوان	1	1	1	2	0	{"dehkhoda":1}
@@ -263881,7 +263886,7 @@
 وجه	وَجُه	1	1	285	2311	81	{"dehkhoda-arabic":1}
 وجه	وُجْه	1	1	285	2311	81	{"dehkhoda-arabic":1}
 وجه	وِجْه	1	1	285	2311	81	{"dehkhoda-arabic":1}
-وجها	وَجْها	16	3	16	27	0	{"fawiki":2,"fawikisource":13,"references-ocr-farhang-emlaei-1394":1}
+وجها	وَجْهاً	16	3	16	27	0	{"fawiki":2,"fawikisource":13,"references-ocr-farhang-emlaei-1394":1}
 وجهاء	وُجَهاء	1	1	1	1	0	{"dehkhoda-arabic":1}
 وجهاد	وَجِهَاد	1	1	1	1	0	{"ganjoor":1}
 وجهامن	وجهاًمن	1	1	1	1	0	{"fawikisource":1}
@@ -313785,7 +313790,7 @@
 یمیما	یِمیما	1	1	1	1	0	{"fawiki":1}
 یمیمه	یمیمَه	1	1	1	1	0	{"fawikisource":1}
 یمین	یَمِین	19	2	19	1579	7	{"fawiki":7,"ganjoor":10,"ganjoor-poems":1,"steingass":1}
-یمینا	یَمِینا	10	2	10	23	0	{"fawikisource":10}
+یمینا	یَمِیناً	10	2	10	23	0	{"fawikisource":10}
 یمینش	یَمینش	1	1	1	34	0	{"ganjoor":1}
 یمینه	یَمِینَه	2	2	3	33	0	{"fawiki":1,"steingass":1}
 یمینه	یَمِینُه	1	1	3	33	0	{"ganjoor":1}

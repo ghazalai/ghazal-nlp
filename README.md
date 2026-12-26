@@ -449,8 +449,8 @@ Tested by me, with the vowels hidden first:
 | … with no training sentence above 0.8 similarity | 65,656 | 61.2% | 95.7% |
 | SentenceBench, homographs | 164 | 51.2% | 84.1% |
 | 122 sentences I labelled, prose and verse | 143 | 51.7% | 76.2% |
-| Wikipedia prose dev: every editor's mark recovered | 7,758 | 58.4% | 58.9% |
-| Ganjoor, 1,891 dev poems: every editor's mark recovered | 21,885 | 73.2% | 72.6% |
+| Wikipedia prose dev: every editor's mark recovered | 7,758 | 62.5% | 63.4% |
+| Ganjoor, 1,891 dev poems: every editor's mark recovered | 21,885 | 73.2% | 72.7% |
 | 150 common homographs in held-out sentences (Wikipedia, blogs, news, poetry) | 297 | 36.7% | 93.6% |
 
 In the last row each sentence was read by two labellers who couldn't see each
@@ -615,11 +615,11 @@ kept.
 
 | | words / sites | tool | baseline |
 |---|---:|---:|---:|
-| `vowels`, one reading: it fits | 5,499 | 87.6% | |
-| `vowels`, several: the commonest fits | 6,689 | 59.4% | a random one 46.1% |
-| `vowels`, several: one of them fits | 6,689 | 95.5% | |
+| `vowels`, one reading: it fits | 2,776 | 84.4% | |
+| `vowels`, several: the commonest fits | 12,119 | 77.0% | a random one 47.2% |
+| `vowels`, several: one of them fits | 12,119 | 97.7% | |
 | `ezafe.junction`, prose | 561 | 71.3% | always none 90.6% |
-| `ezafe.junction`, verse, the metre given | 561 | 96.4% | always none 90.6% |
+| `ezafe.junction`, verse, the metre given | 561 | 96.8% | always none 90.6% |
 | `ezafe.written`, marked sites | 51 | 96.1% | always ezāfe 96.1% |
 
 The vowels are the Tajik edition's (یَکی، سَر، و read u), and Tajik doesn't

@@ -101,6 +101,37 @@ def test_a_stray_mark_on_a_long_vowel_is_not_shown():
     assert canonicalize("آَدَم") == "آدَم"
 
 
+@pytest.mark.parametrize("forms, base, shown", [
+    ({"قبلاً": 900, "قُبُلًا": 3, "قُبُلاً": 3, "قَبلاً": 4}, {"قَبْل": 99, "قُبُل": 1}, ["قَبْلاً", "قُبُلًا"]),
+    ({"بعداً": 9000, "بُعْداً": 25, "بَعداً": 2}, {"بَعْد": 80, "بُعْد": 20}, ["بَعْداً", "بُعْداً"]),
+    ({"فعلاً": 900, "فَعَلا": 1, "فِعْلا": 1}, {"فِعْل": 9, "فَعَل": 8}, ["فِعْلاً", "فَعَلا"]),
+    ({"قطعاً": 900, "قِطَعاً": 3}, {"قَطْع": 9, "قِطَع": 1}, ["قَطْعاً", "قِطَعاً"]),
+    ({"مسلماً": 900, "مُسْلِماً": 9, "مسلّماً": 9}, {"مُسَلَّم": 6, "مُسْلِم": 5}, ["مُسَلَّماً", "مُسْلِماً"]),
+    ({"مرتباً": 900, "مَرْتَبَاً": 1}, {"مُرَتَّب": 9}, ["مُرَتَّباً", "مَرْتَبَاً"]),
+    ({"مثلاً": 9000, "مَثَلاً": 50}, {"مِثْل": 80, "مَثَل": 20}, ["مَثَلاً"]),
+    ({"مجازاً": 50, "مَجازاً": 5}, {"مُجَاز": 9, "مَجَاز": 5}, ["مَجازاً"]),
+    ({"دقیقاً": 900}, {"دَقِیق": 9}, ["دقیقاً"]),
+    ({"غالباً": 900, "غَالِبا": 2}, {"غَالِب": 9}, ["غَالِباً"]),
+    ({"سعداً": 6, "سُعَدا": 2}, {"سَعْد": 9}, ["سُعَدا"]),
+    ({"قاماً": 2, "قَامَا": 1}, {"قَام": 4}, ["قَامَا"]),
+    ({"ابتداً": 19, "ابْتَدا": 1}, {}, ["ابْتَدا"]),
+    ({"پرولتاریاً": 9, "پُرُولِتاریا": 1}, {"پُرُولِتاری": 9}, ["پُرُولِتاریا"]),
+])
+def test_a_bare_tanvin_has_the_vowels_of_its_base_word(forms, base, shown):
+    result = readings_of(forms, base=readings_of(base))
+    assert [r.form for r in result] == shown and sum(r.count for r in result) == sum(forms.values())
+
+
+@pytest.mark.parametrize("form", ["قَبلاً", "بَعداً", "فِعلاً", "قَطعاً", "مُسَلَّماً", "مُرَتَّباً"])
+@pytest.mark.parametrize("sentence", ["{} آمده بود.", "او {} این کار را انجام داده است.", "این موضوع {} روشن نیست."])
+def test_choose_and_mark_follow_the_table_for_adverbs(form, sentence):
+    for word in (skeleton(form), skeleton(form) + FATHATAN):
+        text = sentence.format(word)
+        assert next(c.form for c in vowels.choose(text) if c.word == word) == form
+        marked = vowels.mark(text, mode="full")
+        assert "قُبُل" not in marked and marked.count(FATHATAN) <= 1
+
+
 def test_final_letter_marks_are_syntax():
     assert split_terminal(canonicalize("سر" + KASRA)) == ("سر", KASRA)
     assert split_terminal(canonicalize("خانۀ")) == ("خانه", HAMZA)
@@ -140,7 +171,9 @@ def test_the_shipped_lexicon():
     assert any(e.ambiguous() and e.ezafe > 0 for e in lex.values())
     assert all(r.sources and r.count == sum(r.sources.values()) and skeleton(r.form) == e.skeleton
                for e in lex.values() for r in e.readings)
-    assert [vowels.lookup(w)[0].form for w in ("بود", "سال", "پیش", "کتاب", "دست", "خواهر", "قالوا", "سید", "کارها")] == [
-        "بُود", "سَال", "پِیش", "کِتَاب", "دَسْت", "خَواهَر", "قَالُوا", "سِیِّد", "کَارْهَا"]
+    assert [vowels.lookup(w)[0].form for w in ("بود", "سال", "پیش", "کتاب", "دست", "خواهر", "قالوا", "سید", "کارها",
+                                                     "قبلا", "بعدا", "فعلا", "قطعا", "مسلما", "مرتبا", "صرفا", "مثلا")] == [
+        "بُود", "سَال", "پِیش", "کِتَاب", "دَسْت", "خَواهَر", "قَالُوا", "سِیِّد", "کَارْهَا",
+        "قَبْلاً", "بَعْداً", "فِعْلاً", "قَطْعاً", "مُسَلَّماً", "مُرَتَّباً", "صِرْفاً", "مَثَلًا"]
     assert not any("آ" + m in r.form for e in lex.values() for r in e.readings for m in vowels.HARAKAT)
     assert "# source: Ganjoor" in (vowels.DATA / "vowels-lexicon.tsv").read_text(encoding="utf-8")
