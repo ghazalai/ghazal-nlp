@@ -286,6 +286,41 @@ short ones too: 788 of them, each with one place it can be checked (a book and
 page, or a Ganjoor label) and no verses. The 121 without a `standing` aren't
 judged yet, so `aruz_rare` leaves them out.
 
+### `aruz_free`: free verse
+
+A free (Nimaic) poem keeps one metre, but each line takes as much of it as it
+wants, down to a single foot, so the scanner's whole metres miss most of its
+lines. `aruz_free` reads the poem together and says which bahr it keeps, what
+its standard line is and how much of it each line takes.
+
+```python
+from ghazal_nlp import aruz_free
+
+r = aruz_free.reader()
+p = r.read("باد می‌آید ز کوه\nکوچه خاموش است\nماه می‌تابد به بام خانه‌ها\nهیچ کس بیدار نیست")
+p.bahr, p.standard, p.confidence  # ("رمل", "فاعلاتن فاعلاتن فاعلن", 1.0)
+p.lines[1].cuts[0].feet           # "فاعلاتن فع"; cuts is empty where a line leaves the metre
+r.read("جز من و باد").bahrs       # (("رمل", 0.274), ("خفیف", 0.227), …)
+```
+
+Give it the poem one line to a row. A line alone fits cuts of many metres, so it
+gets no answer, only its cuts and the share of each bahr. A poem that fits no
+bahr well enough gets none either, and `p.reason` says so. `p.metres` is
+`scan_poem`'s answer, for a poem in whole lines or one whose standard line is
+that long. It knows 16 bahrs (`aruz_free.BAHRS`).
+
+I took 600 held-out Ganjoor poems the scanner reads in their own metre and cut
+about two in three of their lines short at random. From twelve lines it gets the
+bahr of 585, from three 518, from two 455. With twelve, 86.2% of the lines get
+the right cut, with فاعلاتن and فعلاتن at the head counted as one. On 18 poems
+by Nima that nothing here was tuned on, against the feet Hamid Hasani's
+«موسیقی شعر نیما» (1371) gives their lines, the bahr is right for 16, wrong for
+one, and one gets no answer; 94 of their 143 lines get his feet.
+
+It doesn't tell verse from prose: of 900 texts of eight prose lines, 484 got a
+bahr. Ask `aruz_model` first if you aren't sure. A row that holds two metres is
+read as one long line, and a poem that changes its metre gets one.
+
 ### `rhyme`: qāfiya and radif
 
 Give it a poem, one hemistich per line, and its form (ghazal, qasida, qeta,

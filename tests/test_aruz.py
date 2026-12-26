@@ -151,6 +151,16 @@ def test_the_gate(small):
     assert Scanner(inventory=small)._gate(prepare("دل من")) is None
 
 
+def test_a_half_space_ends_the_first_part_of_a_word():
+    scan = aruz.scanner()
+    for word in ("خنده‌های", "شعله‌های", "غنچه‌های", "قطره‌های"):
+        line = f"{word} گرم او دیوانه کرد"
+        assert any(m.startswith("فاعلاتن فاعلاتن فاعلن") for m in scan.scan(line).metres), word
+    skel, silent = prepare("خنده‌های", marks=Marks()), (2, "u", 2)
+    assert silent not in aruz._word_cuts(skel.words[0], frozenset({"-u--"}), Devices())
+    assert silent in aruz._word_cuts(skel.words[0], frozenset({"-u--"}), Devices(), (skel.initial, skel.final))
+
+
 def test_a_lexicon_that_cannot_fit_backs_off(small):
     line = "الا ای آهوی وحشی کجایی"
     plain = Scanner(inventory=small).scan(line)

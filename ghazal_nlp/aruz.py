@@ -687,10 +687,13 @@ def _constrainable_words(skel: Skeleton, devices: Devices) -> list[bool]:
 
 
 @lru_cache(maxsize=100_000)
-def _word_cuts(word: str, allowed: frozenset[str], devices: Devices):
+def _word_cuts(word: str, allowed: frozenset[str], devices: Devices, edges=None):
     """(offset, weight, length) of syllables on a reading of ``word`` whose weight
-    string is allowed, or None when the letters admit none."""
+    string is allowed, or None when the letters admit none. ``edges`` are the line's own
+    (initial, final): a ZWNJ puts one inside the word, so the ه of خنده‌های is silent."""
     skel = prepare(word)
+    if edges:
+        skel = replace(skel, initial=edges[0], final=edges[1])
     n = len(skel)
     prefixes = {p[:k] for p in allowed for k in range(len(p) + 1)}
     forward: list[set[str]] = [set() for _ in range(n + 1)]
@@ -1048,7 +1051,7 @@ class Scanner:
             if not eligible[wid] or (skel.marks and any(skel.marks[start:end])):
                 continue
             allowed = None if skel.words[wid].endswith("لله") else self.lexicon.allowed.get(skel.words[wid])
-            cuts = allowed and _word_cuts(skel.words[wid], allowed, self.devices)
+            cuts = allowed and _word_cuts(skel.words[wid], allowed, self.devices, (skel.initial[start:end], skel.final[start:end]))
             if not cuts:
                 continue
             by_offset: dict[int, set] = {}
@@ -1167,11 +1170,11 @@ LINE_PRIOR = 0.55  # the same for a line alone; more would lose the rare metres'
 VOTE_MARGIN = 6  # a line votes for every metre within this many licences of its cheapest
 
 
-def hemistichs(text: str) -> list[str]:
+def hemistichs(text: str, least: int = 6) -> list[str]:
     """One hemistich per line, or per side of a tab or a wider space; lines
-    under six letters carry no metre."""
+    under six letters (``least``) carry no metre."""
     lines = [half.strip() for line in fold(text).splitlines() for half in re.split(r"\t|\s{3,}", line)]
-    return [line for line in lines if sum(c in LETTERS for c in line) >= 6]
+    return [line for line in lines if sum(c in LETTERS for c in line) >= least]
 
 
 def votes(scansion: Scansion) -> list[tuple[str, float]]:
@@ -1204,12 +1207,15 @@ class PoemScansion:
 
 def scan_poem(text: str, scan: Scanner | None = None, *, max_lines: int = MAX_LINES) -> PoemScansion:
     """A poem's metre: the one most of its hemistichs admit."""
-    scan = scan or scanner()
+    scan, lines = scan or scanner(), hemistichs(text)
+    return poem_of([scan.scan(line) for line in lines[:max_lines]], len(lines), scan.inventory.poems)
+
+
+def poem_of(scans: list[Scansion], hemistich_count: int, poems: dict[str, int]) -> PoemScansion:
+    """``scan_poem``'s answer from the scans of the poem's lines."""
     tally, costs, licences, reasons = Counter(), Counter(), Counter(), Counter()
     scanned = 0
-    lines = hemistichs(text)
-    for line in lines[:max_lines]:
-        s = scan.scan(line)
+    for s in scans:
         if not s.metres:
             reasons[s.abstention] += 1
             continue
@@ -1221,7 +1227,7 @@ def scan_poem(text: str, scan: Scanner | None = None, *, max_lines: int = MAX_LI
             licences[metre] += found[metre]
     if not tally:
         return PoemScansion(lines=scanned, abstained=reasons.total(), abstentions=tuple(reasons.most_common()))
-    best = winners(tally, costs, len(lines), scan.inventory.poems)
+    best = winners(tally, costs, hemistich_count, poems)
     return PoemScansion(tuple(best), tally[best[0]], scanned, reasons.total(), licences[best[0]],
                         tuple(reasons.most_common()))
 
