@@ -29,6 +29,7 @@ NONE, ANY = ("",), ("", "a", "e", "o")
 QUIET = "\u06e1"
 VOWELS, MARKS = v.VOWELS | {QUIET}, v.HARAKAT | {QUIET}
 LONG_SUKUN = re.compile(f"({v.KASRA}{v.SHADDA}?[یيى]|{v.DAMMA}{v.SHADDA}?و){v.SUKUN}")
+OWN_GAF = re.compile(r"\w?گ|(?:بی|بد|پر|هم|خوش|کم|سست|دو|سه|یک|سرخ|سیاه|شاه|موی)[رست]گ")
 KHWA, KHO = re.compile(r"خوا(?!رج|رق|نین|ص|ت|ط|$|\W)"), re.compile("خو[درش]")
 IPA = (("d͡ʒ", "ǰ"), ("t͡ʃ", "č"), ("dʒ", "ǰ"), ("tʃ", "č"), ("aː", "â"), ("ɑː", "â"), ("ɒː", "â"), ("iː", "ī"), ("uː", "ū"), ("eː", "ē"), ("oː", "ō"), ("j", "y"), ("ǰ", "j"),
        *zip("æäɑɒɐɛɪʊɔʃʒɣɢɡχʔɾɹɦʁɵʰʲˈˌː", "aaââaeiuošžqqgx'rrhqō" + " " * 5))
@@ -37,7 +38,7 @@ IPA = (("d͡ʒ", "ǰ"), ("t͡ʃ", "č"), ("dʒ", "ǰ"), ("tʃ", "č"), ("aː", "
 @dataclass(frozen=True, slots=True)
 class Said:
     """``sound`` has one sign a phoneme (ow is o). In it ? is a vowel that may be missing and a Persian
-    letter one whose sound is open; a last ه after a or e is e. ``flags`` are (letter index, what is open, usual or disputed);
+    letter one whose sound is open; a last ه after a or e is e, and so is the a of آلودَگی. ``flags`` are (letter index, what is open, usual or disputed);
     ``sure`` is the sound without what is only the source's usual way."""
     form: str
     sound: str
@@ -69,7 +70,7 @@ def latin(text: str, letters: str = "") -> str:
     if "e" in letters or ipa:
         text = re.sub("a[iI]", "ay", re.sub("a[uU]", "aw", text))
     text = re.sub(r"(?:[ao]w|[ao]v)(?![aeiouâIUvwēīōūîû])", "W", text)
-    text = re.sub(r"(?:[ae]y|e[iI])(?![aeiouâIUyēīōūîû])", "Y", text)
+    text = re.sub(r"(?:[ae]yy?|e[iI])(?![aeiouâIUyēīōūîû])", "Y", text)
     return text.translate(str.maketrans("ēīōūîû", "iiuuiu")).strip("'")
 
 
@@ -79,8 +80,10 @@ def _clean(form):
 
 
 def _level(sound):
-    """ow is o, a glide follows i before a vowel and is never doubled there, nothing is heard doubled at the end."""
+    """ow is o, a glide follows i before a vowel and is never doubled there, after a consonant iy before a vowel is y
+    (hadiye, hadye), nothing is heard doubled at the end."""
     sound = re.sub("i(?=[aeoâu])|iyy", "iy", re.sub("iyy?(?=')", "i", sound).replace("ow", "o").replace("aâ", "â"))
+    sound = re.sub("(?:(?<=[^aeiouâ'.|])|(?<=[^.|]'))iy(?=[aeoâu?وهةی])", "y", sound)
     return re.sub(r"(.)\1\1", r"\1\1", re.sub(r"([^aeiouâ?])\1$", r"\1", sound)).lstrip("'")
 
 
@@ -96,6 +99,12 @@ def _glide(u, i):
     if after in ("و", "ی") and v.SUKUN not in marks and not VOWELS & set(u[i + 1][1]) and (letter == after == "ی" and v.SHADDA not in u[i + 1][1] and (u[i + 2][0] or before[0] == "و") or v.FATHA in before[1] and letter != after and not _glide(u, i + 1)):
         return True
     return after == "ا" and not silent or v.SUKUN not in marks and (before[0] == "آ" or before[0] == "ا" and u[i - 2][0].isalpha())
+
+
+def _from_heh(u, i):
+    """Is گ at ``i`` that of a base in a silent ه (آلوده, آلودگی)? Not where it is the word's own: سگی, بدرگی."""
+    word = re.split(r"\W", "".join(c for c, _ in u[2:i + 1]))[-1]
+    return u[i][0] == "گ" and u[i + 1][0] == "ی" and not u[i + 2][0].isalpha() and not OWN_GAF.fullmatch(word)
 
 
 def _marked(u, i):
@@ -116,7 +125,7 @@ def _long(u, i, how):
     if v.DAGGER in marks:
         return {("â", "")}
     if v.SHADDA in marks:
-        return {(high, "")}
+        return {(close if v.FATHA in before else high, "")}
     if QUIET in marks and how["kasra_sukun"] != "open":
         return {("ow", ""), ("o", "")} if letter == "و" and how["kasra_sukun"] == "ey" else {(close if how["kasra_sukun"] == "ey" else high, "")}
     if QUIET in marks:
@@ -310,7 +319,7 @@ def _spell(u, i, pairs, chosen, sure):
         return keep | {v.FATHA if then in ("ow", "ey") else v.KASRA if then == "iy" else v.DAMMA}
     if then in ("â", "i") and after == "ی" and (v.SHADDA in theirs or then == "â"):
         return marks
-    plain = not after.isalpha() or then in ("u", "i", "â", "'â") or own in ("u", "i", "o", "â") or not u[i][0].isalpha() or after == "ا"
+    plain = not after.isalpha() or then in ("u", "i", "â", "'â") or own in ("u", "i", "o", "â", "'â") or not u[i][0].isalpha() or after == "ا"
     return keep | (marks & {v.SUKUN} if plain or not sure else {v.SUKUN})
 
 
@@ -342,20 +351,22 @@ def read(form: str, source: str | Mapping[str, str] | None = None, said: str | N
     flags = [(len(allowed), "latin")] if said and not found else []
     pairs, sound, sure, glottal = [None, None], "", "", latin(said or "'")
     for i, options in enumerate(allowed):
-        sounds = {_level(own + "|" + x) for own, x in options}
+        sounds = {_tone(own, x) for own, x in options}
         if found:
             own, vowel = found[i]
             if own == "'" and vowel and u[i + 2][0] != "ا" and i > 1 and "'" not in glottal and u[i + 3][0].isalpha() and not v.is_marked(form):
                 flags.append((i, "'"))
-            if {_level(own + "|" + vowel), _level(own[1:] + "|" + vowel) if own[:1] == own[1:] else ""} & sounds:
+            if {_tone(own, vowel), _tone(own[1:], vowel) if own[:1] == own[1:] else ""} & sounds:
                 options, sounds = {found[i]}, {""}
             else:
                 flags.append((i, "latin " + own + vowel))
-        pairs.append(next(iter(options)) if len(options) == 1 else ("o", "") if len(sounds) == 1 else None)
+        pairs.append(next(iter(options)) if len(options) == 1 else ("o", "") if sounds == {"o|"} else None)
         said_so, carried = _show(options, u, i + 2), len(sounds) > 1 and u[i + 3][0] in ("و", "ی") and not _glide(u, i + 3)
-        habit = _show(usual[i], u, i + 2) if len(sounds) > 1 and len({_level(own + "|" + x) for own, x in usual[i]}) == 1 and not found else said_so
+        habit = _show(usual[i], u, i + 2) if len(sounds) > 1 and len({_tone(own, x) for own, x in usual[i]}) == 1 and not found else said_so
         if u[i + 2][0] in ("ه", "ة") and u[i][0].isalpha() and not u[i + 3][0].isalpha():
             sound, sure = (x[:-1] + "e" * (not y) if x[-1:] == "a" and y in ("", "ه", "ة") else x for x, y in ((sound, habit), (sure, said_so)))
+        elif _from_heh(u, i + 2):
+            sound, sure = (re.sub("a$", "e", x) for x in (sound, sure))
         sound, sure = sound + habit, sure + said_so
         if len(sounds) > 1 and not carried:
             flags.append((i, "usual" if habit != said_so else "vowel" if len({own for own, _ in options}) == 1 else u[i + 2][0]))
@@ -364,9 +375,15 @@ def read(form: str, source: str | Mapping[str, str] | None = None, said: str | N
     return Said(v.split_terminal(v._render(spelt).replace(QUIET, v.SUKUN))[0], _level(sound), _level(sure), tuple(sorted(flags)), bool(found))
 
 
+def _tone(own, vowel):
+    return _level(own + "|" + vowel).replace("iy|", "y|")
+
+
 def _show(options, u, i):
     """The letter at ``i`` in the sound string."""
     owns, vowels = {own for own, _ in options}, {x for _, x in options}
+    if owns == {"y", "iy"}:
+        owns = {"y"}
     if owns == {"o", "ow"}:
         return "o"
     own = next(iter(owns)) if len(owns) == 1 else u[i][0]
