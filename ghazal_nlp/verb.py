@@ -175,7 +175,7 @@ def _said(word: str) -> list:
     from . import vowels  # a large table, needed only when a token has marks
 
     ways = vowels.lookup(word)
-    return [vowels.slots(w.form) for w in ways if w.count * 20 >= sum(x.count for x in ways)]
+    return [vowels.slots(vowels.full(w.form)) for w in ways if w.count * 20 >= sum(x.count for x in ways)]
 
 
 def fits(marked: str, r: Reading) -> bool:

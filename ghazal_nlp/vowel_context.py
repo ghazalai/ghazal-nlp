@@ -98,7 +98,7 @@ def compatible(form: str, marked: str, written=False) -> bool:
         return False
     if not v.is_marked(marked):return True
     if v.EITHER.search(marked):return any(compatible(form, m, written) for m in v.either(marked))
-    left=[set(ms)&v.VOWELS for _,ms in v.slots(form)]
+    left=[set(ms)&v.VOWELS for _,ms in v.slots(v.full(form))]
     right=[set(ms)&v.VOWELS for _,ms in v.slots(marked)]
     if written:
         left=[set(ms)&v.VOWELS or raw for (_,ms),raw in zip(v.slots(v.editorial(form)),left)]
@@ -218,7 +218,7 @@ def spelling(word: str, form: str, data=None, lexicon=None) -> str:
     data = model() if data is None else data
     key = v.skeleton(v.canonicalize(word))
     rec = data["words"].get(key) or lexical_record(data, key, (v.lexicon() if lexicon is None else lexicon).lookup(key))
-    other = [v.slots(f) for f in alternatives(data, key, rec or {}, 0, form)]
+    other = [v.slots(v.full(f)) for f in alternatives(data, key, rec or {}, 0, form)]
     return v._render([[ch, ms if any(i < len(f) and set(f[i][1]) & (v.VOWELS - {v.SUKUN}) for f in other)
                        else ms.replace(v.SUKUN, "")] for i, (ch, ms) in enumerate(v.slots(v.editorial(form)))])
 

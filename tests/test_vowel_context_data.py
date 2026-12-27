@@ -20,7 +20,7 @@ def test_compressed_model_and_licence_provenance():
 
 def test_common_reading_and_no_added_mark_evidence_survive_training():
     record=c.model()['words']['این']
-    assert 'اِین' in record['forms']
+    assert 'این' in record['forms']
     choice=v.choose('این کتاب خوب است.')[0]
     assert choice.form=='این' and 0<choice.confidence<1
     assert 'آب' in c.model()['words']['آب']['forms']

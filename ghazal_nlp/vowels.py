@@ -41,6 +41,7 @@ PERSIAN = re.compile("[ؠ-يٮ-ۿ]")
 _PLAIN_WORD = re.compile("[بپتطثسصجچحهخدذزضظرژشغقفکگلمناآویعءئأإؤة]+(?:‌[بپتطثسصجچحهخدذزضظرژشغقفکگلمناآویعءئأإؤة]+)*")
 MARKS_AFTER_CONTROL = re.compile(rf"([{ZWNJ}{ZWJ}]+)([{MARKS}]+)")
 MADDA = re.compile(f"(?<=آ)[{''.join(HARAKAT)}]+")
+SILENT = re.compile(f"[وف]{FATHA}ال?.[{FATHA}{DAMMA}{KASRA}]?[{SUKUN}{SHADDA}]")
 EITHER = re.compile(f"({KASRA}{SHADDA}?ی|{DAMMA}{SHADDA}?و){SUKUN}(?!{HAMZA})")
 
 # ۀ is written هٔ, and repaired where NFD already turned its ه into Kurdish ە;
@@ -120,6 +121,40 @@ def editorial(form: str) -> str:
             parsed[i][1] = marks.replace(redundant, "")
     out = _render(parsed)
     return out if out == _render(slots(form)) else editorial(out)
+
+
+def _long(parsed, i: int) -> bool:
+    """The bare ا, و or ی at ``i`` is read long with no mark on the letter before it."""
+    (before, _), (ch, marks) = parsed[i - 1], parsed[i]
+    if not i or ch not in LONG or HARAKAT.intersection(marks) or not before.isalpha() or before == "آ":
+        return False
+    first, after = i == 1 or not parsed[i - 2][0].isalpha(), "".join(ch for ch, _ in parsed[i + 1:i + 3])
+    if ch != "ا":
+        return before not in "وی" and (before != "ا" or first) and not consonant(parsed, i) and (ch, after) != ("و", "ال")
+    prior = set() if first else VOWELS.intersection(parsed[i - 2][1])
+    return before != "ا" and (before not in "وی" or first or DAMMA not in prior and bool(before == "ی" or prior or after and after[0] != "ل")
+                               and (parsed[i - 2][0] + before != "خو" or SUKUN in prior))
+
+
+def house(form: str, keep=None) -> str:
+    """No mark that only repeats a long vowel's letter: سال, پیش and دور, not سَال, پِیش and دُور. A consonant و or ی keeps
+    its own (نِوِیس, جُوَان, خَوَاصّ beside خَواهَر). ``keep``: letters, by index, whose mark says more (دُو is do, the ا of وَالْفَجْر silent);
+    None keeps every ـُو, for the marks alone don't tell ū from o."""
+    parsed = slots(form)
+    if keep is None:
+        keep = {i for i, (ch, _) in enumerate(parsed) if ch == "و"} | ({1} if SILENT.match(form) else set())
+    for i in [i for i in range(len(parsed)) if i not in keep and _long(parsed, i)]:
+        parsed[i - 1][1] = parsed[i - 1][1].replace(LONG[parsed[i][0]], "")
+    return _render(parsed)
+
+
+def full(form: str) -> str:
+    """``house`` undone, to compare a reading with marks written any way."""
+    parsed = slots(form)
+    for i, (ch, _) in enumerate(parsed):
+        if _long(parsed, i) and not VOWELS.intersection(parsed[i - 1][1]):
+            parsed[i - 1][1] += LONG[ch]
+    return _render(parsed)
 
 
 def is_marked(form: str) -> bool:
@@ -287,6 +322,16 @@ def readings_of(forms: dict[str, int], sources: dict[str, dict[str, int]] | None
     plain = any(f in complete and f.endswith(FATHA + "ا") for f in forms)
     weight = lambda r: r.count / 10 if plain and FATHATAN in r.form[-2:] else r.count
     return tuple(sorted(out, key=lambda r: (-weight(r), r.form)))
+
+
+def housed(readings: tuple[Reading, ...], keep=lambda form: None) -> tuple[Reading, ...]:
+    """The readings in the ``house`` spelling, those it makes one added up."""
+    out = {}
+    for r in readings:
+        form = house(r.form, keep(r.form))
+        old = out.get(form, Reading(form, 0, 0))
+        out[form] = Reading(form, old.count + r.count, old.variants + r.variants, dict(Counter(old.sources) + Counter(r.sources)))
+    return tuple(out.values())
 
 
 @dataclass(frozen=True, slots=True)
@@ -464,7 +509,7 @@ def attested(counts: dict[str, int]):
 
 def build_lexicon(counts: dict[str, int]) -> Lexicon:
     forms, total, marked, ezafe = attested(counts)
-    return Lexicon({k: Entry(k, readings_of(f), marked[k], total[k], ezafe[k]) for k, f in forms.items()})
+    return Lexicon({k: Entry(k, housed(readings_of(f)), marked[k], total[k], ezafe[k]) for k, f in forms.items()})
 
 
 def measure(counts: dict[str, int], lex: Lexicon, min_evidence: int = 1) -> dict:
@@ -645,7 +690,7 @@ def predict_unknown(word: str, model: dict) -> tuple[str, float]:
         label = max(counts, key=lambda k: (counts[k], k))
         confidence *= (counts[label] + 0.5) / (sum(counts.values()) + 0.5 * len(model["labels"]))
         parsed.append([ch, label])
-    form = canonicalize(_render(parsed))
+    form = house(canonicalize(_render(parsed)))
     calibration = model.get("calibration")
     if calibration:
         confidence = calibration[min(9, int(confidence * 10))]

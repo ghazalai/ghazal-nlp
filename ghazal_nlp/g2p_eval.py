@@ -133,7 +133,7 @@ def evaluate(path: Path, seed: int = 0, lexicon=None, vowels_only: bool = False)
             if not entry:
                 t["unseen"] += 1
                 continue
-            ok = [fits(r.form, sound) for r in entry.readings]
+            ok = [fits(vowels.full(r.form), sound) for r in entry.readings]
             for kind in ("settled" if entry.settled else "ambiguous",) + (("homograph",) if MARKS.sub("", word) == homograph else ()):
                 t[kind] += 1
                 t[f"{kind}_top"] += ok[0]

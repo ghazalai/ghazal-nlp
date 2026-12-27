@@ -48,7 +48,7 @@ def marks(form: str) -> list[str | None]:
 
 
 def fits(reading: str, gold: str) -> bool:
-    r, g, chars = marks(reading), marks(gold), [ch for ch, _ in vowels.slots(gold.replace("\u200c", ""))]
+    r, g, chars = marks(vowels.full(reading)), marks(gold), [ch for ch, _ in vowels.slots(gold.replace("\u200c", ""))]
     if chars[-1] == "ه" and len(g) > 1 and g[-2] is None:
         g[-2] = "?"
     after = [NATURAL.get(ch) for ch in chars[1:]] + [None]

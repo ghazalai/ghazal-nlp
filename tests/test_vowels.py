@@ -6,7 +6,7 @@ import pytest
 from ghazal_nlp import vowels
 from ghazal_nlp.vowels import (
     DAMMA, DAMMATAN, FATHA, FATHATAN, HAMZA, KASRA, SHADDA, SUKUN, TATWEEL, ZWNJ, Lexicon, build_lexicon,
-    canonicalize, either, measure, readings_of, refusal_census, review_queue, skeleton, split_terminal,
+    canonicalize, either, full, house, measure, readings_of, refusal_census, review_queue, skeleton, split_terminal,
 )
 
 KARM, KARAM = "ک" + FATHA + "ر" + SUKUN + "م", "ک" + FATHA + "ر" + FATHA + "م"
@@ -79,7 +79,7 @@ def test_a_vowel_letter_with_a_sukun_is_long_or_a_diphthong():
 
 
 @pytest.mark.parametrize("form, wrong", [
-    ("وَزِیر", "وَزَیْر"), ("عَظِیم", "عَظَیْم"), ("حَبِیب", "حَبَیْب"), ("عُیُون", "عُیَوْن"), ("الطَّرِیق", "الطَّرَیْق"), ("یُونُس", "یَوْنُس"),
+    ("وَزیر", "وَزَیْر"), ("عَظیم", "عَظَیْم"), ("حَبیب", "حَبَیْب"), ("عُیُون", "عُیَوْن"), ("الطَّریق", "الطَّرَیْق"), ("یُونُس", "یَوْنُس"),
     ("خُمَیْن", "خُمِین"), ("بَیْنَکُم", "بِینَکُم"), ("هَوْهانِس", "هُوهانس"), ("رَیْموند", "رِیْموند")])
 def test_long_vowels_and_diphthongs_of_the_table(form, wrong):
     forms = {r.form for r in vowels.lookup(form)}
@@ -153,6 +153,21 @@ def test_choose_and_mark_follow_the_table_for_adverbs(form, sentence):
         assert "قُبُل" not in marked and marked.count(FATHATAN) <= 1
 
 
+@pytest.mark.parametrize("form, spelt", [
+    ("سَال", "سال"), ("پِیش", "پیش"), ("کَارْهَا", "کارْها"), ("اِیرَان", "ایران"), ("سَوَار", "سَوار"), ("دِیَار", "دِیار"),
+    ("مَوْج", "مَوْج"), ("کَیْ", "کَیْ"), ("دِیَه", "دِیَه"), ("دُوَل", "دُوَل"), ("نِوِیس", "نِوِیس"), ("جُوَان", "جُوَان"), ("خَوَاصّ", "خَوَاصّ"), ("خْوَاهَر", "خْواهَر"), ("شِیوَا", "شیوَا"), ("مُوسَی", "مُوسَی"),
+    ("وَالسَّلَام", "وَالسَّلام"), ("وَالِد", "والِد"), ("اَبُوالْفَضْل", "اَبُوالْفَضْل"), ("بُود", "بُود")])
+def test_a_long_vowel_needs_no_mark_before_it(form, spelt):
+    assert house(form) == spelt == house(spelt)
+
+
+def test_the_mark_of_a_long_vowel_is_implied():
+    assert house("بُود", ()) == "بود" and house("دُو", {1}) == "دُو" and house("خُوشْبُو", {1}) == "خُوشْبو"
+    assert [full(f) for f in ("بود", "سال", "قالوا", "سَوار", "خَواهَر", "مَوْج", "ایران", "دِیَه")] == ["بُود", "سَال", "قَالُوا", "سَوَار", "خَواهَر", "مَوْج", "اِیرَان", "دِیَه"]
+    assert vowels.housed((vowels.Reading("سَال", 3, 1, {"a": 3}), vowels.Reading("سُل", 2, 1, {"a": 2}), vowels.Reading("سال", 1, 1, {"a": 1}))) == (
+        vowels.Reading("سال", 4, 2, {"a": 4}), vowels.Reading("سُل", 2, 1, {"a": 2}))
+
+
 def test_final_letter_marks_are_syntax():
     assert split_terminal(canonicalize("سر" + KASRA)) == ("سر", KASRA)
     assert split_terminal(canonicalize("خانۀ")) == ("خانه", HAMZA)
@@ -194,7 +209,7 @@ def test_the_shipped_lexicon():
                for e in lex.values() for r in e.readings)
     assert [vowels.lookup(w)[0].form for w in ("بود", "سال", "پیش", "کتاب", "دست", "خواهر", "قالوا", "سید", "کارها",
                                                      "قبلا", "بعدا", "فعلا", "قطعا", "مسلما", "مرتبا", "صرفا", "مثلا")] == [
-        "بُود", "سَال", "پِیش", "کِتَاب", "دَسْت", "خَواهَر", "قَالُوا", "سِیِّد", "کَارْهَا",
+        "بود", "سال", "پیش", "کِتاب", "دَسْت", "خَواهَر", "قالوا", "سِیِّد", "کارْها",
         "قَبْلاً", "بَعْداً", "فِعْلاً", "قَطْعاً", "مُسَلَّماً", "مُرَتَّباً", "صِرْفاً", "مَثَلًا"]
     assert not any("آ" + m in r.form for e in lex.values() for r in e.readings for m in vowels.HARAKAT)
     assert "# source: Ganjoor" in (vowels.DATA / "vowels-lexicon.tsv").read_text(encoding="utf-8")
@@ -207,7 +222,7 @@ def test_spoken_words_have_the_dictionarys_reading(form, source):
     assert any(r.form == form and source in r.sources for r in vowels.lookup(form))
 
 
-@pytest.mark.parametrize("form", ["کَلَمِه", "تِلِفُن", "آپَارْتِمَان", "مِعْدِه", "شُدِه", "کُرِه"])
+@pytest.mark.parametrize("form", ["کَلَمِه", "تِلِفُن", "آپارْتِمان", "مِعْدِه", "شُدِه", "کُرِه"])
 def test_a_spoken_reading_does_not_come_first(form):
     assert vowels.lookup(form)[0].form == form
 
