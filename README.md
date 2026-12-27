@@ -362,6 +362,29 @@ ghazal-nlp ganjoor <snapshot> > poems.jsonl
 ghazal-nlp rhyme-eval poems.jsonl [--misses 20]
 ```
 
+### `figures`: what a verse or a sentence does
+
+`figures.find` reads a poem's hemistichs and names the آرایه‌ها it sees, with the words each one rests on. I took the
+definitions from Homaei and Shamisa: rhyme, جناس and ترصیع from the letters and sounds, تشبیه, کنایه, تلمیح and the like
+from the words that give them away. ایهام and تضاد need the meaning, so I don't look for them.
+
+```python
+from ghazal_nlp import figures, saj
+
+for f in figures.find(["سری همچو گنبد تنی همچو کوه", "زمین زیر پایش بُدی در ستوه"]):
+    print(f.figure, f.words, f.confidence)
+```
+
+`saj.find` does the same for rhymed prose: which clauses answer each other, and whether by rhyme, by measure or both.
+
+```python
+[(f.figure, f.words) for f in saj.find("توانگری به هنر است نه به مال و بزرگی به عقل نه به سال.")]
+# [('سجع متوازی', ('مال', 'سال'))]
+```
+
+It marks about one sentence in five of the Golestān and one in 120 of modern prose, where most are chance rhymes. It
+misses a good part too: 14 of 34 on sentences I marked first. Finding nothing doesn't mean nothing is there.
+
 ### `verb`: verb analysis and generation
 
 Every reading of a verb token: tense, aspect, mood, person, number, polarity,

@@ -31,6 +31,7 @@ ENDINGS = "تر ترم ترین هایی های هایم هایت هایش ها 
 PAST = ("", "م", "ی", "یم", "ید", "ند", "ن", "ه", "ار", "ست", "هام", "های", "هایم", "هاید", "هاند", "هاست")
 PRESENT = ("", "م", "ی", "د", "یم", "ید", "ند", "ا", "اد", "ان", "نده", "ش")
 NOUNS = frozenset("بند بندی تاب تابی پیچ پیچی باز بازی بازان بار باری".split())
+PREFIX = (("نمی", "َِی"), ("می", "ِی"), ("بی", "-ی"), ("ب", "ِ"), ("ن", "َ"))
 PREVERBS = ("بر", "در", "فرو", "باز", "وا", "فرا")
 BEFORE = ("", "ب", "بی", "ن", "نی", "م", "می", "نمی", "مین", "همی")
 FUNCTION = frozenset(map(key, """از به با بر در تا را که چه و یا ای هم نه نی این آن وی او من تو ما شما خود خویش هر همه هیچ
@@ -148,6 +149,42 @@ def voiced(text: str) -> str | None:
     form = vowels.best(text, 0.5).form if vowels.valid_word(text) else None
     return "".join(next((m for m in marks if m in aruz.VOWELS), c if c in "اوی" else "-")
                    for c, marks in vowels.slots(vowels.editorial(form).replace("آ", "ا"))) if form else None
+
+
+@lru_cache(maxsize=65536)
+def cuts(word: str) -> frozenset[str]:
+    """The endings the word can have as a form of the verbs it is likely to be of."""
+    bare = [word[len(p):] for p in (*BEFORE, *PREVERBS) if word.startswith(p)]
+    return frozenset(w[i:] for w in bare for i in range(max(1, len(w) - 4), len(w) + 1) if verbs().get((w[:i], w[i:]), set()) & acts(word))
+
+
+@lru_cache(maxsize=65536)
+def heard(text: str) -> str | None:
+    """voiced, for a word the lexicon knows only without its prefix too, and with the vowel a verb's ending has."""
+    text = text.replace("خویش", "خیش")
+    signs = voiced(text) or voiced(re.sub("[\u064b-\u0652]", "", text)) or next((v + rest for p, v in PREFIX if text.startswith(p) and len(text) > len(p) + 2
+                                  and (rest := voiced(text[len(p):].strip(ZWNJ)))), None)
+    end = max(cuts(key(text)) & {"د", "ند", "م"}, key=len, default="")
+    return signs[:-len(end) - 1] + "َ" + signs[-len(end):] if signs and end and len(signs) > len(end) + 1 else signs
+
+
+@lru_cache(maxsize=65536)
+def weight(text: str) -> str:
+    """The word's measure by itself, its letters moving (M) or still (Q); the places of its long vowels where the short ones are not known."""
+    signs, k = heard(text), key(text)
+    if not signs:
+        return re.sub("[^اوی]", "-", k)
+    if len(signs) == len(k):
+        for m in reversed(list(re.finditer("خو(?=[ادر]|یش|ش(?!ه))", k))):
+            signs = signs[:m.start()] + ("-" if k[m.end()] in "ای" else "ُ") + signs[m.end():]
+    nxt = signs[1:] + " "
+    return "".join("M" if c in aruz.VOWELS or n in "اوی" and c == "-" or n == "ا" and c in "وی" else "Q" for c, n in zip(signs, nxt))
+
+
+def even(a: Word, b: Word) -> bool:
+    """The two words have one measure."""
+    p, q = weight(a.text), weight(b.text)
+    return p == q if ("M" in p) == ("M" in q) else re.sub("[^اوی]", "-", a.key) == re.sub("[^اوی]", "-", b.key)
 
 
 def rhymed(a: Word, b: Word) -> bool:
@@ -543,6 +580,8 @@ def couplet(a: list[Word], b: list[Word], lines: list[str]):
     for m in measured:
         if (parts := halves(a, b, m)) and (found := shared(parts[:3])):
             yield "مسجع", tuple(found[1])
+            for p, q in zip(found[1], found[1][1:]):
+                yield "سجع متوازی" if even(p, q) else "سجع مطرف", (p, q)
             break
 
 
