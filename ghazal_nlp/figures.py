@@ -1,11 +1,11 @@
-"""صنایع بدیع: the figures of speech a verse shows by its letters, sounds, rhyme
-and word order.
+"""صنایع بدیع, and the figures of بیان and معانی: what a verse shows by its letters,
+sounds, rhyme and word order, and by words that go with a figure.
 
 ``find`` takes a poem's hemistichs, two to a couplet, and names the figures it
 sees, the words each rests on and how sure it is; ``form`` names the verse form
-by its rhyme scheme. Figures that need the meaning of a word (ایهام، تضاد، تلمیح،
-استعاره) are not looked for, and finding nothing is not a verdict that the verse
-is plain.
+by its rhyme scheme. Figures that need the meaning of a word (ایهام، تضاد، a metaphor
+in one word) are not looked for, and finding nothing is not a verdict that the
+verse is plain.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 from functools import lru_cache
-from itertools import combinations
+from itertools import combinations, permutations
 from pathlib import Path
 
 from . import arabic, aruz, language, verb, vowels
@@ -315,6 +315,148 @@ def echo(ws: list[Word]) -> tuple[Word, ...] | None:
     return best[1]
 
 
+ENDS = "(?:ی|م|ت|ش|ها|های|هایم|هایت|هایش|مان|تان|شان|ست)?"
+BEING = frozenset("است هست نیست بود باشد باد شد شود کند".split())
+GAP = "(?: (?!/)[^;]*;)*?"
+SLOTS = {"^": "(?:^|(?<= /;))", "$": "(?= /;|$)", "…": GAP, "//": "(?: [^;]*;)*?", "..": "(?: [^;/123]*;)*?", "+": "(?: [^;/]*;)",
+         "!": "( [^;]*!;)", "%": "( (?!ن?می|همی|خوا|(?:خرد|جود|باد|مرد|شد)=|[^;]*(?:~بودن|~شدن|ست=))[^;=]*[دت]=[^;]*3!?;)"}
+
+
+def slot(s: str) -> str:
+    """One slot of data/figure-words.tsv as an expression over the cells of a couplet."""
+    if s in SLOTS:
+        return SLOTS[s]
+    kind = re.match("~~|[-~*/]?", s)[0]
+    one = "|".join(w if "~" in kind else key(w) for w in s[len(kind):].rstrip("*").split("|"))
+    if kind == "-":
+        return f"(?:{SLOTS['^']}|(?! (?:/|(?:{one})=)) [^;]*;)"
+    if kind == "/":
+        return f"(?! (?:{one})=)"
+    if kind == "*":
+        return f"( [^;=]*(?:{one})=[^;]*;)"
+    if kind:
+        return f"( [^;]*~(?:{one})(?=[~123!;])[^;]*{'3!?' if len(kind) > 1 else ''};)"
+    return f"( (?:{one}){ENDS if s[-1] == '*' else ''}=[^;]*;)"
+
+
+@lru_cache(maxsize=1)
+def patterns() -> tuple[dict[str, frozenset[str]], list[tuple[str, re.Pattern]]]:
+    """The word lists of data/figure-words.tsv, and its patterns."""
+    named, out = {}, []
+    for row in (DATA / "figure-words.tsv").read_text(encoding="utf-8").splitlines():
+        if row and row[0] != "#":
+            name, rest = row.split("\t")
+            if name[0] == "=":
+                named[name[1:]] = rest.split()
+                continue
+            rest = re.sub("{(.*?)}", lambda m: "|".join(named[m[1]]), rest)
+            out += [(name, re.compile("".join(map(slot, " … ".join(order).split())))) for order in permutations(rest.split(" & "))]
+    return {n: frozenset(map(key, ws)) for n, ws in named.items()}, out
+
+
+@lru_cache(maxsize=65536)
+def person(text: str) -> str:
+    """The persons a finite verb can be in, 123, with ! where it is negated; nothing for other words."""
+    k = key(text)
+    if k in FUNCTION and k not in BEING:
+        return ""
+    seen = [r for r in verb.analyzer().analyze(text).readings if r.person]
+    if k[:2] == "نا" and lemmas("ا" + k[2:]) & {"آمدن", "آوردن"}:
+        return person("آ" + k[2:]) + "!"
+    if not seen and (k in ("گفتا", "نبد", "نتوان", "هست") or lemmas(k) and re.match("(ن?می|همی|ب).*[^نا]$", k)):
+        return {"م": "1", "ی": "2"}.get(k[-1], "3") + "!" * (k[0] == "ن")
+    if len(k) > 4 and k.endswith("ست") and k not in known():
+        return "3"
+    return "".join(sorted({str(r.person) for r in seen})) + "!" * (bool(seen) and all(r.polarity == "neg" for r in seen))
+
+
+def worded(a: list[Word], b: list[Word], lines: list[str]):
+    """(figure, words) for the patterns of data/figure-words.tsv. A couplet is written in cells, " letters=~verb3!;" for a
+    word, " ,;" for a stop between two words and " /;" between the hemistichs."""
+    held, text = [], ""
+    for ws in (a, b):
+        for before, w in zip([None, *ws], ws):
+            if before and re.search("[^\\s\u200c]", lines[w.line][before.end:w.start]):
+                held, text = held + [None], text + " ,;"
+            held.append(w)
+            text += f" {w.key}={''.join('~' + v for v in sorted(lemmas(w.key)) if w.key not in FUNCTION)}{person(w.text)};"
+        held, text = held + [None], text + " /;"
+    text = text[:-3]
+    for name, pattern in patterns()[1]:
+        for m in pattern.finditer(text):
+            ws = tuple(held[text.count(";", 0, m.start(i))] for i in range(1, pattern.groups + 1))
+            if name != "ایجاز قصر" or len({w.key for w in ws[::2]}) == 3:
+                yield name, ws
+
+
+LIKE = frozenset("همچو همچون بسان چونان چنانچون مانند بمانند مثل بکردار".split())
+SHAPE = frozenset("سان کردار مثال مانند مثل شکل".split())
+LIKEWISE = ("وار", "صفت", "اسا", "سان")
+WHO = frozenset("من تو او ما شما ایشان خود".split())
+TAKES = frozenset("دیدن شنیدن یافتن گرفتن بردن آوردن کشیدن نهادن زدن چیدن گشادن گشودن افکندن انداختن خوردن بستن ریختن دادن خواستن جستن".split())
+IF = frozenset("اگر گر ار ور".split())
+RESEMBLE = frozenset("ماند مانی مانم".split())
+TURNS = frozenset("شدن گشتن گردیدن آمدن".split())
+
+
+def base(word: str, *lists: str) -> str:
+    """The word of these lists that this is, or is a form of."""
+    cut = (word[:-len(e)] for e in ("ی", "م", "ت", "ش", "ها", "های", "ان", "یی") if word.endswith(e) and (len(word) - len(e) > 2 or e == "ی"))
+    return next((w for w in (word, *cut) if any(w in patterns()[0][n] for n in lists)), "")
+
+
+def similes(ws: list[Word]) -> list[tuple[Word | None, tuple[Word, ...], Word]]:
+    """(the word before, the words of likeness, what the thing is likened to) for each simile of a line."""
+    thing = lambda k, *more: base(k, "image", "story", "unreal", *more)
+    out = []
+    for i, w in enumerate(ws):
+        if any(w.key.endswith(e) and len(w.key) > len(e) + 2 and thing(w.key[:-len(e)]) for e in LIKEWISE):
+            out.append((ws[i - 1] if i else None, (), w))
+        elif w.key in LIKEWISE and i and thing(ws[i - 1].key):
+            out.append((ws[i - 2] if i > 1 else None, (w,), ws[i - 1]))
+        two = w.key in SHAPE and i > 0 and ws[i - 1].key in ("به", "بر")
+        j = i + 1 + (i + 1 < len(ws) and ws[i + 1].key in ("ان", "این", "یکی", "یک", "دو", "صد"))
+        if j >= len(ws) or not (thing(ws[j].key, "thing") if two or w.key in LIKE - {"مثل", "مانند"} else w.key in LIKE | {"چو", "چون"} and thing(ws[j].key)):
+            continue
+        before = ws[i - two - 1] if i > two else None
+        if w.key in ("چو", "چون"):
+            act = next((x for x in ws[j + 1:] if person(x.text)), None)
+            does = lemmas(act.key) if act else set()
+            if does & TAKES or any(v.endswith("اندن") and v != "ماندن" for v in does) or person(ws[j].text) and not thing(ws[j].key) == ws[j].key:
+                continue
+            if act and "3" in person(act.text) and (not before or before.key in FUNCTION - WHO or person(before.text)
+                                                    or act is ws[j + 1] and does & TURNS):
+                continue
+        out.append((before, (ws[i - 1], w) if two else (w,), ws[j]))
+    return out
+
+
+def likened(a: list[Word], b: list[Word]):
+    """(figure, words) for the kinds of simile that show by form."""
+    found = similes(a) + similes(b)
+    for _, like, thing in found:
+        held = tuple(sorted((*like, thing), key=lambda w: w.place))
+        yield "تشبیه مرسل", held
+        for name, of in (("تشبیه تلمیحی", "story"), ("تشبیه وهمی", "unreal")):
+            if base(thing.key, of):
+                yield name, held
+    for (p, like, x), (q, more, y) in zip(found, found[1:]):
+        if not q or not like or not more or x.key[:3] == y.key[:3]:
+            continue
+        near = b if x.line == b[0].line else a
+        if x.line == y.line and (q is x or q.key in ("و", "یا", "گاه", "گه", "گهی")) and not any(person(w.text) for w in near[x.place + 1:q.place]):
+            yield "تشبیه جمع", (*like, x, *more, y)
+        elif p and base(p.key, "image") and base(p.key, "image") == base(y.key, "image") and base(q.key, "image") == base(x.key, "image"):
+            yield "تشبیه معکوس", (p, *like, x, q, *more, y)
+        elif p and base(p.key, "side") and base(q.key, "side") and len({w.key for w in (p, q, x, y)}) == 4 and (x.line == y.line or p.place == q.place):
+            yield "تشبیه مفروق", (p, *like, x, q, *more, y)
+    for ws in (a, b):
+        for v, w, x, y in zip([None, *ws], ws, ws[1:], ws[2:]):
+            if x.key in IF and (of := base(y.key, "looks")) and of in (base(w.key, "looks"), w.key in RESEMBLE and v and base(v.key, "looks")) \
+                    and (w.key != of or v and v.key in ("چو", "چون", "همچو")):
+                yield "تشبیه مشروط", (v, w, x, y) if w.key in RESEMBLE else (w, x, y)
+
+
 def couplet(a: list[Word], b: list[Word], lines: list[str]):
     """(figure, words) for all that two hemistichs show together."""
     end = shared([a, b], loose=True)
@@ -361,6 +503,8 @@ def couplet(a: list[Word], b: list[Word], lines: list[str]):
     twice = [k for k in dict.fromkeys(x) if k in same and k not in FUNCTION]
     if same.total() >= .75 * max(len(x), len(y)) and [k for k in dict.fromkeys(y) if k in twice] != twice:
         yield "طرد و عکس", tuple(a + b)
+    yield from worded(a, b, lines)
+    yield from likened(a, b)
     if heard := echo(body):
         yield "واج‌آرایی", heard
     for ws, other in ((a, b), (b, a)):
