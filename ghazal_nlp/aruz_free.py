@@ -43,7 +43,7 @@ SHORT_END = 0.75  # the ranking cost of stopping on a short place of the metre
 AGAINST = 3  # and of a line read against the lexicon
 CAP = 6  # the most a line may say against a bahr; past it the line leaves the metre
 SHARPNESS = 1.2  # turns costs into shares
-HABIT = 0.5  # what the poem's usual lengths weigh where a line fits two
+HABIT = 0.5  # what the poem's usual lengths and beginnings weigh where a line fits two
 NEAR = 0.3  # cuts this close are as good
 VERSE = 2.0  # the most ten syllables of verse cost
 WHOLE = 1.35  # the most a line may lose, on average, where a poem is read in whole lines
@@ -157,17 +157,18 @@ class Reader:
             bahr = next((b for b, _ in shares if b in held), None)
             if not bahr:
                 return Poem(metres, lines=tuple(map(Line, rows)))
-        read = self._settle([fits[bahr] for fits in lines])
-        cost, syllables = sum(min(_least(fits[bahr]), CAP) for fits in lines), sum(len(cuts[0]) for cuts in read if cuts)
-        read = [cuts if _least(fits[bahr]) <= CAP else [] for cuts, fits in zip(read, lines)]
-        firsts, sizes = [cuts[0] for cuts in read if cuts], {len(p) for p in patterns if bahr in self.bahrs.get(p, ())}
+        fitted, sizes = [fits[bahr] for fits in lines], {len(p) for p in patterns if bahr in self.bahrs.get(p, ())}
+        read = self._settle(fitted)
+        cost, syllables = sum(min(_least(fits), CAP) for fits in fitted), sum(len(cuts[0]) for cuts in read if cuts)
+        firsts = [cuts[0] for cuts, fits in zip(read, fitted) if _least(fits) <= CAP]
         if not whole and cost * 10 > VERSE * syllables and len(self._standard(firsts, self.whole.inventory.pattern_labels) or "") not in sizes:
             return Poem(bahrs=bahrs, lines=tuple(map(Line, rows)), reason="no metre")
-        standard = self._standard(firsts, self.usual[bahr])
+        read = [cuts if _least(fits) <= CAP else [] for cuts, fits in zip(self._settle(fitted, True), fitted)]
+        standard = self._standard([cuts[0] for cuts in read if cuts], self.usual[bahr])
         if not whole and len(standard or "") not in sizes:
             metres = ()
         return Poem(metres, bahr, standard and self.cuts[bahr][standard][0], round(dict(shares)[bahr], 3), bahrs,
-                    tuple(Line(row, tuple(self._cut(bahr, p, fits[bahr][p][1]) for p in cuts)) for row, fits, cuts in zip(rows, lines, read)))
+                    tuple(Line(row, tuple(self._cut(bahr, p, fits[p][1]) for p in cuts)) for row, fits, cuts in zip(rows, fitted, read)))
 
     def _whole(self, rows, lines, bahr):
         """``scan_poem``'s metres, and whether reading the poem in whole lines costs little more than in cuts of the bahr."""
@@ -177,12 +178,16 @@ class Reader:
         lost = sum(min(dict(s.costs).get(metres[0], CAP), CAP) - min(_least(fits[bahr]), CAP) for s, fits in zip(scans, lines)) if metres else math.inf
         return metres, lost <= WHOLE * len(rows)
 
-    def _settle(self, lines):
-        """Each line's cuts, the cheapest first, once the lengths the poem uses are weighed in."""
+    def _settle(self, lines, alike=False):
+        """Each line's cuts, the cheapest first, once the lengths the poem uses are weighed in; with ``alike``, also how many
+        of the lines that long begin the same. The first syllable is each line's own: فاعلاتن or فعلاتن."""
         weighed = lines = [{p: cost for p, (cost, _) in fits.items()} for fits in lines]
         for _ in range(2):
-            usual = Counter(len(min(cuts, key=cuts.get)) for cuts in weighed if cuts)
-            weighed = [{p: c - HABIT * math.log(usual[len(p)] + 0.5) for p, c in cuts.items()} for cuts in lines]
+            firsts = [min(cuts, key=cuts.get) for cuts in weighed if cuts]
+            usual, begun = Counter(map(len, firsts)), Counter(p[1:n] for p in firsts for n in range(1, len(p)))
+            long = Counter(n for p in firsts for n in range(len(p) + 1))
+            weighed = [{p: c - HABIT * math.log((usual[len(p)] + 0.5) * ((begun[p[1:-1]] + 1) / (long[len(p)] + 1) if alike else 1))
+                        for p, c in cuts.items()} for cuts in lines]
         return [[p for p in sorted(cuts, key=cuts.get) if cuts[p] <= min(cuts.values()) + NEAR] for cuts in weighed]
 
     def _standard(self, patterns, usual):

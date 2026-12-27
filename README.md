@@ -311,7 +311,7 @@ that long. It knows 17 bahrs (`aruz_free.BAHRS`).
 
 I took 600 held-out Ganjoor poems the scanner reads in their own metre and cut
 about two in three of their lines short at random. From twelve lines it gets the
-bahr of 585, from three 518, from two 455. With twelve, 86.2% of the lines get
+bahr of 585, from three 518, from two 455. With twelve, 86.7% of the lines get
 the right cut, with فاعلاتن and فعلاتن at the head counted as one. On 18 poems
 by Nima that nothing here was tuned on, against the feet Hamid Hasani's
 «موسیقی شعر نیما» (1371) gives their lines, the bahr is right for 16, wrong for

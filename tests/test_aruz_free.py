@@ -48,6 +48,11 @@ def test_the_standard_line_is_a_common_metre():
     assert Counter(line.cuts[0].feet for line in p.lines)["فاعلاتن فاعلاتن فاعلاتن"] == 2 and p.standard == "فاعلاتن فاعلاتن فاعلن"
 
 
+def test_lines_that_begin_the_same():  # Sa'di, two lines cut short
+    p = reader().read("وه که جدا نمی‌شود\nتا چه شود به عاقبت در طلب تو حال من\nمی‌رسد و نمی‌رسد")
+    assert [[c.feet for c in line.cuts] for line in p.lines] == [["مفتعلن مفاعلن"], ["مفتعلن مفاعلن مفتعلن مفاعلن"], ["مفتعلن مفاعلن"]]
+
+
 def test_a_line_that_leaves_the_metre():
     p = reader().read(POEM + "\nشبی که ماه نباشد چراغ می‌خواهم")
     assert p.bahr == "رمل" and [bool(line.cuts) for line in p.lines] == [True] * 6 + [False]
