@@ -14,7 +14,7 @@ from dataclasses import dataclass, replace
 from functools import lru_cache
 
 from .aruz import (
-    FEET, LONG, MAX_LINES, SHORT, Inventory, MetreEntry, Scanner, ScriptError, device_names, hemistichs, poem_of, prepare, scanner,
+    COMMON, FEET, LONG, MAX_LINES, SHORT, Inventory, MetreEntry, Scanner, ScriptError, device_names, hemistichs, poem_of, prepare, scanner,
 )
 
 # The feet that open a line, and after the stroke the ones it goes on repeating.
@@ -99,11 +99,13 @@ class Reader:
         self.bahrs = {p: tuple(b for b, cuts in self.cuts.items() if p in cuts) for p in patterns}
         entries = [MetreEntry("فعلن" if p.endswith("uu-") else "cut", p, "cut", 0) for p in patterns]
         self.scan = replace(whole, inventory=Inventory(entries), devices=replace(whole.devices, initial_long=False))
-        poems = Counter()
-        for p, labels in whole.inventory.pattern_labels.items():
-            for b in self.bahrs.get(p, ()):
-                poems[b] += sum(whole.inventory.poems[m] for m in labels) / len(self.bahrs[p])
-        self.common = {b: math.log10(1 + poems[b]) for b in BAHRS}
+        poems = {p: sum(whole.inventory.poems[m] for m in labels) for p, labels in whole.inventory.pattern_labels.items()}
+        self.common, self.usual = {}, {}
+        for b, cuts in self.cuts.items():
+            held = {p: poems[p] for p in cuts if p in poems}
+            self.common[b] = math.log10(1 + sum(n / len(self.bahrs[p]) for p, n in held.items()))
+            usual = {p for p, n in held.items() if n >= min(COMMON, max(held.values()))}
+            self.usual[b] = usual | {LONG + p[1:] for p in usual if p.startswith("uu--")}
 
     def _fits(self, text, against=False):
         """{bahr: {pattern: (cost, reading)}} for a line."""
@@ -158,11 +160,12 @@ class Reader:
         read = self._settle([fits[bahr] for fits in lines])
         cost, syllables = sum(min(_least(fits[bahr]), CAP) for fits in lines), sum(len(cuts[0]) for cuts in read if cuts)
         read = [cuts if _least(fits[bahr]) <= CAP else [] for cuts, fits in zip(read, lines)]
-        standard = self._standard([cuts[0] for cuts in read if cuts])
-        if not whole and len(standard or "") not in {len(p) for p in patterns if bahr in self.bahrs.get(p, ())}:
-            metres = ()
-        if not metres and cost * 10 > VERSE * syllables:
+        firsts, sizes = [cuts[0] for cuts in read if cuts], {len(p) for p in patterns if bahr in self.bahrs.get(p, ())}
+        if not whole and cost * 10 > VERSE * syllables and len(self._standard(firsts, self.whole.inventory.pattern_labels) or "") not in sizes:
             return Poem(bahrs=bahrs, lines=tuple(map(Line, rows)), reason="no metre")
+        standard = self._standard(firsts, self.usual[bahr])
+        if not whole and len(standard or "") not in sizes:
+            metres = ()
         return Poem(metres, bahr, standard and self.cuts[bahr][standard][0], round(dict(shares)[bahr], 3), bahrs,
                     tuple(Line(row, tuple(self._cut(bahr, p, fits[bahr][p][1]) for p in cuts)) for row, fits, cuts in zip(rows, lines, read)))
 
@@ -182,9 +185,9 @@ class Reader:
             weighed = [{p: c - HABIT * math.log(usual[len(p)] + 0.5) for p, c in cuts.items()} for cuts in lines]
         return [[p for p in sorted(cuts, key=cuts.get) if cuts[p] <= min(cuts.values()) + NEAR] for cuts in weighed]
 
-    def _standard(self, patterns):
-        """The commonest cut of the length most lines have; a length that is a whole metre of the scanner's goes first."""
-        sizes, whole = Counter(map(len, patterns)), {len(p) for p in patterns if p in self.whole.inventory.pattern_labels}
+    def _standard(self, patterns, usual):
+        """The commonest cut of the length most lines have; a length that is a usual metre goes first."""
+        sizes, whole = Counter(map(len, patterns)), {len(p) for p in patterns if p in usual}
         size = max(sizes, key=lambda n: (n in whole, sizes[n], n), default=0)
         return Counter(p for p in patterns if len(p) == size).most_common(1)[0][0] if size else None
 

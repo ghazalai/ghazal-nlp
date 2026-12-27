@@ -1,3 +1,5 @@
+from collections import Counter
+
 from ghazal_nlp import aruz
 from ghazal_nlp.aruz_free import BAHRS, reader
 
@@ -34,6 +36,16 @@ def test_a_poem_that_repeats_mafail():
 سماوات بگیرید""")  # Rumi, each half on its own row
     assert (p.bahr, p.standard) == ("هزج مکفوف", "مفاعیل مفاعیل مفاعیل فعولن") and p.confidence > 0.95
     assert [line.cuts[0].feet for line in p.lines] == ["مفاعیل فعولن"] * 2 + ["مفاعیل مفاعیل مفاعیل فعولن"] + ["مفاعیل فعولن"] * 2
+
+
+def test_the_standard_line_is_a_common_metre():
+    p = reader().read("""باد می‌آید ز کوهستان تاریک
+برگ می‌ریزد به خاک
+ماه می‌تابد به بام خانه‌ها
+آب می‌خواند به جوی
+شاخه‌ها را می‌تکاند باد پاییز
+هیچ کس بیدار نیست""")
+    assert Counter(line.cuts[0].feet for line in p.lines)["فاعلاتن فاعلاتن فاعلاتن"] == 2 and p.standard == "فاعلاتن فاعلاتن فاعلن"
 
 
 def test_a_line_that_leaves_the_metre():
