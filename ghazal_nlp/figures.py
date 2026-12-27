@@ -30,6 +30,8 @@ SOUND = str.maketrans("ثصذضظطحغ", "سسزززتهق")
 ENDINGS = "تر ترم ترین هایی های هایم هایت هایش ها انی ان ام ات اش ایم اید اند ای یم ید ند ین یی ست م ت ش ی ن ا".split()
 PAST = ("", "م", "ی", "یم", "ید", "ند", "ن", "ه", "ار", "ست", "هام", "های", "هایم", "هاید", "هاند", "هاست")
 PRESENT = ("", "م", "ی", "د", "یم", "ید", "ند", "ا", "اد", "ان", "نده", "ش")
+NOUNS = frozenset("بند بندی تاب تابی پیچ پیچی باز بازی بازان بار باری".split())
+PREVERBS = ("بر", "در", "فرو", "باز", "وا", "فرا")
 BEFORE = ("", "ب", "بی", "ن", "نی", "م", "می", "نمی", "مین", "همی")
 FUNCTION = frozenset(map(key, """از به با بر در تا را که چه و یا ای هم نه نی این آن وی او من تو ما شما خود خویش هر همه هیچ
  چون چو چنین چنان چنانکه همچو همچون اگر گر ار ور وگر مگر اما لیک ولی ولیک لیکن ولیکن پس پیش بی جز بجز زان زین کان کاین کین وان
@@ -107,6 +109,15 @@ def lemmas(word: str) -> frozenset[str]:
     cuts = [(word[len(p):len(word) - len(e)], e) for p in BEFORE for e in {*PAST, *PRESENT}
             if word.startswith(p) and word.endswith(e) and len(word) - len(p) - len(e) > 1]
     return frozenset(x for cut in cuts for x in verbs().get(cut, ()))
+
+
+@lru_cache(maxsize=65536)
+def acts(word: str) -> frozenset[str]:
+    """The verbs the word can be a form of, a preverb joined to it or not (بربندیم), less the readings that verse seldom means."""
+    out = lemmas(word) or frozenset(v for p in PREVERBS if word.startswith(p) and len(word) > len(p) + 2 for v in lemmas(word[len(p):]))
+    if word.removeprefix("بی") in NOUNS:
+        return frozenset()
+    return out - {rare for common, rare in (("کردن", "کندن"), ("شدن", "شستن")) if common in out and "وی" not in word}
 
 
 @lru_cache(maxsize=65536)
@@ -379,7 +390,7 @@ def worded(a: list[Word], b: list[Word], lines: list[str]):
             if before and re.search("[^\\s\u200c]", lines[w.line][before.end:w.start]):
                 held, text = held + [None], text + " ,;"
             held.append(w)
-            text += f" {w.key}={''.join('~' + v for v in sorted(lemmas(w.key)) if w.key not in FUNCTION)}{person(w.text)};"
+            text += f" {w.key}={''.join('~' + v for v in sorted(acts(w.key)) if w.key not in FUNCTION)}{person(w.text)};"
         held, text = held + [None], text + " /;"
     text = text[:-3]
     for name, pattern in patterns()[1]:
@@ -389,11 +400,12 @@ def worded(a: list[Word], b: list[Word], lines: list[str]):
                 yield name, ws
 
 
-LIKE = frozenset("همچو همچون بسان چونان چنانچون مانند بمانند مثل بکردار".split())
+SURE = frozenset("همچو همچون بسان چونان چنانچون بمانند ماننده همانند بکردار".split())
 SHAPE = frozenset("سان کردار مثال مانند مثل شکل".split())
 LIKEWISE = ("وار", "صفت", "اسا", "سان")
-WHO = frozenset("من تو او ما شما ایشان خود".split())
+WHO = frozenset("من تو او ما شما ایشان خود منی تویی توئی اویی مایی مائی ماییم مائیم توام منم منت خویش خودی".split())
 TAKES = frozenset("دیدن شنیدن یافتن گرفتن بردن آوردن کشیدن نهادن زدن چیدن گشادن گشودن افکندن انداختن خوردن بستن ریختن دادن خواستن جستن".split())
+DOES = TAKES | {"کردن", "گفتن", "نوشتن", "ورزیدن", "رسیدن"}
 IF = frozenset("اگر گر ار ور".split())
 RESEMBLE = frozenset("ماند مانی مانم".split())
 TURNS = frozenset("شدن گشتن گردیدن آمدن".split())
@@ -405,35 +417,49 @@ def base(word: str, *lists: str) -> str:
     return next((w for w in (word, *cut) if any(w in patterns()[0][n] for n in lists)), "")
 
 
-def similes(ws: list[Word]) -> list[tuple[Word | None, tuple[Word, ...], Word]]:
-    """(the word before, the words of likeness, what the thing is likened to) for each simile of a line."""
-    thing = lambda k, *more: base(k, "image", "story", "unreal", *more)
+def similes(ws: list[Word], second: bool = False) -> list[tuple[Word | None, tuple[Word, ...], Word]]:
+    """(the word before, the words of likeness, what the thing is likened to) for each simile of a line, the second of a couplet or not."""
+    image = lambda k: base(k, "image", "story", "unreal")
+    bare = lambda w: w.key[:-2] if w.key.endswith("ست") and len(w.key) > 4 else w.key
+    noun = lambda k: image(k) or k not in FUNCTION and k != "خالی" and base(k, "thing", "side", "soft")
+    other = lambda w: noun(w.key) or bare(w) not in FUNCTION | WHO and not acts(w.key) and not acts(w.key[:-1]) and not person(bare(w))
     out = []
     for i, w in enumerate(ws):
-        if any(w.key.endswith(e) and len(w.key) > len(e) + 2 and thing(w.key[:-len(e)]) for e in LIKEWISE):
+        if any(w.key.endswith(e) and len(w.key) > len(e) + 2 and image(w.key[:-len(e)]) for e in LIKEWISE):
             out.append((ws[i - 1] if i else None, (), w))
-        elif w.key in LIKEWISE and i and thing(ws[i - 1].key):
+        elif w.key in LIKEWISE and i and image(ws[i - 1].key):
             out.append((ws[i - 2] if i > 1 else None, (w,), ws[i - 1]))
         two = w.key in SHAPE and i > 0 and ws[i - 1].key in ("به", "بر")
-        j = i + 1 + (i + 1 < len(ws) and ws[i + 1].key in ("ان", "این", "یکی", "یک", "دو", "صد"))
-        if j >= len(ws) or not (thing(ws[j].key, "thing") if two or w.key in LIKE - {"مثل", "مانند"} else w.key in LIKE | {"چو", "چون"} and thing(ws[j].key)):
+        if w.key == "مثل" and i and ws[i - 1].key in ("به", "این", "ان"):
             continue
-        before = ws[i - two - 1] if i > two else None
-        if w.key in ("چو", "چون"):
+        j = i + 1 + (i + 1 < len(ws) and ws[i + 1].key in ("ان", "این", "یکی", "یک", "دو", "صد", "ی"))
+        if j >= len(ws) or not (two or w.key in SURE | {"مثل", "مانند", "چو", "چون"}):
+            continue
+        before, thing = ws[i - two - 1] if i > two else None, ws[j]
+        if w.key not in ("چو", "چون"):
+            if not (noun(thing.key) if w.key in ("شکل", "مثال", "مثل", "مانند") else other(thing)):
+                continue
+        else:
             act = next((x for x in ws[j + 1:] if person(x.text)), None)
-            does = lemmas(act.key) if act else set()
-            if does & TAKES or any(v.endswith("اندن") and v != "ماندن" for v in does) or person(ws[j].text) and not thing(ws[j].key) == ws[j].key:
+            does = acts(act.key) if act else set()
+            tenor = before and before.key not in FUNCTION - WHO and not person(before.text)
+            if person(thing.text) and image(thing.key) != thing.key or thing.key[:-2] in WHO | {"دگر"}:
                 continue
-            if act and "3" in person(act.text) and (not before or before.key in FUNCTION - WHO or person(before.text)
-                                                    or act is ws[j + 1] and does & TURNS):
-                continue
-        out.append((before, (ws[i - 1], w) if two else (w,), ws[j]))
+            if not act:
+                if not (other(thing) if tenor or second else noun(thing.key)):
+                    continue
+            elif not (tenor and (base(before.key, "side") and image(thing.key) or act.key in ("است", "اند") and other(thing))):
+                if not noun(thing.key) or does & (TAKES if image(thing.key) else DOES) or any(v.endswith("اندن") and v != "ماندن" for v in does):
+                    continue
+                if "3" in person(act.text) and not tenor or act is ws[j + 1] and does & TURNS:
+                    continue
+        out.append((before, (ws[i - 1], w) if two else (w,), thing))
     return out
 
 
 def likened(a: list[Word], b: list[Word]):
     """(figure, words) for the kinds of simile that show by form."""
-    found = similes(a) + similes(b)
+    found = similes(a) + similes(b, True)
     for _, like, thing in found:
         held = tuple(sorted((*like, thing), key=lambda w: w.place))
         yield "تشبیه مرسل", held
