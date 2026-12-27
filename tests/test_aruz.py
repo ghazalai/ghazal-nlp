@@ -456,6 +456,8 @@ def test_nearest_finds_the_break():
     added = scan.nearest("کز نیستان تا مرا از بن ببریده‌اند", pattern)
     assert [s.letters for s in added.syllables if s.fault == "extra_syllable"] == ["را", "از"]
     assert {s.fault for s in scan.nearest("از جدایی‌ها حکایت کند", pattern).syllables} >= {"unusual_reading"}
+    whole = scan.nearest("در میکده مست و رند و قلاش", "--uu-u-u--")
+    assert not any(s.fault for s in whole.syllables) and 0 < whole.licences < aruz.BREAK
     assert scan.nearest("۱۲۳", pattern) is None
 
 

@@ -979,7 +979,8 @@ class Scanner:
 
     def nearest(self, line: str, pattern: str) -> Reading | None:
         """``line`` read in ``pattern`` with the fewest breaks, each one a syllable marked
-        with its ``fault``; a missing syllable has no letters and an extra one no slot.
+        with its ``fault``; a missing syllable has no letters and an extra one no slot. A line
+        that reads whole for fewer licences than a break costs has none.
         A word read against the lexicon fits, but is marked ``unusual_reading``."""
         try:
             skel = prepare(line, marks=self.marks)
@@ -1026,6 +1027,12 @@ class Scanner:
         if (n, m) not in best:
             return None
         syllables = _syllables_of(skel, best[n, m][1])
+        if any(s.fault not in (None, "unusual_reading") for s in syllables):
+            alone = replace(self, inventory=Inventory([MetreEntry(pattern, pattern, "given", 0)]))
+            for cost, realized, mask, trail, _ in alone._search(skel, gate, True).values():
+                if cost < BREAK:
+                    return Reading(tuple(self.inventory.pattern_labels.get(pattern, ())), pattern, realized, cost,
+                                   device_names(mask), _syllables_of(skel, trail))
         used = [sum(1 << DEVICES.index(d) for d in s.devices) for s in syllables]
         return Reading(tuple(self.inventory.pattern_labels.get(pattern, ())), pattern,
                        "".join(s.weights for s in syllables), sum(COST[u] for u in used),
