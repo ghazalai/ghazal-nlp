@@ -1,6 +1,6 @@
 # Metres of Persian verse: one row for each pattern of long and short syllables. u short, - long; the last syllable is written long. No verses.
 # id and order are this list's own: by length, then by pattern; ids from gm-786 on were added later, each row in its place. break: the syllables before a break, where a line is known divided there (5+10: two breaks).
-# standing: A whole poems known, B a line or a list, C no poem known, as in aruz-rare.tsv; empty where not judged. name: the traditional name in Ganjoor's label.
+# standing: A whole poems known, B a line or a list, C no poem known; empty where not judged. aruz-rare.tsv keeps the standings its weights were set with. name: the traditional name in Ganjoor's label.
 # source, page: one place the pattern can be checked. It is not the only one, and not a claim about who first listed it.
 # feet, feet source, feet page: for a row without a name, its traditional feet and a place that gives them; one footing, the book may give others. The last syllable before a break is long.
 # ganjoor: a metre label of ganjoor.net.
@@ -190,7 +190,7 @@ gm-171	--u----u--	10	5	A	متقارب مثمن اثلم	ganjoor
 gm-172	--u---u---	10		B		najafi-1397	109	مستفعلن مستفعلن مستف	tabibzadeh-1401	438
 gm-173	--u---u-u-	10		B		tabibzadeh-1404	674			
 gm-174	--u--u--u-	10		B		thiesen-1982	249	مفعول مفعول مفعول مف	tabibzadeh-1401	400
-gm-175	--u--u-u--	10		B		abolhasani-1404	208			
+gm-175	--u--u-u--	10		A		abolhasani-1404	208			
 gm-176	--u-u-----	10				najafi-1397	296			
 gm-177	--u-u--u--	10		B		abolhasani-1404	210			
 gm-178	--u-u-u---	10		A		ganjoor				
@@ -293,7 +293,7 @@ gm-274	-uu--u--uu-	11	7	B		tabibzadeh-1401	232	مفتعلن مفتعل مفتع�
 gm-275	-uu--u-u-u-	11		B		abolhasani-1404	243	مفتعلن فاعلات مفتعل	tabibzadeh-1401	405
 gm-276	-uu--uu--u-	11		A	سریع مطوی مکشوف	ganjoor				
 gm-277	-uu-u-u----	11		B		najafi-1397	410			
-gm-278	-uu-u-u--u-	11		B		thiesen-1982	237	مفتعلن مفاعلن مفتعل	tabibzadeh-1401	401
+gm-278	-uu-u-u--u-	11		A		thiesen-1982	237	مفتعلن مفاعلن مفتعل	tabibzadeh-1401	401
 gm-279	-uu-u-u-u--	11		B		najafi-1397	413			
 gm-280	-uu-uu-uu--	11		B		abolhasani-1404	260	فاعل فاعل فاعل فاعل	tabibzadeh-1401	430
 gm-281	u---u---u--	11		A	هزج مسدس محذوف یا وزن دوبیتی	ganjoor				
@@ -461,7 +461,7 @@ gm-441	u-u--u-u--u--	13		C		abolhasani-1404	399
 gm-442	u-u--uu-u-u--	13		B		abolhasani-1404	395	مفاعلن مفتعلن مفاعلن مف	tabibzadeh-1401	404
 gm-443	u-u-u--uu-u--	13		C		tabibzadeh-1401	328			
 gm-444	u-u-u-u-u-u--	13		B		najafi-1397	160	مفاعلن مفاعلن مفاعلن مف	tabibzadeh-1401	424
-gm-445	u-u-uu--u-u--	13		B		khanlari-1367	235	مفاعلن فعلاتن مفاعلن فع	tabibzadeh-1401	404
+gm-445	u-u-uu--u-u--	13		A		khanlari-1367	235	مفاعلن فعلاتن مفاعلن فع	tabibzadeh-1401	404
 gm-446	u-uu--u-u-uu-	13		B		abolhasani-1404	367	مفاعل مستفعلن مفاعل فع	tabibzadeh-1401	416
 gm-447	u-uu-u-uu-u--	13		B		khanlari-1367	244	مفاعلتن مفاعلتن مفاعل	tabibzadeh-1401	416
 gm-448	uu---uu---uu-	13		B		tabibzadeh-1401	307-308	فعلییاتن فعلییاتن فعلی	tabibzadeh-1401	413
@@ -519,7 +519,7 @@ gm-499	u----u----u---	14		B		najafi-1397	263
 gm-500	u---u---u---u-	14		A		ganjoor		مفاعیلن مفاعیلن مفاعیلن مفا	tabibzadeh-1401	446
 gm-501	u---u--u---u--	14	7	A		ganjoor		مفاعیلن مفاعیل مفاعیلن مفاعیل	tabibzadeh-1401	433
 gm-502	u--u---u--u---	14	7	A	طویل مثمن سالم	ganjoor				
-gm-503	u--u---u--u-u-	14	7	B		abolhasani-1404	441			
+gm-503	u--u---u--u-u-	14	7	A		abolhasani-1404	441			
 gm-504	u--u-u----u-u-	14		B		najafi-1397	281			
 gm-505	u--u-u-u--u-u-	14	7	A		ganjoor		مفاعیل فاعلن مفاعیل فاعلن	tabibzadeh-1401	412
 gm-506	u--u-u-uu--u--	14		B		najafi-1397	282			
