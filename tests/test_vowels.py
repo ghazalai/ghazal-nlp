@@ -6,7 +6,7 @@ import pytest
 from ghazal_nlp import vowels
 from ghazal_nlp.vowels import (
     DAMMA, DAMMATAN, FATHA, FATHATAN, HAMZA, KASRA, SHADDA, SUKUN, TATWEEL, ZWNJ, Lexicon, build_lexicon,
-    canonicalize, measure, readings_of, refusal_census, review_queue, skeleton, split_terminal,
+    canonicalize, either, measure, readings_of, refusal_census, review_queue, skeleton, split_terminal,
 )
 
 KARM, KARAM = "ک" + FATHA + "ر" + SUKUN + "م", "ک" + FATHA + "ر" + FATHA + "م"
@@ -43,7 +43,7 @@ def test_canonicalisation():
     assert canonicalize("مسا" + HAMZA + "له") == "مسأله"
     assert canonicalize(KASRA) == KASRA and canonicalize(ZWNJ) == ZWNJ
     assert canonicalize("شا" + ZWNJ + HAMZA + "ن" + KASRA) == "شأ" + ZWNJ + "ن" + KASRA
-    assert canonicalize("بِیْن") == "بَیْن" and canonicalize("دُوْر") == "دَوْر" and canonicalize("بُود") == "بُود"
+    assert canonicalize("بِیْن") == "بِیْن" and canonicalize("بَیْن") == "بَیْن" and canonicalize("بُود") == "بُود"
 
 
 @pytest.mark.parametrize("token", [
@@ -68,6 +68,27 @@ def test_only_different_vowels_on_one_letter_make_two_readings():
     assert len(readings("ش" + DAMMA + "کر", "ش" + KASRA + "کر")) == 2
     assert len(readings("ش" + FATHA + "ک" + FATHA + SHADDA + "ر", "ش" + KASRA + "ک" + FATHA + SHADDA + "ر")) == 2
     assert len(readings("و" + FATHA, "و" + DAMMA)) == 2
+
+
+def test_a_vowel_letter_with_a_sukun_is_long_or_a_diphthong():
+    assert either("وَزِیْر") == ("وَزِیر", "وَزَیْر") and either("نُوْ") == ("نُو", "نَو") and split_terminal("نُوْ") == ("نُوْ", "")
+    assert readings("وَزِیْر") == ("وَزِیر",) and readings("مَلْزُوْم", "مَلْزُوم") == ("مَلْزُوم",) and readings("فِیْ") == ("فِی",)
+    assert readings("خُمِیْن", "خُمَیْن") == ("خُمَیْن",) and readings("دَوْر") == ("دَوْر",)
+    assert readings_of({"دِیْن": 2, "دِین": 3, "دَیْن": 1}, {"دِیْن": {"a": 2}, "دِین": {"a": 1, "b": 2}, "دَیْن": {"b": 1}})[0] == vowels.Reading(
+        "دِین", 5, 1, {"a": 3, "b": 2})
+
+
+@pytest.mark.parametrize("form, wrong", [
+    ("وَزِیر", "وَزَیْر"), ("عَظِیم", "عَظَیْم"), ("حَبِیب", "حَبَیْب"), ("عُیُون", "عُیَوْن"), ("الطَّرِیق", "الطَّرَیْق"), ("یُونُس", "یَوْنُس"),
+    ("خُمَیْن", "خُمِین"), ("بَیْنَکُم", "بِینَکُم"), ("هَوْهانِس", "هُوهانس"), ("رَیْموند", "رِیْموند")])
+def test_long_vowels_and_diphthongs_of_the_table(form, wrong):
+    forms = {r.form for r in vowels.lookup(form)}
+    assert form in forms and wrong not in forms
+
+
+@pytest.mark.parametrize("text, form", [("وَزِیْر آمد", "وَزیر"), ("نُوْروز آمد", "نَوروز"), ("نَوْروز آمد", "نَوروز")])
+def test_a_written_sukun_allows_both(text, form):
+    assert vowels.choose(text)[0].form == form
 
 
 def test_a_partial_form_joins_the_reading_that_carries_its_marks():

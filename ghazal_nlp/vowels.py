@@ -41,7 +41,7 @@ PERSIAN = re.compile("[ؠ-يٮ-ۿ]")
 _PLAIN_WORD = re.compile("[بپتطثسصجچحهخدذزضظرژشغقفکگلمناآویعءئأإؤة]+(?:‌[بپتطثسصجچحهخدذزضظرژشغقفکگلمناآویعءئأإؤة]+)*")
 MARKS_AFTER_CONTROL = re.compile(rf"([{ZWNJ}{ZWJ}]+)([{MARKS}]+)")
 MADDA = re.compile(f"(?<=آ)[{''.join(HARAKAT)}]+")
-DIPHTHONG = re.compile(rf"(?:{KASRA}(?=(?:{SHADDA})?یْ)|{DAMMA}(?=(?:{SHADDA})?وْ))")
+EITHER = re.compile(f"({KASRA}{SHADDA}?ی|{DAMMA}{SHADDA}?و){SUKUN}(?!{HAMZA})")
 
 # ۀ is written هٔ, and repaired where NFD already turned its ه into Kurdish ە;
 # then decomposed hamza carriers are composed.
@@ -102,15 +102,12 @@ def consonant(parsed, j: int) -> bool:
 
 
 def editorial(form: str) -> str:
-    """Short vowels without carrier marks; Persian diphthongs take fatḥa. A vowel
-    before و or ی is dropped only when that letter is a long vowel. Repeated until stable."""
+    """Short vowels without carrier marks. A vowel before و or ی is dropped only
+    when that letter is a long vowel. Repeated until stable."""
     parsed = slots(form)
     for i, (ch, marks) in enumerate(parsed):
         marks = marks.replace("\u0670", "")
         following = parsed[i + 1] if i + 1 < len(parsed) else ("", "")
-        if SUKUN in following[1]:
-            if following[0] == "و":marks = marks.replace(DAMMA, FATHA)
-            if following[0] == "ی":marks = marks.replace(KASRA, FATHA)
         if ch == "خ" and following == ["و", ""] and i + 2 < len(parsed) and parsed[i + 2][0] == "ا":
             marks = marks.replace(FATHA, "")
         parsed[i][1] = marks
@@ -132,32 +129,37 @@ def is_marked(form: str) -> bool:
 def canonicalize(token: str) -> str:
     """One encoding per spelling: tatweel dropped, marks typed after a ZWNJ moved
     onto their letter, ۀ and hamza carriers as above, Arabic yeh and kaf folded,
-    marks in Unicode canonical order and each once, edge ZWNJs dropped, the
-    diphthongs ey and ow written with fatḥa (کِیْ and کُوْ as کَیْ and کَوْ), vowel marks
+    marks in Unicode canonical order and each once, edge ZWNJs dropped, vowel marks
     on آ dropped. Sukun, ة, hamza carriers, آ and ZWNJ are kept: folding them can
-    merge two words. Never empties a token."""
+    merge two words, and so are ـِیْ and ـُوْ (see ``either``). Never empties a token."""
     out = token.replace(TATWEEL, "") or token
     out = MARKS_AFTER_CONTROL.sub(r"\2\1", out)
     for old, new in REWRITES:
         out = out.replace(old, new)
-    out = MADDA.sub("", DIPHTHONG.sub(FATHA, _render(slots(out.translate(FOLD)))))
+    out = MADDA.sub("", _render(slots(out.translate(FOLD))))
     return out.strip(ZWNJ + ZWJ) or out or token
 
 
 def split_terminal(form: str) -> tuple[str, str]:
     """(lexical form, marks on the last letter). Persian has no word-final short
     vowel, so those are syntax. A one-letter word keeps its mark (وَ, وُ), as do
-    a shadda, a hamza not on ه, and the tanvin of اصلاً."""
+    a shadda, a hamza not on ه, the tanvin of اصلاً, and the sukun of ـِیْ and ـُوْ."""
     parsed = slots(form)
     if len(parsed) < 2:
         return form, ""
     letter, marks = parsed[-1]
     terminal = "".join(m for m in sorted(marks, key=unicodedata.combining) if m in TERMINAL
-                       and (m != HAMZA or letter == HEH) and (m != FATHATAN or letter != "ا"))
+                       and (m != HAMZA or letter == HEH) and (m != FATHATAN or letter != "ا")
+                       and (m != SUKUN or not EITHER.search(form, len(form) - 4)))
     if not terminal:
         return form, ""
     parsed[-1][1] = "".join(m for m in marks if m not in terminal)
     return _render(parsed), terminal
+
+
+def either(form: str) -> tuple[str, str]:
+    """ـِیْ and ـُوْ are ī and ū to some hands (وَزِیْر) and ey and ow to others (خُمِیْن): the form spelled each way."""
+    return tuple(split_terminal(EITHER.sub(way, form))[0] for way in (r"\1", lambda m: FATHA + m[1][1:] + SUKUN))
 
 
 @dataclass(frozen=True, slots=True)
@@ -209,6 +211,17 @@ def _adverb(groups: list, base: tuple[Reading, ...]) -> str | None:
     return full if any(_differs(f.replace(SHADDA, ""), full) for f, _ in vowelled) else None
 
 
+def _told(form: str, forms: dict[str, int]) -> str:
+    """A form with ـِیْ or ـُوْ as most of the word's other forms have it, else long."""
+    if not EITHER.search(form):
+        return form
+    ways = [(way, slots(way)) for way in either(form)]
+    spots = [i for i, (_, marks) in enumerate(ways[0][1]) if marks != ways[1][1][i][1] and marks]
+    others = [(slots(f), n) for f, n in forms.items() if not EITHER.search(f)]
+    return max(ways, key=lambda way: sum(n for f, n in others if all(
+        VOWELS.intersection(f[i][1]) == VOWELS.intersection(way[1][i][1]) for i in spots)))[0]
+
+
 def readings_of(forms: dict[str, int], sources: dict[str, dict[str, int]] | None = None,
                 complete=frozenset(), base: tuple[Reading, ...] = ()) -> tuple[Reading, ...]:
     """Marked forms of one skeleton grouped into readings.
@@ -224,7 +237,13 @@ def readings_of(forms: dict[str, int], sources: dict[str, dict[str, int]] | None
     and seldom the other. ``base`` holds the readings of the word without its ا: a
     bare tanvin that only a few spellings give vowels has the base's (قَبْلاً, not قُبُلاً),
     and a reading said as the base is shown with the tanvin over two thirds of it carry.
+    A form with ـِیْ or ـُوْ, which may be long or ey and ow, goes with the word's other forms.
     """
+    if any(map(EITHER.search, forms)):
+        told, given, forms = {f: _told(f, forms) for f in forms}, forms, Counter()
+        for f, n in given.items():
+            forms[told[f]] += n
+        sources = {t: sum((Counter((sources or {}).get(f, {})) for f in given if told[f] == t), Counter()) for t in forms}
     groups = []
     for form, count in sorted(forms.items(), key=lambda kv: (-_vowelled(kv[0]), -len(kv[0]), -kv[1], kv[0])):
         parsed = _evidence(form, form in complete)

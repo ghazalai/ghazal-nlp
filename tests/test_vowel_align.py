@@ -100,6 +100,7 @@ def test_source_counts_survive_disk_round_trip(tmp_path):
 def test_diphthongs():
     assert a.align_sound("بین", "beyn") == "بَیْن"
     assert a.align_sound("پی", "pey") == "پَی"
+    assert a.align_letters("دیلم", "[ دِیْ لَ ]") == ("دَیْلَم",)
     assert a.align_sound("مورد", "mored") == "مُورِد"
     assert a.align_sound("مورد", "mored", ow=True) == "مَوْرِد"
     assert a.align_sound("تو", "to", ow=True) == "تُو"

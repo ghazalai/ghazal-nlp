@@ -97,6 +97,7 @@ def compatible(form: str, marked: str, written=False) -> bool:
     if v.skeleton(form) != v.skeleton(marked):
         return False
     if not v.is_marked(marked):return True
+    if v.EITHER.search(marked):return any(compatible(form, m, written) for m in v.either(marked))
     left=[set(ms)&v.VOWELS for _,ms in v.slots(form)]
     right=[set(ms)&v.VOWELS for _,ms in v.slots(marked)]
     if written:

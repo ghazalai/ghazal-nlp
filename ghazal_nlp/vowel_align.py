@@ -84,8 +84,7 @@ def align_sound(word: str, sound: str, scheme: str = "sound", ow: bool = False) 
                     out.add(ch+mark+gem+tail)
                     if len(out)>2: return tuple(sorted(out))
         return tuple(sorted(out))
-    ey = v.KASRA + "ی" + v.SUKUN
-    forms={v.split_terminal(v.canonicalize(f.replace(ey, v.FATHA + "ی" + v.SUKUN)))[0] for f in walk(0,0)}
+    forms={v.either(v.canonicalize(f))[1] for f in walk(0,0)}
     return forms.pop() if len(forms)==1 else None
 
 
@@ -113,7 +112,7 @@ def align_letters(word: str, cue: str) -> tuple[str, ...]:
         for placement,_ in placements:
             slots=[[c,""] for c in word]
             for i,m in placement: slots[i][1]=m
-            form=v.split_terminal(v.canonicalize(v._render(slots)))[0]
+            form=v.either(v.canonicalize(v._render(slots)))[1]
             forms.add(form)
         if len(forms)!=1 or not v.is_marked(next(iter(forms))):return ()
         out.extend(forms)

@@ -19,7 +19,7 @@ def test_common_homographs_have_marked_source_readings(word):
     ('رَا', 'را'), ('اِین', 'این'), ('بُود', 'بود'),
     ('مِی‌سَازَد', 'می‌سازَد'), ('دَوْر', 'دَوْر'),
     ('دَوَران', 'دَوَران'), ('تَیَمُّم', 'تَیَمُّم'), ('مَثَلاً', 'مَثَلاً'),
-    ('خَوانْد', 'خوانْد'), ('دُوْر', 'دَوْر'), ('سِیْر', 'سَیْر'),
+    ('خَوانْد', 'خوانْد'),
     ('هٰذا', 'هذا'), ('سُوَار', 'سُوار'), ('آبْسُوَار', 'آبْسُوار'), ('خِیَالْبَافِی', 'خِیالْبافی'),
     ('آبَادِیَان', 'آبادِیان'), ('آدِیُو', 'آدِیو'), ('آلُومِینِیُوم', 'آلومینِیوم'), ('مُوَافِقِید', 'مُوافِقید'),
     ('پِیوَاز', 'پیواز'), ('گُویِی', 'گویی'), ('مِیآوَرْد', 'میآوَرْد'), ('وَشَهِدُوا', 'وَشَهِدوا'),
@@ -50,7 +50,7 @@ def test_long_vowel_rendering_preserves_existing_marks():
 
 
 def test_minimal_distinguishes_a_diphthong_from_a_long_vowel():
-    assert c.minimal(v.editorial('دُوْر'),(v.editorial('دُور'),)) == 'دَور'
+    assert c.minimal(v.editorial('دَوْر'),(v.editorial('دُور'),)) == 'دَور'
     assert c.minimal(v.editorial('قُوَّت'),(v.editorial('قُوت'),)) == 'قوّت'
 
 
@@ -75,7 +75,7 @@ def test_minimal_does_not_emit_an_incomplete_disambiguation():
 
 
 def test_written_diphthongs_constrain_phonetic_candidates():
-    model={'words':{'دور':{'forms':['دُور','دُوْر'],'bias':[5,0],'weights':{}}}}
+    model={'words':{'دور':{'forms':['دُور','دَوْر'],'bias':[5,0],'weights':{}}}}
     assert v.choose('دَور',context=model,lexicon=v.Lexicon())[0].form=='دَور'
 
 
