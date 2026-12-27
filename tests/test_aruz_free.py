@@ -26,6 +26,16 @@ def test_a_poem_is_read_whole():
         "فاعلاتن فاعلن", "فاعلاتن فع", "فاعلاتن فاعلاتن فاعلن", "فاعلاتن فاعلاتن فاعلن", "فاعلاتن فاعلن", "فاعلاتن"]
 
 
+def test_a_poem_that_repeats_mafail():
+    p = reader().read("""بمیرید بمیرید
+در این عشق بمیرید
+در این عشق چو مردید همه روح پذیرید
+کز این خاک برآیید
+سماوات بگیرید""")  # Rumi, each half on its own row
+    assert (p.bahr, p.standard) == ("هزج مکفوف", "مفاعیل مفاعیل مفاعیل فعولن") and p.confidence > 0.95
+    assert [line.cuts[0].feet for line in p.lines] == ["مفاعیل فعولن"] * 2 + ["مفاعیل مفاعیل مفاعیل فعولن"] + ["مفاعیل فعولن"] * 2
+
+
 def test_a_line_that_leaves_the_metre():
     p = reader().read(POEM + "\nشبی که ماه نباشد چراغ می‌خواهم")
     assert p.bahr == "رمل" and [bool(line.cuts) for line in p.lines] == [True] * 6 + [False]

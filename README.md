@@ -307,7 +307,7 @@ Give it the poem one line to a row. A line alone fits cuts of many metres, so it
 gets no answer, only its cuts and the share of each bahr. A poem that fits no
 bahr well enough gets none either, and `p.reason` says so. `p.metres` is
 `scan_poem`'s answer, for a poem in whole lines or one whose standard line is
-that long. It knows 16 bahrs (`aruz_free.BAHRS`).
+that long. It knows 17 bahrs (`aruz_free.BAHRS`).
 
 I took 600 held-out Ganjoor poems the scanner reads in their own metre and cut
 about two in three of their lines short at random. From twelve lines it gets the
@@ -317,7 +317,7 @@ by Nima that nothing here was tuned on, against the feet Hamid Hasani's
 «موسیقی شعر نیما» (1371) gives their lines, the bahr is right for 16, wrong for
 one, and one gets no answer; 94 of their 143 lines get his feet.
 
-It doesn't tell verse from prose: of 900 texts of eight prose lines, 484 got a
+It doesn't tell verse from prose: of 900 texts of eight prose lines, 482 got a
 bahr. Ask `aruz_model` first if you aren't sure. A row that holds two metres is
 read as one long line, and a poem that changes its metre gets one.
 
