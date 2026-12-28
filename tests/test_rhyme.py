@@ -44,6 +44,35 @@ def test_the_same_rhyme_word_twice_is_a_fact():
     assert r.repeated == ("خراب",) and r.radif == "است"
 
 
+def test_a_repeated_rhyme_word_says_where_and_how_many_couplets_later():
+    r, = rhyme.scan(["ابر آذاری برآمد از کران کوهسار", "باد فروردین بجنبید از میان مرغزار",
+                     "این یکی گل برد سوی کوهسار از مرغزار", "وان گلاب آورد سوی مرغزار از کوهسار"], "qasida")
+    assert r.again == (rhyme.Repeat("کوهسار", (0, 3), 1),) and r.repeated == ("کوهسار",)
+
+
+def test_first_hemistichs_that_rhyme_too():
+    r, = rhyme.scan(["صبر کن ای دل که صبر سیرت اهل صفاست", "چارهٔ عشق احتمال شرط محبت وفاست",
+                     "مالک رد و قبول هر چه کند پادشاست", "گر بزند حاکم است ور بنوازد رواست",
+                     "گر چه بخواند هنوز دست جزع بر دعاست", "ور چه براند هنوز روی امید از قفاست"], "ghazal")
+    assert r.inner == (2, 4)
+    r, = rhyme.scan(["بر آنم گر تو باز آیی که در پایت کنم جانی", "و زین کم‌تر نشاید کرد در پای تو قربانی",
+                     "امید از بخت می‌دارم بقای عمر چندانی", "کز ابر لطف باز آید به خاک تشنه بارانی",
+                     "مگر لیلی نمی‌داند که بی‌دیدار میمونش", "فراخای جهان تنگ است بر مجنون چو زندانی؟"], "ghazal")
+    assert r.inner == (2,)
+    assert rhyme.scan(HAFEZ, "ghazal")[0].inner == ()
+
+
+def test_the_pieces_of_a_mostazad_rhyme_as_its_lines_do():
+    main, pieces = rhyme.scan(["این مغبچگان به ما ملامت چه کنند", "بی جرم و خطا", "ما را به در از کوی سلامت چه کنند", "از راه جفا",
+                               "امروز اگر کشند ما را بستم", "وز پیش برند", "فردا که بود روز قیامت چه کنند", "ماییم و شما"], "mostazad")
+    assert (main.qafiya, main.radif, main.lines) == ("امت", "چه کنند", (0, 2, 6))
+    assert (pieces.qafiya, pieces.lines, pieces.off) == ("ا", (1, 3, 7), ())
+    main, pieces = rhyme.scan(["تا هجر تو با منش وصالی باشد", "گر دست رها کند خیالی باشد", "از دامن من",
+                               "از ساعد سیمین کمری ساز مرا", "ور زانک ترا ازین وبالی باشد", "در گردن من"], "mostazad")
+    assert (main.qafiya, main.radif, main.lines) == ("الی", "باشد", (0, 1, 4))
+    assert (pieces.qafiya, pieces.radif, pieces.lines) == ("ن", "من", (2, 5))
+
+
 @pytest.mark.parametrize("lines,form,reason", [
     (HAFEZ, "tarji", "form_unknown"),
     (["یک سطر"], "ghazal", "too_few_lines"),

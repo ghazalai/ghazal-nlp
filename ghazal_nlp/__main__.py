@@ -77,7 +77,8 @@ def rhymes(a):
         else:
             print(f"qafiya {r.qafiya} · radif {r.radif or '—'} · rhyme words {'، '.join(r.words)}"
                   + (f" · off: {', '.join(str(i + 1) for i in r.off)}" if r.off else "")
-                  + (f" · repeated: {'، '.join(r.repeated)}" if r.repeated else ""))
+                  + (f" · repeated: {'، '.join(f'{x.word} ({x.lines[0] + 1}, {x.lines[1] + 1})' for x in r.again)}" if r.again else "")
+                  + (f" · also rhyme: {', '.join(str(i + 1) for i in r.inner)}" if r.inner else ""))
 
 
 def analyse(a):

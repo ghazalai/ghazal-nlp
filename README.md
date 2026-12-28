@@ -324,14 +324,16 @@ read as one long line, and a poem that changes its metre gets one.
 ### `rhyme`: qāfiya and radif
 
 Give it a poem, one hemistich per line, and its form (ghazal, qasida, qeta,
-masnavi, robai, dobeyti). It finds the radif, the words every rhyming
+masnavi, robai, dobeyti, mostazad). It finds the radif, the words every rhyming
 hemistich ends with, and the qāfiya, the letters before the radif that they
 share. It also gives each line's rhyme word, flags any line that misses the
-rhyme, and lists rhyme words used twice. The even hemistichs decide the rhyme,
-and the opening one is checked against them, since a robāʿī's first line
-doesn't have to rhyme. A masnavi gets one rhyme per couplet. Matching is on
-letters only: harakat, ZWNJ and punctuation don't count, and an ezāfe هٔ counts
-as هی.
+rhyme, and lists rhyme words used twice, with the two lines and how many
+couplets apart they are. The even hemistichs decide the rhyme, and the opening
+one is checked against them, since a robāʿī's first line doesn't have to rhyme.
+Any other first hemistich that rhymes too is listed in `inner`. A masnavi gets
+one rhyme per couplet, and a mostazad two: one for its lines and one for the
+short pieces after them. Matching is on letters only: harakat, ZWNJ and
+punctuation don't count, and an ezāfe هٔ counts as هی.
 
 ```python
 from ghazal_nlp import rhyme
