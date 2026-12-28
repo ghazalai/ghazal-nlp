@@ -484,6 +484,14 @@ def test_the_lexicon_keeps_two_shorts_beside_a_long():
     assert [(s.letters, s.weights) for s in best.syllables if s.word == 2] == [("ن", "u"), ("ک", "u"), ("ند", "-")]
 
 
+def test_a_noun_the_lexicon_has_as_a_preposition_takes_an_ezafe():
+    """Ahli Shirazi's «سحر حلال», each line in two metres."""
+    scan = aruz.scanner()
+    for line in ("ای همه عالم بر تو بی شکوه", "شوکت خاک در تو بیش کوه"):
+        assert {"مفتعلن مفتعلن فاعلن", "فاعلاتن فاعلاتن فاعلن"} <= {m.split(" (")[0] for m in dict(scan.scan(line).candidates)}
+    assert scan.lexicon.allowed["بر"] == {"-"}
+
+
 def test_an_overlong_ends_the_half_of_a_common_metre_free():
     """Shamisa, «عروض و قافیه», pp. 42 and 49–50."""
     line, feet = "شمع بخواهد نشست بازنشین ای غلام", "مفتعلن فاعلن مفتعلن فاعلن"

@@ -659,6 +659,9 @@ def _slot_blocked(licence: int, depth: int, devices: Devices) -> bool:
 
 
 PINNED, UNDERDETERMINED, VARIABLE, CONFLICT = "pinned", "underdetermined", "variable", "conflict"
+# The lexicon has these as one long, the preposition or the bare word; with an ezāfe they are two syllables (برِ تو، درِ شاهی).
+EZAFE_NOUNS = frozenset("بر در من حق بد کس کم جم عز حل شک ظن حظ رز".split())
+NOUN = 1 << 23  # in a path's mask, above the licences
 
 
 def _word_spans(skel: Skeleton) -> list[tuple[int, int]]:
@@ -986,7 +989,7 @@ class Scanner:
             skel = prepare(line, marks=self.marks)
         except ScriptError:
             return None
-        gate, devices, n, m = self._gate(skel), self.devices, len(skel), len(pattern)
+        gate, devices, n, m = self._gate(skel, nouns=True), self.devices, len(skel), len(pattern)
         best = {(0, 0): (0, None)}
 
         def offer(state, cost, trail):
@@ -1039,15 +1042,17 @@ class Scanner:
                        device_names(sum(1 << i for i in range(len(DEVICES)) if any(u >> i & 1 for u in used))), syllables)
 
     def _hits(self, skel: Skeleton, trace: bool = False):
-        gate = self._gate(skel)
+        gate = self._gate(skel, nouns=True)
         hits = self._search(skel, gate, trace)
-        if not hits and gate is not None:  # the lexicon is a hypothesis; back off
+        noun = hits and min(hits.values(), key=lambda h: h[0])[2] & NOUN
+        # The lexicon is a hypothesis; back off, as when only one of those nouns keeps it going.
+        if gate is not None and (not hits or noun and not self._search(skel, self._gate(skel))):
             gate = None
             hits = self._search(skel, None, trace)
         return hits, gate
 
-    def _gate(self, skel: Skeleton):
-        """Per letter, the (weight, next) syllables the lexicon allows, or None."""
+    def _gate(self, skel: Skeleton, nouns: bool = False):
+        """Per letter, the (weight, next) syllables the lexicon allows, or None; with ``nouns``, an ezāfe on ``EZAFE_NOUNS`` too."""
         if self.lexicon is None:
             return None
         eligible = _constrainable_words(skel, self.devices)
@@ -1058,6 +1063,8 @@ class Scanner:
             if not eligible[wid] or (skel.marks and any(skel.marks[start:end])):
                 continue
             allowed = None if skel.words[wid].endswith("لله") else self.lexicon.allowed.get(skel.words[wid])
+            if allowed and nouns and skel.words[wid] in EZAFE_NOUNS:
+                allowed |= {SHORT + SHORT, SHORT + LONG}
             cuts = allowed and _word_cuts(skel.words[wid], allowed, self.devices, (skel.initial[start:end], skel.final[start:end]))
             if not cuts:
                 continue
@@ -1111,13 +1118,14 @@ class Scanner:
                     extra = line_cost(dev) + COST[licence]
                     if dev & SHORTEN and nxt < n and skel.word[nxt] == skel.word[nxt - 1] and skel.chars[nxt] not in "اآوی":
                         extra += 1  # a long vowel is short before a vowel (Najafi)
+                    noun = allowed is not None and bool(dev & EZAFE) and skel.words[skel.word[i]] in EZAFE_NOUNS
                     for node, (cost, sofar, mask, trail, rank) in nodes.items():
                         if licence and _slot_blocked(licence, trie.depth[node], devices):
                             continue
                         if licence == EBDAL and mask >> 25 and node not in trie.closing:  # two already
                             continue
-                        path = (cost + extra, sofar + realized, (mask | dev | licence) + ((licence == EBDAL and node not in trie.closing) << 24),
-                                (trail, i, nxt, realized, dev | licence) if trace else None, rank + rank_cost(dev | licence))
+                        path = (cost + extra + noun, sofar + realized, (mask | dev | licence | noun * NOUN) + ((licence == EBDAL and node not in trie.closing) << 24),
+                                (trail, i, nxt, realized, dev | licence) if trace else None, rank + rank_cost(dev | licence) + noun)
                         landed = trie.land(node, realized, licence)
                         if landed is not None:
                             offer(frontier[nxt], landed, path)
