@@ -81,6 +81,17 @@ def words(lines: list[str]) -> list[list[Word]]:
     return out
 
 
+def joined(ws: list[Word]) -> list[Word]:
+    """The words with a verb's ending typed apart put back on it: رفته اید is one word, and its اید is not آید."""
+    out: list[Word] = []
+    for w in ws:
+        if out and w.text in ("ام", "ایم", "اید", "اند") and out[-1].key[-1] == "ه" and acts(out[-1].key):
+            p = out.pop()
+            w = Word(p.text + ZWNJ + w.text, p.key + w.key, p.line, p.start, w.end, p.place)
+        out.append(w)
+    return out
+
+
 @lru_cache(maxsize=65536)
 def stems(word: str) -> frozenset[str]:
     out = {word, re.sub("ا(?=ه)", "", word), re.sub("خا?مو?ش", "خمش", word), word.replace("گوهر", "گهر")}
@@ -210,6 +221,14 @@ def rhymed(a: Word, b: Word) -> bool:
     return p[-core - 1:-1] == q[-core - 1:-1] and (n > core or p[-core - 1] != "-")
 
 
+@lru_cache(maxsize=65536)
+def closed(text: str) -> bool:
+    """One reading of the word in ten or more has no vowel before its last letter: ببر is بَبْر and بِبَر."""
+    entry = vowels.lexicon().lookup(text)
+    counts = [(aruz.SUKUN in vowels.slots(vowels.editorial(r.form))[-2], r.count) for r in entry.readings] if entry else []
+    return 10 * sum(n for shut, n in counts if shut) > sum(n for _, n in counts)
+
+
 @lru_cache(maxsize=1)
 def known() -> frozenset[str]:
     return frozenset(key(w) for w in vowels.lexicon())
@@ -321,7 +340,7 @@ def placed(a: list[Word], b: list[Word]):
     n = 0
     while n < min(len(a), len(b)) - 1 and a[-n - 1].key == b[-n - 1].key:
         n += 1
-    full = lambda w: len(w.key) > 1 and w.key not in FUNCTION and not lemmas(w.key) & LIGHT
+    full = lambda w: len(w.key) > 1 and w.key not in FUNCTION | PARTS and not lemmas(w.key) & LIGHT
     x, y, end = a[:len(a) - n - 1], b[:len(b) - n - 1], b[-n - 1]
     for k in dict.fromkeys(w.key for w in x if full(w)):
         if back := next((w for w in y if w.key == k), None):
@@ -344,9 +363,10 @@ def placed(a: list[Word], b: list[Word]):
         told = [w for w in ws[:len(ws) - n] if w.key not in ("و", "در")]
         if len(told) > 2 and len({w.key for w in told}) == 1 and full(told[0]) and sum(w.key in ("و", "در", "اندر") for w in other) > 1:
             yield "تطریز", tuple(told)
-        for p, w, q in zip(ws, ws[1:], ws[2:]):
-            if w.key == "و" and q.place < len(ws) - n - 1 and full(p) and full(q) and not q.key.endswith(("تر", "گان", "وار")) \
-                    and not kin(p.key, q.key) and not person(p.text) and rhymed(p, q):
+        for p, w, q in zip(ws, ws[1:], ws[2:len(ws) - n - 1]):
+            if w.key == "و" and full(p) and full(q) and not q.key.endswith(("تر", "گان", "وار")) \
+                    and not kin(p.key, q.key) and not person(p.text) and rhymed(p, q) \
+                    and not ((voiced(p.text) or "--")[-2] in aruz.VOWELS and (closed(p.text) or closed(q.text))):
                 yield "ازدواج", (p, q)
         said = [w for w in ws if w.key != "و"]
         first, ends = said[::2], said[1::2]
@@ -668,11 +688,12 @@ def couplet(a: list[Word], b: list[Word], lines: list[str]):
     yield from lettered(a + b)
     for ws in (a, b, a + b):
         yield from mirrored(ws)
-    yield from placed(a, b)
-    said = list(worded(a, b, lines))
+    whole = joined(a), joined(b)
+    yield from placed(*whole)
+    said = list(worded(*whole, lines))
     wide = "تعمیم" in dict(said)
     yield from (x for x in said if not wide or x[0] != "قصر")
-    yield from related(a, b)
+    yield from related(*whole)
     against = sorted({ws for name, ws in said if name == "تضاد" and ws[0].line != ws[1].line}, key=lambda ws: ws[0].place)
     facing = len(a) == len(b) and [ws for ws in against if ws[0].place == ws[1].place]
     if len({w for ws in against for w in ws}) > 5 or facing and len({w for ws in facing for w in ws}) > 3:
