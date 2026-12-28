@@ -367,8 +367,8 @@ ghazal-nlp rhyme-eval poems.jsonl [--misses 20]
 ### `figures`: what a verse or a sentence does
 
 `figures.find` reads a poem's hemistichs and names the آرایه‌ها it sees, with the words each one rests on. I took the
-definitions from Homaei and Shamisa: rhyme, جناس and ترصیع from the letters and sounds, تشبیه, کنایه, تلمیح and the like
-from the words that give them away. ایهام and تضاد need the meaning, so I don't look for them.
+definitions from Homaei, Shamisa and Garakani: rhyme, جناس and ترصیع from the letters and sounds, تشبیه, کنایه, تلمیح and
+the like from the words that give them away. ایهام and تضاد need the meaning, so I don't look for them.
 
 ```python
 from ghazal_nlp import figures, saj

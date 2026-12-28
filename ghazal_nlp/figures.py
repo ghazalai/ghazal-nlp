@@ -196,6 +196,9 @@ def rhymed(a: Word, b: Word) -> bool:
         return False
     if tail in ENDINGS or tail in ("د", "ه", "ود", "اد"):
         return tail in ("ا", "ان", "ین", "ام", "اد", "ود") and not all(w[:-n] in known() for w in (x, y))
+    before = {x[-n - 1:-n], y[-n - 1:-n]}
+    if not set(tail) & set("اوی") and before <= set("اوی") or n == 2 and tail[1] == "ی" and "ا" in before:
+        return False
     p, q = voiced(a.text), voiced(b.text)
     if not p or not q:
         return n > 1
@@ -260,9 +263,9 @@ def likeness(a: Word, b: Word) -> str:
 
 
 def clash(a: str, b: str) -> bool:
-    """One spelling written with other vowels: خَلق and خُلق."""
-    marks = [[set(m) & vowels.VOWELS for _, m in vowels.slots(t)[:-1]] for t in (a, b)]
-    return len(marks[0]) == len(marks[1]) and any(p and q and p != q for p, q in zip(*marks))
+    """One spelling written with other vowels, or with a letter doubled: خَلق and خُلق، قَدَر and قَدَّر."""
+    marks = [[set(m) & {*vowels.VOWELS, aruz.SHADDA} for _, m in vowels.slots(t)[:-1]] for t in (a, b)]
+    return len(marks[0]) == len(marks[1]) and any(p & vowels.VOWELS and q & vowels.VOWELS and p != q for p, q in zip(*marks))
 
 
 def compound(a: list[Word], b: list[Word]) -> list[tuple[Word, ...]]:
@@ -280,6 +283,76 @@ def compound(a: list[Word], b: list[Word]) -> list[tuple[Word, ...]]:
         if alefs(p) != alefs(q) or closing and (x.key[-1] != y.key[-1] or {x.key, y.key} <= FUNCTION):
             out.append((*p, *q))
     return out
+
+
+# Letters with dots, and letters that are not joined to the next. A last ی is written with dots or without.
+POINTED = frozenset("بپتثجچخذزژشضظغفقنی")
+LOOSE = frozenset("ادذرزژو")
+
+
+def lettered(ws: list[Word]):
+    """(figure, words) for a couplet all of whose letters are of one class, or take turns."""
+    dots = [[None if c == "ی" and i == len(w.key) - 1 else c in POINTED for i, c in enumerate(w.key)] for w in ws]
+    row = [d for w, word in zip(ws, dots) for d in (word[:1] if w.key == "به" else word)]
+    turns = lambda xs: all(None in (x, y) or x != y for x, y in zip(xs, xs[1:]))
+    inside = {c in LOOSE for w in ws for c in w.key[:-1]}
+    solid = [next((d for d in word if d is not None), None) for word in dots]
+    for name, fits in (("حذف", not any(row)), ("منقّط", False not in row), ("رقطا", turns(row)), ("مقطّع", inside == {True}), ("موصّل", inside == {False}),
+                       ("خیفا", turns(solid) and all(d in (None, one) for one, word in zip(solid, dots) for d in word))):
+        if fits and len(row) > 24:
+            yield name, tuple(ws)
+
+
+def mirrored(ws: list[Word]):
+    """(figure, words) for a line that reads the same from its end, by letters or by words, or closes on its first word turned round."""
+    keys = [w.key for w in ws]
+    text = "".join("ب" if k == "به" else k for k in keys)
+    if len(text) > 9 and text == text[::-1]:
+        yield "قلب مستوی", tuple(ws)
+    if len(set(keys)) > 2 and keys == keys[::-1]:
+        yield "عکس مستوفی", tuple(ws)
+    for n in (1, 2):
+        if len(keys) > n + 1 and len(keys[0]) > 2 and keys[0] not in FUNCTION and "".join(keys[-n:]) == keys[0][::-1] != keys[0]:
+            yield "قلب جناحین", (ws[0], *ws[-n:])
+
+
+def placed(a: list[Word], b: list[Word]):
+    """(figure, words) for words said again, by their place in the couplet."""
+    n = 0
+    while n < min(len(a), len(b)) - 1 and a[-n - 1].key == b[-n - 1].key:
+        n += 1
+    full = lambda w: len(w.key) > 1 and w.key not in FUNCTION and not lemmas(w.key) & LIGHT
+    x, y, end = a[:len(a) - n - 1], b[:len(b) - n - 1], b[-n - 1]
+    for k in dict.fromkeys(w.key for w in x if full(w)):
+        if back := next((w for w in y if w.key == k), None):
+            yield "تعطّف", (next(w for w in x if w.key == k), back)
+    if full(end):
+        for p in x[1:]:
+            if p.key == end.key:
+                yield "تصدیر الحشو", (p, end)
+        if len(y) > 1 and y[0].key == end.key:
+            yield "تصدیر الطرفین", (y[0], end)
+    hits = [(p, q) for p in a for q in b if p.key == q.key and full(p)]
+    if turned := {w for (p, s), (q, r) in combinations(hits, 2) if p.key != q.key and (p.place - q.place) * (s.place - r.place) < 0 for w in (p, q, r, s)}:
+        yield "عکس و تبدیل", tuple(sorted(turned, key=lambda w: (w.line, w.place)))
+    for ws in (a, b):
+        bare = lambda w: w.key.removeprefix("بی")
+        for p, q, r, s in combinations([w for w in ws if full(w)], 4):
+            if bare(p) == bare(s) != bare(q) == bare(r):
+                yield "عکس و تبدیل", (p, q, r, s)
+    for ws, other in ((a, b), (b, a)):
+        told = [w for w in ws[:len(ws) - n] if w.key not in ("و", "در")]
+        if len(told) > 2 and len({w.key for w in told}) == 1 and full(told[0]) and sum(w.key in ("و", "در", "اندر") for w in other) > 1:
+            yield "تطریز", tuple(told)
+        for p, w, q in zip(ws, ws[1:], ws[2:]):
+            if w.key == "و" and q.place < len(ws) - n - 1 and full(p) and full(q) and not q.key.endswith(("تر", "گان", "وار")) \
+                    and not kin(p.key, q.key) and not person(p.text) and rhymed(p, q):
+                yield "ازدواج", (p, q)
+        said = [w for w in ws if w.key != "و"]
+        first, ends = said[::2], said[1::2]
+        if len(first) == len(ends) > 3 and not any(person(w.text) or w.key in FUNCTION - {"چه"} for w in first) \
+                and (len({w.key for w in ends}) == 1 or all(person(w.text) or (w.key, "") in verbs() and w.key not in FUNCTION for w in ends)):
+            yield "تفویف", tuple(said)
 
 
 def measures(a: list[Word], b: list[Word], lines: list[str]):
@@ -315,11 +388,11 @@ def balance(a: list[Word], b: list[Word], measured) -> tuple[str, tuple[Word, ..
     return ("موازنه", held) if len(a) > 3 and any(p.key == q.key for p, q, _ in rows[:-1]) else None
 
 
-def halves(a: list[Word], b: list[Word], measured) -> list[list[Word]] | None:
-    """The four halves of a couplet whose metre turns in the middle."""
+def halves(a: list[Word], b: list[Word], measured, least: int = 12) -> list[list[Word]] | None:
+    """The four halves of a couplet whose metre of ``least`` syllables or more turns in the middle."""
     pattern, *weights = measured
     n = len(pattern) // 2
-    if len(pattern) < 12 or len(pattern) % 2 or pattern[1:n - 1] != pattern[n + 1:-1]:
+    if len(pattern) < least or len(pattern) % 2 or pattern[1:n - 1] != pattern[n + 1:-1]:
         return None
     out = []
     for ws, each in zip((a, b), weights):
@@ -548,7 +621,7 @@ def couplet(a: list[Word], b: list[Word], lines: list[str]):
         if len(q.key) > 1 and q.key not in FUNCTION and p.key.endswith(q.key) \
                 and p.key[:-len(q.key)] not in {*BEFORE, "ز", "و", "ال", "در", "بر"}:
             yield "جناس مکرر", (p, q)
-    for ws in compound(a, b):
+    for ws in compound(a[:len(a) - radif] or a, b[:len(b) - radif] or b):
         yield "جناس مرکب", ws
     for k, n in Counter(w.key for w in body).items():
         if n > 2 and k not in FUNCTION and not lemmas(k) & LIGHT:
@@ -566,6 +639,10 @@ def couplet(a: list[Word], b: list[Word], lines: list[str]):
     twice = [k for k in dict.fromkeys(x) if k in same and k not in FUNCTION]
     if same.total() >= .75 * max(len(x), len(y)) and [k for k in dict.fromkeys(y) if k in twice] != twice:
         yield "طرد و عکس", tuple(a + b)
+    yield from lettered(a + b)
+    for ws in (a, b, a + b):
+        yield from mirrored(ws)
+    yield from placed(a, b)
     yield from worded(a, b, lines)
     yield from likened(a, b)
     if heard := echo(body):
@@ -582,6 +659,15 @@ def couplet(a: list[Word], b: list[Word], lines: list[str]):
             yield "مسجع", tuple(found[1])
             for p, q in zip(found[1], found[1][1:]):
                 yield "سجع متوازی" if even(p, q) else "سجع مطرف", (p, q)
+            break
+    for parts in filter(None, (halves(a, b, m) for m in measured)):
+        if len({len(p) for p in parts}) == 1 and any(len({p[i].key for p in parts}) == 1 for i in range(len(parts[0]))):
+            yield "تفویف", tuple(w for p in parts for w in p)
+            break
+    for m in measured:
+        if (parts := halves(a, b, m, 10)) and (x := shared(parts[:2])) and (y := shared(parts[2:])) \
+                and not shared(parts[::2]) and not any(p.key in FUNCTION or q.key in FUNCTION or kin(p.key, q.key) for p, q in (x[1], y[1], (x[1][0], y[1][0]))):
+            yield "تشطیر", (*x[1], *y[1])
             break
 
 
@@ -600,14 +686,21 @@ def poem(ws: list[list[Word]], lines: list[str]):
     letters = "".join(w.key for x in ws for w in x)
     if len(letters) > 90 and "ا" not in letters:
         yield "حذف", tuple(w for x in first for w in x)
-    if len(pairs) < 4:
-        return
     for p in first:
         for q in last:
             if len(p) > 2 and [w.key for w in p] == [w.key for w in q]:
                 yield "رد المطلع", tuple(p + q)
     r = rhyme_of([lines[x[0].line] for x in ws], tuple(range(1, len(ws), 2)), 0)
     radif = len(r.radif.split())
+    if len(r.letters) > 1:
+        for a, _ in pairs[1:]:
+            if "".join(w.key for w in a).endswith(r.letters):
+                yield "تصریع", tuple(a[-radif - 1:])
+    if len(pairs) < 4:
+        for k in sorted(set.intersection(*({w.key for w in x[:-radif - 1]} for x in ws))):
+            if k not in FUNCTION and not lemmas(k) & LIGHT:
+                yield "التزام", tuple(w for x in ws for w in x if w.key == k)
+        return
     ends = {w.key: w for _, b in pairs for w in b[-radif - 1:][:1]}
     inner = [" ".join(w.text for w in b[:-radif - 1]) for _, b in pairs]
     two = rhyme_of(inner, tuple(range(len(inner))), 0) if all(inner) else None
