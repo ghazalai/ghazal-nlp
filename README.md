@@ -1,6 +1,7 @@
 # ghazal-nlp
 
 NLP tools for Farsi and its variations, python standard library were possible.
+Site: [ghazalai.ir](https://ghazalai.ir)
 
 ```sh
 pip install ghazal-nlp
@@ -54,9 +55,9 @@ below uses. Honorifics like (ع) are left out of the scan.
 
 A line alone often fits two metres about as well, and then the one more poems
 use comes first; a rare metre that fits clearly better stays ahead. `s.prior` is
-true when only that put a metre first: take it as probable. On 22,427 lines of
-held-out poems, each scanned alone, the first metre is the poem's for 79.4%:
-83.5% where `prior` is false, 56.9% where it's true. How much the poems weigh
+true when only that put a metre first: take it as probable. On 22,426 lines of
+held-out poems, each scanned alone, the first metre is the poem's for 80.4%:
+84.1% where `prior` is false, 58.1% where it's true. How much the poems weigh
 was chosen on these lines.
 
 ```python
@@ -72,32 +73,32 @@ metre labels. The held-out poems are a fixed fifth, chosen by poem id.
 
 | | rules only | with the weight lexicon |
 |---|---:|---:|
-| gold metre among the answers | 99.1% | 95.5% |
-| gold metre among the cheapest | 68.4% | 77.3% |
-| metres per hemistich | 2.19 | 1.43 |
-| poem gets exactly the gold metre | 93.5% | 96.4% |
-| abstained | 0.07% | 0.07% |
+| gold metre among the answers | 98.9% | 96.3% |
+| gold metre among the cheapest | 79.5% | 86.3% |
+| metres per hemistich | 2.00 | 1.40 |
+| poem gets exactly the gold metre | 93.5% | 97.0% |
+| abstained | 0.08% | 0.08% |
 
 The weight lexicon (`data/weights.tsv`) is learned from the labels of the
 other four fifths, so that column is supervised. The rules-only column isn't,
 apart from the 23 licence costs.
 With the editors' marks removed (`--stripped`), a poem gets exactly the gold
-metre 93.2% of the time with rules only and 96.5% with the lexicon.
+metre 93.6% of the time with rules only and 96.9% with the lexicon.
 Holding out whole poets instead of poems (`--by poet`, 2,000 poems by poets
-the lexicon never saw), that's 92.7% and 96.0%.
+the lexicon never saw), that's 94.4% and 96.9%.
 
 A few lines are enough for most poems. On 2,000 other held-out poems (the next 2,000 in
 the same shuffle), reading only their opening lines, the exact metre comes out:
 
 | hemistichs given | 1 | 2 | 3 | 4 | 8 | whole poem |
 |---|---:|---:|---:|---:|---:|---:|
-| exact metre | 84.0% | 91.6% | 93.7% | 94.6% | 95.7% | 96.1% |
-| wrong | 16.0% | 8.4% | 6.3% | 5.4% | 4.3% | 3.9% |
+| exact metre | 87.7% | 93.6% | 95.6% | 95.7% | 96.6% | 96.9% |
+| wrong | 12.3% | 6.4% | 4.4% | 4.3% | 3.4% | 3.1% |
 
 On single couplets with no poem around them it's much weaker. On the 12,713
 couplets of [Ganjoor-Rhythm-Bench](https://huggingface.co/datasets/farbodbij/Ganjoor-Rhythm-Bench)
-(40 metres), the rules alone give exactly the gold metre for 56.6%. With the
-lexicon, on the 2,553 couplets from held-out poems, that's 72.9%.
+(40 metres), the rules alone give exactly the gold metre for 63.4%. With the
+lexicon, on the 2,553 couplets from held-out poems, that's 77.4%.
 
 On those couplets, next to [an XLM-R metre classifier](https://huggingface.co/katomyomachia/xlm-roberta-persian-meter)
 (35 metres, trained on Ganjoor hemistichs; its card reports 98% on a tenth of
@@ -105,12 +106,12 @@ its own data):
 
 | exact metre per couplet | couplets | XLM-R | `aruz` with the lexicon | always the commonest metre |
 |---|---:|---:|---:|---:|
-| all held-out | 2,553 | 61.9% | 72.9% | 4.0% |
-| metre the model knows | 2,204 | 71.6% | 76.6% | 4.6% |
-| … and no hemistich in its training data | 2,041 | 70.9% | 76.3% | 4.3% |
+| all held-out | 2,553 | 61.8% | 77.4% | 4.0% |
+| metre the model knows | 2,204 | 71.6% | 80.9% | 4.6% |
+| … and no hemistich in its training data | 2,041 | 70.8% | 80.2% | 4.3% |
 
-On lone couplets in its own metres `aruz` is about 5 points ahead, and across all
-metres about 11, since 13.7% of the couplets are in metres the classifier can't
+On lone couplets in its own metres `aruz` is about 9 points ahead, and across all
+metres about 16, since 13.7% of the couplets are in metres the classifier can't
 answer. The GPT2-fa classifier reported at 90.4%
 ([kasraSMD/Persian-Poetry-Rhythm-Detection](https://github.com/kasraSMD/Persian-Poetry-Rhythm-Detection))
 isn't here: its weights are behind a Google sign-in.
@@ -270,7 +271,7 @@ place in a book's list, `C` no known poem. Of 100 of each kind:
 | verse in common metres (2,000 couplets) | 2.0 | 0.05 |
 | … with a word dropped, added or moved (3,000) | 29.4 | 0.1 |
 | … with the words shuffled (1,000) | 23.4 | 0.7 |
-| classical prose (1,000 pairs) | 10.9 | 0 |
+| classical prose (1,000 pairs) | 11.0 | 0 |
 | modern prose (500 pairs) | 1.2 | 0 |
 
 So what it lists is a possibility, not an answer: a common line with a mistake
@@ -348,7 +349,7 @@ poems:
 | | poems | same rhyme letters as Ganjoor | abstained |
 |---|---:|---:|---:|
 | ghazal | 12,293 | 97.5% | 0.8% |
-| qasida | 1,563 | 92.5% | 2.1% |
+| qasida | 1,563 | 92.5% | 2.0% |
 | qeta | 1,621 | 95.1% | 2.6% |
 | robāʿī | 4,750 | 98.8% | 0.1% |
 | dobeyti | 79 | 96.2% | 0% |
@@ -369,7 +370,8 @@ ghazal-nlp rhyme-eval poems.jsonl [--misses 20]
 `figures.find` reads a poem's hemistichs and names the آرایه‌ها it sees, with the words each one rests on. I took the
 definitions from Homaei, Shamisa and Garakani: rhyme, جناس and ترصیع from the letters and sounds, تشبیه, کنایه, تلمیح and
 the like from the words that give them away. تضاد and مراعات نظیر come from short lists of words (شب and روز, گل and بلبل),
-so it misses a pair that isn't listed. ایهام needs the meaning, so I don't look for it.
+so it misses a pair that isn't listed. ایهام needs the meaning, so I don't look for it. With `saj` below it knows 101
+figures, each defined in `data/figures.tsv`.
 
 ```python
 from ghazal_nlp import figures, saj
@@ -406,6 +408,15 @@ from ghazal_nlp import verb
 verb.analyzer().conjugate("برداشتن", mood="imperative", person=2)  # بردار
 ```
 
+`groups` reads a whole verb group and names its parts: باید رفته باشد، می‌خواهد برود، نباید گفته می‌شد،
+شاید بتوان گفت, and a verb with its object pronoun (دیدمش، باید ببینمش). The words have to stand side by side.
+A form that is as often a noun (ساختش، بازگشتش) gets no reading.
+
+```python
+g, = verb.groups(*map(verb.analyzer().analyze, "باید رفته باشد".split()))
+g.lemma, list(zip(g.parts, g.tokens))  # رفتن, [("modal", "باید"), ("verb", "رفته"), ("perfect", "باشد")]
+```
+
 Tested on every VERB and AUX word in the UD Persian treebanks:
 
 | | Seraji | PerDT | iPerUDT (informal) |
@@ -430,7 +441,7 @@ subjunctive, imperative). UniMorph writes no ZWNJ, so neither side has one.
 |---|---:|---:|
 | cells | 1,794 | 5,304 |
 | built | 87.6% | 99.0% |
-| same form, when built | 95.5% | 98.3% |
+| same form, when built | 95.5% | 98.2% |
 | every verb regular (baseline) | 76.6% | 50.0% |
 
 Of the 162 cells that differ, 160 are UniMorph's own garbles (ببرخیز، میبه کار
@@ -477,11 +488,11 @@ while I wrote the rules):
 
 | | |
 |---|---:|
-| old verb forms read as the book reads them | 2,405 of 2,939 |
-| verbs with a preverb | 95 of 109 |
+| old verb forms read as the book reads them | 2,410 of 2,939 |
+| verbs with a preverb | 97 of 109 |
 
 It is for text full of these forms; on random lines it adds little. Bare imperatives
-(کن، باش، گو) stay unread, and so do object pronouns on a verb (دیدمش).
+(کن، باش، گو) stay unread, and so do object pronouns on a verb (دیدمش), which `verb.groups` reads.
 
 ### `vowels`: readings and vowel marks
 
@@ -502,18 +513,28 @@ vowels.choose("گل در باغ رویید.")
 vowels.mark("ملک را به ملک بخشید.", mode="minimal")
 ```
 
+Sources mark one sound in different ways, and different sounds in one way. `vowel_reading` reads a marked
+word by its source's habit, and `same` says whether two readings are one: `True`, `False`, or `None` when the
+marks leave it open.
+
+```python
+from ghazal_nlp import vowel_reading as vr
+vr.read("دِین", "steingass").sound, vr.read("دِین", "dehkhoda").sound  # din, deyn
+vr.same(vr.read("سَال"), vr.read("سال"))                              # True
+```
+
 Tested by me, with the vowels hidden first:
 
 | | words | the commonest reading | `choose` |
 |---|---:|---:|---:|
 | HomoRich test, fixed homograph set | 66,108 | 61.2% | 95.7% |
-| … with no training sentence above 0.5 similarity | 56,914 | 61.1% | 95.4% |
+| … with no training sentence above 0.5 similarity | 56,914 | 61.2% | 95.5% |
 | … with no training sentence above 0.8 similarity | 65,656 | 61.2% | 95.7% |
 | SentenceBench, homographs | 164 | 51.2% | 84.1% |
 | 122 sentences I labelled, prose and verse | 143 | 51.7% | 76.2% |
-| Wikipedia prose dev: every editor's mark recovered | 7,758 | 62.5% | 63.4% |
-| Ganjoor, 1,891 dev poems: every editor's mark recovered | 21,885 | 73.2% | 72.7% |
-| 150 common homographs in held-out sentences (Wikipedia, blogs, news, poetry) | 297 | 36.7% | 93.6% |
+| Wikipedia prose dev: every editor's mark recovered | 7,758 | 62.7% | 63.7% |
+| Ganjoor, 1,891 dev poems: every editor's mark recovered | 21,885 | 73.8% | 72.9% |
+| 150 common homographs in held-out sentences (Wikipedia, blogs, news, poetry) | 297 | 57.9% | 93.6% |
 
 In the last row each sentence was read by two labellers who couldn't see each
 other's answers, and the commonest reading leaves out HomoRich's counts, which
@@ -677,9 +698,9 @@ kept.
 
 | | words / sites | tool | baseline |
 |---|---:|---:|---:|
-| `vowels`, one reading: it fits | 2,772 | 84.3% | |
-| `vowels`, several: the commonest fits | 12,123 | 77.1% | a random one 47.2% |
-| `vowels`, several: one of them fits | 12,123 | 97.7% | |
+| `vowels`, one reading: it fits | 2,772 | 84.2% | |
+| `vowels`, several: the commonest fits | 12,123 | 77.0% | a random one 47.1% |
+| `vowels`, several: one of them fits | 12,123 | 97.6% | |
 | `ezafe.junction`, prose | 561 | 71.3% | always none 90.6% |
 | `ezafe.junction`, verse, the metre given | 561 | 96.8% | always none 90.6% |
 | `ezafe.written`, marked sites | 51 | 96.1% | always ezāfe 96.1% |
