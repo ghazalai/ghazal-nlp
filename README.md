@@ -368,7 +368,8 @@ ghazal-nlp rhyme-eval poems.jsonl [--misses 20]
 
 `figures.find` reads a poem's hemistichs and names the آرایه‌ها it sees, with the words each one rests on. I took the
 definitions from Homaei, Shamisa and Garakani: rhyme, جناس and ترصیع from the letters and sounds, تشبیه, کنایه, تلمیح and
-the like from the words that give them away. ایهام and تضاد need the meaning, so I don't look for them.
+the like from the words that give them away. تضاد and مراعات نظیر come from short lists of words (شب and روز, گل and بلبل),
+so it misses a pair that isn't listed. ایهام needs the meaning, so I don't look for it.
 
 ```python
 from ghazal_nlp import figures, saj

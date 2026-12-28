@@ -3,9 +3,9 @@ sounds, rhyme and word order, and by words that go with a figure.
 
 ``find`` takes a poem's hemistichs, two to a couplet, and names the figures it
 sees, the words each rests on and how sure it is; ``form`` names the verse form
-by its rhyme scheme. Figures that need the meaning of a word (ایهام، تضاد، a metaphor
-in one word) are not looked for, and finding nothing is not a verdict that the
-verse is plain.
+by its rhyme scheme. تضاد and مراعات نظیر are seen only in listed words. Figures
+that need the meaning of a word (ایهام, a metaphor in one word) are not looked for,
+and finding nothing is not a verdict that the verse is plain.
 """
 
 from __future__ import annotations
@@ -439,7 +439,7 @@ def echo(ws: list[Word]) -> tuple[Word, ...] | None:
 ENDS = "(?:ی|م|ت|ش|ها|های|هایم|هایت|هایش|مان|تان|شان|ست)?"
 BEING = frozenset("است هست نیست بود باشد باد شد شود کند".split())
 GAP = "(?: (?!/)[^;]*;)*?"
-SLOTS = {"^": "(?:^|(?<= /;))", "$": "(?= /;|$)", "…": GAP, "//": "(?: [^;]*;)*?", "..": "(?: [^;/123]*;)*?", "+": "(?: [^;/]*;)",
+SLOTS = {",": " ,;", "^": "(?:^|(?<= /;))", "$": "(?= /;|$)", "…": GAP, "//": "(?: [^;]*;)*?", "..": "(?: [^;/123]*;)*?", "+": "(?: [^;/]*;)",
          "!": "( [^;]*!;)", "%": "( (?!ن?می|همی|خوا|(?:خرد|جود|باد|مرد|شد)=|[^;]*(?:~بودن|~شدن|ست=))[^;=]*[دت]=[^;]*3!?;)"}
 
 
@@ -471,7 +471,8 @@ def patterns() -> tuple[dict[str, frozenset[str]], list[tuple[str, re.Pattern]]]
                 named[name[1:]] = rest.split()
                 continue
             rest = re.sub("{(.*?)}", lambda m: "|".join(named[m[1]]), rest)
-            out += [(name, re.compile("".join(map(slot, " … ".join(order).split())))) for order in permutations(rest.split(" & "))]
+            gap = " // " if " && " in rest else " … "
+            out += [(name, re.compile("".join(map(slot, gap.join(order).split())))) for order in permutations(re.split(" &&? ", rest))]
     return {n: frozenset(map(key, ws)) for n, ws in named.items()}, out
 
 
@@ -479,10 +480,10 @@ def patterns() -> tuple[dict[str, frozenset[str]], list[tuple[str, re.Pattern]]]
 def person(text: str) -> str:
     """The persons a finite verb can be in, 123, with ! where it is negated; nothing for other words."""
     k = key(text)
-    if k in FUNCTION and k not in BEING:
+    if k in FUNCTION and k not in BEING or k == "میدانش":
         return ""
     seen = [r for r in verb.analyzer().analyze(text).readings if r.person]
-    if k[:2] == "نا" and lemmas("ا" + k[2:]) & {"آمدن", "آوردن"}:
+    if k[:2] == "نا" and k != "نای" and lemmas("ا" + k[2:]) & {"آمدن", "آوردن"}:
         return person("آ" + k[2:]) + "!"
     if not seen and (k in ("گفتا", "نبد", "نتوان", "هست") or lemmas(k) and re.match("(ن?می|همی|ب).*[^نا]$", k)):
         return {"م": "1", "ی": "2"}.get(k[-1], "3") + "!" * (k[0] == "ن")
@@ -567,6 +568,31 @@ def similes(ws: list[Word], second: bool = False) -> list[tuple[Word | None, tup
     return out
 
 
+def related(a: list[Word], b: list[Word]):
+    """(figure, words) for words of one field, of one kind or against each other."""
+    for name in patterns()[0]:
+        if name[0] == "+":
+            held: list[Word] = []
+            for w in a + b:
+                if base(w.key, name) and not any(kin(w.key, k.key) for k in held):
+                    held.append(w)
+            if len(held) > (1 if name == "+colour" else 2):
+                yield "تدبیج" if name == "+colour" else "مراعات نظیر", tuple(held)
+    for p, q in combinations([w for w in a + b if person(w.text)], 2):
+        no = [w.key[0] in "نم" and person(w.text)[-1] == "!" for w in (p, q)]
+        if no[0] != no[1] and (q if no[0] else p).key[0] != "ن" and acts(p.key) & acts(q.key) - LIGHT:
+            yield "تضاد", (p, q)
+    noun = lambda w: w.key not in FUNCTION and not person(w.text)
+    for ws in (a, b):
+        for n in (1, 2):
+            step = n + 1
+            for i in range(len(ws) - 4 * n - 2):
+                run = ws[i:i + 4 * n + 3]
+                if all((w.key == "و") == (j % step == n) for j, w in enumerate(run)) and all(noun(w) for w in run if w.key != "و"):
+                    yield "اعداد", tuple(w for w in run if w.key != "و")
+                    break
+
+
 def likened(a: list[Word], b: list[Word]):
     """(figure, words) for the kinds of simile that show by form."""
     found = similes(a) + similes(b, True)
@@ -643,7 +669,14 @@ def couplet(a: list[Word], b: list[Word], lines: list[str]):
     for ws in (a, b, a + b):
         yield from mirrored(ws)
     yield from placed(a, b)
-    yield from worded(a, b, lines)
+    said = list(worded(a, b, lines))
+    wide = "تعمیم" in dict(said)
+    yield from (x for x in said if not wide or x[0] != "قصر")
+    yield from related(a, b)
+    against = sorted({ws for name, ws in said if name == "تضاد" and ws[0].line != ws[1].line}, key=lambda ws: ws[0].place)
+    facing = len(a) == len(b) and [ws for ws in against if ws[0].place == ws[1].place]
+    if len({w for ws in against for w in ws}) > 5 or facing and len({w for ws in facing for w in ws}) > 3:
+        yield "مقابله", tuple(w for ws in against for w in ws)
     yield from likened(a, b)
     if heard := echo(body):
         yield "واج‌آرایی", heard
