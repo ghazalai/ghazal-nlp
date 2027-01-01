@@ -372,7 +372,7 @@ class Analyzer:
                                   "indicative", *past_endings[ending], polarity)
         for written, ending in _split_ending(body, present_endings):
             for stem, verb in lookup(present, written):
-                if spoken and stem == "ا" and aspect is None:  # بیام after ب, not بام
+                if spoken and stem in ("ا", "ار") and aspect is None:  # بیام and بیارن after ب, not بام or بارن
                     continue
                 if (verb.infinitive, stem) in self.colloquial and ending == ("ند" if stem[-1] == "ا" else "د" if len(stem) == 1 else None):
                     continue  # می‌خواند and می‌شد are other forms: they say میخوان and میشه
@@ -578,11 +578,14 @@ def constructions(*words: Analysis, separator: str = " ") -> tuple[Construction,
 
 
 # These take no object (رفتش، شدت) and have no passive: ایستاده آمد is "came standing".
-INTRANSITIVE = frozenset("شدن گشتن گردیدن بودن آمدن رفتن گذشتن رسیدن ایستادن افتادن مردن زیستن نشستن خفتن خوابیدن ماندن خاستن افسردن".split())
+INTRANSITIVE = frozenset("شدن گشتن گردیدن بودن آمدن رفتن گذشتن رسیدن ایستادن افتادن مردن زیستن نشستن خفتن خوابیدن ماندن خاستن افسردن فتادن روییدن".split())
 # Nouns and particles that would else be a verb after a modal or before a pronoun: باید بررسی شود، می‌تواند نمونه باشد، نزدش.
-NOUNS = frozenset("""بیان بدن بدون بدین نگه نمونه برون دهن آیه آیین باره نرم نگین نشین نگون نسترن گند هسته دهه نبرد نجوم برهم بدرود نزد خرید راند چید
+NOUNS = frozenset("""بیان بدن بدون بدین نگه نمونه برون دهن آیه آیین نرم نگین نشین نگون نسترن گند هسته دهه نبرد نجوم برهم بدرود نزد خرید راند چید
     بار نیاز بستر نشیب بخار نمک برنج برخورد برنده رستم نشون سرزن واکن سرکش درگیر واگذار نیازی بدهی کشتی بخاری نمکی بستری وارسی نفتی نرمی درمانی سرکشی دریافتی پرداختی شناختی
-    بررسی درگیری بازیابی بازنمایی بازخوانی بازشناسی بازگویی بازداری فراگیری فراخوانی واگذاری""".split())
+    بررسی درگیری بازیابی بازنمایی بازخوانی بازشناسی بازگویی بازداری فراگیری فراخوانی واگذاری وادار برانداز فراگیر برآورد باخت بدر بدرد بنه ننه ندار
+    بارز بدان بچش بتن برانگیز برنجی درنده""".split())
+# Short infinitives that after باید are nearly always the noun: باید شکست را بپذیریم، باید درخواست داد.
+NOUN_INFINITIVES = frozenset("درخواست شکست درآمد برخورد برآورد وانمود سود هشت".split())
 OBJECT = re.compile(f"(.+?)(?:{ZWNJ}ا?)?(ش|ت|م|شان|تان|مان)")
 OBJECT_PERSON = {"م": 1, "مان": 1, "ت": 2, "تان": 2}
 
@@ -597,9 +600,18 @@ def _takes_object(verb: Construction, pronoun: str) -> bool:
     if len(verb.tokens) > 1 or r.aspect == "imperfective" or r.lemma == "داشتن" and r.tense == "present":
         return True
     if r.tense == "past":
-        return "zwnj_missing" not in r.rules and "colloquial" not in r.rules and (
+        return "zwnj_missing" not in r.rules and ("colloquial" not in r.rules or r.person != 3) and (
             r.token != (r.preverb or "") + r.stem or not r.preverb and r.token not in _words())
     return r.mood != "indicative" and "bare_subjunctive" not in r.rules
+
+
+def _with_object(token: str):
+    """The verb and the pronoun of دیدمش; none in a word of its own (ساختمان) or an old past (بدیدم)."""
+    from .verb_old import _words
+
+    m = OBJECT.fullmatch(token)
+    if m and m[1] not in NOUNS and token.replace(ZWNJ, "") not in _words() and not (token[0] == "ب" and analyzer().analyze(token[1:]).readings):
+        return analyzer().analyze(m[1]), m[2]
 
 
 def _governs(modal: Construction, verb: Construction) -> bool:
@@ -623,12 +635,13 @@ def groups(*words: Analysis, separator: str = " ") -> tuple[Construction, ...]:
     token of its own (دیدم + ش)."""
     if len(words) > 1 and not separator.isspace():
         return ()
-    if made := constructions(*words, separator=separator):
-        return made
     *before, last = words
-    if not last.readings and (m := OBJECT.fullmatch(last.token)) and m[1] not in NOUNS:
-        return tuple(replace(c, tokens=(*c.tokens, m[2]), parts=(*c.parts, "object"))
-                     for c in groups(*before, analyzer().analyze(m[1]), separator=separator) if _takes_object(c, m[2]))
+    made = constructions(*words, separator=separator)
+    if made and not (made[0].construction == "impersonal" and last.token in NOUN_INFINITIVES):
+        return made
+    if not last.readings and (split := _with_object(last.token)):
+        return tuple(replace(c, tokens=(*c.tokens, split[1]), parts=(*c.parts, "object"))
+                     for c in groups(*before, split[0], separator=separator) if _takes_object(c, split[1]))
     if not before:
         return tuple(Construction((last.token,), r.lemma, "simple", r.tense, r.aspect, r.mood, r.person, r.number, r.polarity,
                                   "active", (r.polarity,), (r,), parts=("verb",)) for r in last.readings if r.person)

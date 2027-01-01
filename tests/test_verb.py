@@ -572,6 +572,7 @@ def test_newer_verbs(token, lemma):
     ("باید شست+ش", "شستن", "modal verb object", "present", None, "indicative", None, "active"),
     ("شسته خواهد شد", "شستن", "verb future passive", "future", None, "indicative", 3, "passive"),
     ("میخوام برم", "رفتن", "modal verb", "present", "imperfective", "indicative", 1, "active"),
+    ("نخوندم+ش", "خواندن", "verb object", "past", "perfective", "indicative", 1, "active"),
 ])
 def test_whole_groups(text, lemma, parts, tense, aspect, mood, person, voice):
     c = next(c for c in groups(*map(A.analyze, text.replace("+", "").split())) if c.lemma == lemma)
@@ -581,9 +582,29 @@ def test_whole_groups(text, lemma, parts, tense, aspect, mood, person, voice):
 
 
 @pytest.mark.parametrize("text", ["می‌خواهد بروم", "می‌خواهد رفت", "شاید رفت", "باید روند", "باید بررسی", "شاید نیازی", "می‌تواند نمونه", "می‌توانند بیان",
-                                  "باید نوشته‌ای", "باید باد", "می‌شود برود", "شدت", "ساختش", "نزدش", "بدنش", "چشمم", "دیدنش", "خریدهایش", "بارش", "بازگشتش", "برخوردش", "کشتی‌اش"])
+                                  "باید نوشته‌ای", "باید باد", "می‌شود برود", "شدت", "ساختش", "نزدش", "بدنش", "چشمم", "دیدنش", "خریدهایش", "بارش", "بازگشتش", "برخوردش", "کشتی‌اش",
+                                  "باید ساختمان", "می‌شود گفتمان", "نباید شکست", "باید درخواستت", "شاید بدرد", "وادارش", "فراگیرش", "برآوردش", "باختش",
+                                  "بدردم", "بدیدم", "نفت‌ام", "وا‌کنش", "ننه‌اش", "ندارش", "بچشمان", "بارزش", "برویش"])
 def test_no_whole_group(text):
     assert not groups(*map(A.analyze, text.split()))
+
+
+@pytest.mark.parametrize("parts,rows", [
+    ("modal verb", """باید برود رفتن 3|باید میرفت رفتن 3|باید بروم رفتن 1|باید بگویم گفتن 1|باید می‌رفتم رفتن 1|باید می‌گفتم گفتن 1|نباید بخورد خوردن 3
+        |باید کرد کردن -|باید دید دیدن -|نباید برداشت برداشتن -|میتوان فریفت فریفتن -|میتوان رفت رفتن -|میتوان گفت گفتن -|نمی‌توان برد بردن -|بتوان گفت گفتن -
+        |می‌شود رفت رفتن -|نمی‌شود کرد کردن -|میشد رفت رفتن -|بشود رفت رفتن -"""),
+    ("modal verb perfect", "باید رفته باشد رفتن 3|باید رفته باشم رفتن 1|باید گفته باشم گفتن 1|باید کرده باشی کردن 2|باید خریده باشد خریدن 3"),
+    ("modal verb passive", "نباید برداشته شود برداشتن 3"),
+    ("modal verb passive perfect", """باید کشته شده باشد کشتن 3|نباید برداشته شده باشد برداشتن 3|نباید برگردانده شده باشد برگرداندن 3
+        |نباید برافروخته شده باشد برافروختن 3"""),
+    ("verb passive perfect", "کشته شده است کشتن 3|رانده شده است راندن 3|کنده شده است کندن 3"),
+    ("verb future passive", "خورده خواهد شد خوردن 3|کشته خواهد شد کشتن 3"),
+    ("progressive verb", "دارم می‌روم رفتن 1|داری میروی رفتن 2|دارند میروند رفتن 3|داشتیم میرفتیم رفتن 1|داشت می‌آمد آمدن 3"),
+    ("verb object", "دیدمش دیدن 1"),
+])
+def test_groups_of_batenis_grammar(parts, rows):
+    for *words, lemma, person in map(str.split, rows.split("|")):
+        assert (lemma, person, parts) in {(c.lemma, str(c.person or "-"), " ".join(c.parts)) for c in groups(*map(A.analyze, words))}, words
 
 
 def test_groups_keep_the_tenses():
@@ -621,7 +642,7 @@ def test_the_simple_past_is_not_also_the_perfect():
     assert {r.aspect for f in ("رفتم", "رفتین", "دیدن") for r in A.analyze(f).readings} == {"perfective"}
 
 
-@pytest.mark.parametrize("token", ["رفته‌ی", "گفته‌ی", "شده‌ی", "نگفته‌ی", "برگشته‌ی", "خانه‌م", "برفهای", "گندم", "بگندم", "ترکانی", "غلتانی", "چرانی",
+@pytest.mark.parametrize("token", ["رفته‌ی", "گفته‌ی", "شده‌ی", "نگفته‌ی", "برگشته‌ی", "خانه‌م", "باره", "بارن", "برفهای", "گندم", "بگندم", "ترکانی", "غلتانی", "چرانی",
                                    "داش", "داشی", "داشم", "رف", "نرفم", "نداشه", "خواهه", "آمدش", "نبودش", "مردش", "نشستش", "شستش", "آتش", "ارتش", "خدمتش", "کشتش", "خورش"])
 def test_what_is_no_spoken_verb(token):
     assert not A.analyze(token).readings
